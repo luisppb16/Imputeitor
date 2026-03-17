@@ -13,7 +13,7 @@ body {
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 1.2rem;
 }
@@ -28,6 +28,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 .card {
@@ -36,6 +37,56 @@ body {
   border: 1px solid #dbe5f4;
   padding: 1rem;
   margin-top: 1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.sidebar {
+  display: grid;
+  gap: 0.5rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.tab-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #dbe5f4;
+  text-align: left;
+}
+
+.tab-btn.active {
+  background: #0ea5e9;
+  color: #fff;
+}
+
+.content-area {
+  min-width: 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.kpi-card {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.kpi-card strong {
+  font-size: 1.4rem;
 }
 
 .form-grid {
@@ -47,6 +98,24 @@ body {
   display: grid;
   grid-template-columns: 1.5fr 1fr 0.7fr 1.4fr auto;
   gap: 0.5rem;
+}
+
+.grid-5,
+.grid-4,
+.grid-3 {
+  align-items: end;
+}
+
+.grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 input,
@@ -88,6 +157,12 @@ td {
   border-bottom: 1px solid #e2e8f0;
   text-align: left;
   padding: 0.5rem;
+  vertical-align: top;
+}
+
+td input,
+td select {
+  width: 100%;
 }
 
 .warnings {
@@ -103,3 +178,45 @@ td {
   color: #0369a1;
   margin-top: 0.8rem;
 }
+
+.audit-config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.audit-config-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.imports-grid {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1080px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .kpi-grid,
+  .grid-5,
+  .grid-4,
+  .grid-3,
+  .imports-grid,
+  .audit-config-grid,
+  .line-row {
+    grid-template-columns: 1fr;
+  }
+}
+

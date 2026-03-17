@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# Frontend Imputeitor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA en React + TypeScript con dashboard estilo backoffice para gestionar la aplicacion.
 
-Currently, two official plugins are available:
+## Modulos del backoffice
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Resumen (KPIs basicos)
+- Imputaciones (carga y consulta)
+- Reportes XLSX
+- Usuarios (crear, editar, activar/desactivar, reset password)
+- Proyectos (crear y editar)
+- Jerarquia (crear/eliminar relaciones)
+- Auditoria (configuracion y consulta de eventos)
+- Configuracion global de horas semanales
 
-## React Compiler
+> Los modulos de administracion se muestran solo para usuarios con rol `ADMIN`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Variables de entorno
 
-## Expanding the ESLint configuration
+Archivo `frontend/.env` (basado en `frontend/.env.example`):
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `VITE_LOCALHOST`: host por defecto para construir URL de API
+- `VITE_API_BASE_URL`: si se define, tiene prioridad total (ej. `http://192.168.1.30:8080`)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Ejecutar en desarrollo
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+Set-Location "C:\Proyectos\Imputeitor\frontend"
+Copy-Item ".env.example" ".env" -Force
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build de produccion
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+Set-Location "C:\Proyectos\Imputeitor\frontend"
+npm run build
+npm run preview
 ```

@@ -6,6 +6,14 @@ export type ApiResponse<T> = {
   data: T;
 };
 
+export type PageResponse<T> = {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+};
+
 export type UserDto = {
   id: string;
   employeeNumber: string;
@@ -60,5 +68,45 @@ export type TimeEntryDto = {
 export type SaveEntriesResponse = {
   saved: TimeEntryDto[];
   warnings: ValidationWarning[];
+};
+
+export type WeeklyTargetConfigDto = {
+  id: string;
+  targetHours: number;
+  dailyMaxHours: number;
+  warnOnExceed: boolean;
+};
+
+export type HierarchyLinkDto = {
+  id: string;
+  superiorId: string;
+  superiorName: string;
+  superiorEmployeeNumber: string;
+  subordinateId: string;
+  subordinateName: string;
+  subordinateEmployeeNumber: string;
+  createdAt: string;
+};
+
+export type AuditConfig = {
+  id: string;
+  eventType: string;
+  enabled: boolean;
+  displayName: string;
+  updatedAt: string;
+};
+
+export type AuditEvent = {
+  id: string;
+  eventType: string;
+  userId?: string;
+  employeeNumber?: string;
+  targetId?: string;
+  targetType?: string;
+  oldValue?: string;
+  newValue?: string;
+  ipAddress?: string;
+  description?: string;
+  createdAt: string;
 };
 
