@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: imputar-postgres
+    environment:
+      POSTGRES_DB: imputar
+      POSTGRES_USER: imputar
+      POSTGRES_PASSWORD: imputar_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U imputar -d imputar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  maildev:
+    image: maildev/maildev:2.1.0
+    container_name: imputar-maildev
+    ports:
+      - "1025:1025"
+      - "1080:1080"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: imputar-backend
+    environment:
+      DB_URL: ${DB_URL_DOCKER:-jdbc:postgresql://postgres:5432/imputar?currentSchema=public}
+      DB_USERNAME: ${DB_USERNAME:-imputar}
+      DB_PASSWORD: ${DB_PASSWORD:-imputar_password}
+      JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-en-produccion-minimo-256-bits-123456}
+      FRONTEND_URL: ${FRONTEND_URL:-http://${LOCALHOST:-192.168.1.30}:3000}
+      SMTP_HOST: ${SMTP_HOST:-maildev}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_FROM: ${SMTP_FROM:-noreply@imputar.local}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      maildev:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    container_name: imputar-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+

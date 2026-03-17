@@ -1,0 +1,66 @@
+package com.imputar.identity.infrastructure.web;
+import com.imputar.identity.application.UserApplicationService;
+import com.imputar.identity.application.dto.*;
+import com.imputar.identity.domain.service.HierarchyVisibilityService;
+import com.imputar.shared.infrastructure.security.AppUserDetails;
+import com.imputar.shared.infrastructure.web.ApiResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
+import java.util.*;
+@RestController
+@RequestMapping("/api/users")
+@RequiredArgsConstructor
+public class UserController {
+    private final UserApplicationService userService;
+    private final HierarchyVisibilityService visibilityService;
+    @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<?>> listUsers(Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.ok(userService.listUsers(pageable)));
+    }
+    @GetMapping("/all")
+    public ResponseEntity<ApiResponse<List<UserDto>>> listAll() {
+        return ResponseEntity.ok(ApiResponse.ok(userService.listAllActiveUsers()));
+    }
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<UserDto>> create(@Valid @RequestBody CreateUserRequest req,
+            @AuthenticationPrincipal AppUserDetails admin, HttpServletRequest http) {
+        return ResponseEntity.ok(ApiResponse.ok(userService.createUser(req, admin.getUserId(), http.getRemoteAddr())));
+    }
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<UserDto>> update(@PathVariable UUID id, @RequestBody UpdateUserRequest req,
+            @AuthenticationPrincipal AppUserDetails admin, HttpServletRequest http) {
+        return ResponseEntity.ok(ApiResponse.ok(userService.updateUser(id, req, admin.getUserId(), http.getRemoteAddr())));
+    }
+    @PostMapping("/{id}/reset-password")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<Void>> resetPassword(@PathVariable UUID id,
+            @AuthenticationPrincipal AppUserDetails admin, HttpServletRequest http) {
+        userService.resetUserPassword(id, admin.getUserId(), http.getRemoteAddr());
+        return ResponseEntity.ok(ApiResponse.ok("Contrasena reseteada", null));
+    }
+    @PostMapping("/bulk-import")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<BulkImportResult>> bulkImport(@RequestParam("file") MultipartFile file,
+            @AuthenticationPrincipal AppUserDetails admin, HttpServletRequest http) throws IOException {
+        return ResponseEntity.ok(ApiResponse.ok(userService.bulkImportUsers(file.getInputStream(), admin.getUserId(), http.getRemoteAddr())));
+    }
+    @GetMapping("/my-subordinates")
+    public ResponseEntity<ApiResponse<Set<UUID>>> mySubordinates(@AuthenticationPrincipal AppUserDetails user) {
+        return ResponseEntity.ok(ApiResponse.ok(visibilityService.getAllSubordinateIds(user.getUserId())));
+    }
+    @GetMapping("/has-subordinates")
+    public ResponseEntity<ApiResponse<Boolean>> hasSubordinates(@AuthenticationPrincipal AppUserDetails user) {
+        return ResponseEntity.ok(ApiResponse.ok(visibilityService.hasSubordinates(user.getUserId())));
+    }
+}

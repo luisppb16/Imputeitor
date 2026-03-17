@@ -1,0 +1,157 @@
+package com.imputar.identity.application;
+
+import com.imputar.identity.application.dto.*;
+import com.imputar.identity.domain.model.*;
+import com.imputar.identity.domain.repository.*;
+import com.imputar.notification.application.EmailApplicationService;
+import com.imputar.reporting.application.AuditApplicationService;
+import com.opencsv.CSVReader;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.io.InputStreamReader;
+import java.io.InputStream;
+import java.util.*;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class UserApplicationService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final EmailApplicationService emailApplicationService;
+    private final AuditApplicationService auditApplicationService;
+
+    public Page<UserDto> listUsers(Pageable pageable) {
+        return userRepository.findAll(pageable).map(AuthApplicationService::toDto);
+    }
+
+    public List<UserDto> listAllActiveUsers() {
+        return userRepository.findAll().stream()
+                .filter(User::isActive)
+                .map(AuthApplicationService::toDto)
+                .toList();
+    }
+
+    @Transactional
+    public UserDto createUser(CreateUserRequest request, UUID createdBy, String ipAddress) {
+        if (userRepository.existsByEmployeeNumber(request.getEmployeeNumber())) {
+            throw new IllegalArgumentException("Ya existe un usuario con el número de empleado: " + request.getEmployeeNumber());
+        }
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new IllegalArgumentException("Ya existe un usuario con el email: " + request.getEmail());
+        }
+
+        SystemRole role = parseRole(request.getSystemRole());
+        String initialPassword = passwordEncoder.encode(request.getEmployeeNumber());
+        User user = new User(request.getEmployeeNumber(), request.getEmail(), initialPassword,
+                request.getFirstName(), request.getLastName(), role);
+        user = userRepository.save(user);
+
+        auditApplicationService.log("CREATE_USER", createdBy, null,
+                user.getId().toString(), "User", null, request.getEmployeeNumber(), ipAddress, "Usuario creado");
+
+        emailApplicationService.sendWelcomeEmail(user.getEmail(), user.getFullName(), user.getEmployeeNumber());
+        return AuthApplicationService.toDto(user);
+    }
+
+    @Transactional
+    public UserDto updateUser(UUID userId, UpdateUserRequest request, UUID updatedBy, String ipAddress) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado: " + userId));
+
+        String oldValue = user.getEmployeeNumber() + "/" + user.getSystemRole();
+
+        if (request.getEmail() != null) user.setEmail(request.getEmail());
+        if (request.getFirstName() != null) user.setFirstName(request.getFirstName());
+        if (request.getLastName() != null) user.setLastName(request.getLastName());
+        if (request.getSystemRole() != null) user.setSystemRole(parseRole(request.getSystemRole()));
+        if (request.getActive() != null) user.setActive(request.getActive());
+
+        user = userRepository.save(user);
+
+        auditApplicationService.log("UPDATE_USER", updatedBy, null,
+                userId.toString(), "User", oldValue, request.getSystemRole(), ipAddress, "Usuario actualizado");
+
+        return AuthApplicationService.toDto(user);
+    }
+
+    @Transactional
+    public void resetUserPassword(UUID userId, UUID adminId, String ipAddress) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
+        user.setPasswordHash(passwordEncoder.encode(user.getEmployeeNumber()));
+        user.setFirstLogin(true);
+        userRepository.save(user);
+        auditApplicationService.log("PASSWORD_CHANGE", adminId, null,
+                userId.toString(), "User", null, "RESET_BY_ADMIN", ipAddress, "Contraseña reseteada por admin");
+    }
+
+    @Transactional
+    public BulkImportResult bulkImportUsers(InputStream csvStream, UUID importedBy, String ipAddress) {
+        int created = 0, updated = 0, failed = 0;
+        List<String> errors = new ArrayList<>();
+
+        try (CSVReader reader = new CSVReader(new InputStreamReader(csvStream))) {
+            String[] headers = reader.readNext(); // skip header
+            String[] line;
+            int row = 1;
+            while ((line = reader.readNext()) != null) {
+                row++;
+                try {
+                    if (line.length < 2) {
+                        errors.add("Fila " + row + ": formato inválido");
+                        failed++;
+                        continue;
+                    }
+                    String empNum = line[0].trim();
+                    String email = line[1].trim();
+                    String firstName = line.length > 2 ? line[2].trim() : null;
+                    String lastName = line.length > 3 ? line[3].trim() : null;
+                    String roleStr = line.length > 4 ? line[4].trim() : "USER";
+
+                    Optional<User> existing = userRepository.findByEmployeeNumber(empNum);
+                    if (existing.isPresent()) {
+                        User u = existing.get();
+                        u.setEmail(email);
+                        if (firstName != null) u.setFirstName(firstName);
+                        if (lastName != null) u.setLastName(lastName);
+                        userRepository.save(u);
+                        updated++;
+                    } else {
+                        SystemRole role = parseRole(roleStr);
+                        User u = new User(empNum, email, passwordEncoder.encode(empNum), firstName, lastName, role);
+                        userRepository.save(u);
+                        created++;
+                    }
+                } catch (Exception e) {
+                    errors.add("Fila " + row + ": " + e.getMessage());
+                    failed++;
+                }
+            }
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage());
+        }
+
+        auditApplicationService.log("IMPORT_USERS_CSV", importedBy, null,
+                null, null, null, "creados=" + created + ",actualizados=" + updated + ",fallidos=" + failed,
+                ipAddress, "Importación masiva de usuarios CSV");
+
+        return BulkImportResult.builder()
+                .created(created).updated(updated).failed(failed).errors(errors).build();
+    }
+
+    private SystemRole parseRole(String role) {
+        if (role == null || role.isBlank()) return SystemRole.USER;
+        try { return SystemRole.valueOf(role.toUpperCase()); }
+        catch (IllegalArgumentException e) { return SystemRole.USER; }
+    }
+}
+
