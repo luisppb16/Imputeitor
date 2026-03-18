@@ -49,7 +49,7 @@ sourceSets {
 }
 
 springBoot {
-    mainClass = 'com.imputar.ImputarApplication'
+    mainClass = 'com.imputar.ImputeitorApplication'
 }
 
 dependencies {
