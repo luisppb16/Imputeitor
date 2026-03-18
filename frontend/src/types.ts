@@ -26,6 +26,14 @@ export type UserDto = {
   active: boolean;
 };
 
+export type UserStatsDto = {
+  activeNow: number;
+  totalRegistered: number;
+  windowMinutes: number;
+};
+
+export type ReportFormat = 'xlsx' | 'pdf';
+
 export type LoginResponse = {
   token: string;
   user: UserDto;

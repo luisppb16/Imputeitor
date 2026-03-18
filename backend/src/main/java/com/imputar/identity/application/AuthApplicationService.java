@@ -49,6 +49,9 @@ public class AuthApplicationService {
         User user = userRepository.findById(userDetails.getUserId())
                 .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
 
+        user.setLastSeenAt(OffsetDateTime.now());
+        userRepository.save(user);
+
         auditApplicationService.log("LOGIN", user.getId(), user.getEmployeeNumber(),
                 null, null, null, null, ipAddress, "Login exitoso");
 

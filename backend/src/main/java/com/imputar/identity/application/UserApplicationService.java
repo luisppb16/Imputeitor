@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.InputStreamReader;
 import java.io.InputStream;
+import java.time.OffsetDateTime;
 import java.util.*;
 
 @Service
@@ -38,6 +39,19 @@ public class UserApplicationService {
                 .filter(User::isActive)
                 .map(AuthApplicationService::toDto)
                 .toList();
+    }
+
+    public UserStatsDto getUserStats(int windowMinutes) {
+        int safeWindow = Math.max(1, windowMinutes);
+        OffsetDateTime since = OffsetDateTime.now().minusMinutes(safeWindow);
+        long activeNow = userRepository.countByActiveTrueAndLastSeenAtAfter(since);
+        long totalRegistered = userRepository.count();
+
+        return UserStatsDto.builder()
+                .activeNow(activeNow)
+                .totalRegistered(totalRegistered)
+                .windowMinutes(safeWindow)
+                .build();
     }
 
     @Transactional

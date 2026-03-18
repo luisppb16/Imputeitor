@@ -65,6 +65,7 @@ dependencies {
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
     implementation 'com.opencsv:opencsv:5.9'
     implementation 'org.apache.poi:poi-ooxml:5.4.1'
+    implementation 'org.apache.pdfbox:pdfbox:2.0.33'
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
     implementation 'org.apache.commons:commons-lang3:3.18.0'
     compileOnly 'org.projectlombok:lombok'

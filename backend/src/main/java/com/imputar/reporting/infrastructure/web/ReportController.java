@@ -20,6 +20,7 @@ public class ReportController {
     public ResponseEntity<byte[]> exportReport(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(defaultValue = "xlsx") String format,
             @RequestBody Map<String, Boolean> sections,
             @AuthenticationPrincipal AppUserDetails user,
             HttpServletRequest http) throws Exception {
@@ -28,10 +29,16 @@ public class ReportController {
         if (!isAdmin && !hasSubordinates) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
-        byte[] data = reportService.generateReport(from, to, sections, user.getUserId(), http.getRemoteAddr());
-        String filename = "informe_" + from + "_" + to + ".xlsx";
+        String normalizedFormat = format == null ? "xlsx" : format.trim().toLowerCase(Locale.ROOT);
+        boolean asPdf = normalizedFormat.equals("pdf");
+        byte[] data = asPdf
+                ? reportService.generatePdfReport(from, to, sections, user.getUserId(), http.getRemoteAddr())
+                : reportService.generateXlsxReport(from, to, sections, user.getUserId(), http.getRemoteAddr());
+        String filename = "informe_" + from + "_" + to + (asPdf ? ".pdf" : ".xlsx");
         HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+        headers.setContentType(asPdf
+                ? MediaType.APPLICATION_PDF
+                : MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
         headers.setContentDisposition(ContentDisposition.attachment().filename(filename).build());
         return ResponseEntity.ok().headers(headers).body(data);
     }

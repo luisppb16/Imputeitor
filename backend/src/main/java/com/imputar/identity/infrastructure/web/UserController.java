@@ -30,6 +30,12 @@ public class UserController {
     public ResponseEntity<ApiResponse<List<UserDto>>> listAll() {
         return ResponseEntity.ok(ApiResponse.ok(userService.listAllActiveUsers()));
     }
+
+    @GetMapping("/stats")
+    public ResponseEntity<ApiResponse<UserStatsDto>> stats(
+            @RequestParam(defaultValue = "5") int windowMinutes) {
+        return ResponseEntity.ok(ApiResponse.ok(userService.getUserStats(windowMinutes)));
+    }
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<UserDto>> create(@Valid @RequestBody CreateUserRequest req,

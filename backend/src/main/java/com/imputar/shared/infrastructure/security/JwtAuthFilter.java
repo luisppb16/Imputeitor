@@ -1,5 +1,6 @@
 package com.imputar.shared.infrastructure.security;
 
+import com.imputar.identity.application.UserPresenceService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -23,6 +24,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtTokenProvider jwtTokenProvider;
     private final UserDetailsServiceImpl userDetailsService;
+    private final UserPresenceService userPresenceService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -37,6 +39,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                 auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(auth);
+                if (userDetails instanceof AppUserDetails appUser) {
+                    userPresenceService.markSeen(appUser.getUserId());
+                }
             }
         } catch (Exception e) {
             log.error("Error al procesar autenticación JWT: {}", e.getMessage());

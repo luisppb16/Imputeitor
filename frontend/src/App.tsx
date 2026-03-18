@@ -13,7 +13,9 @@ import type {
   ProjectDto,
   SaveEntriesResponse,
   TimeEntryDto,
+  ReportFormat,
   UserDto,
+  UserStatsDto,
   WeeklyTargetConfigDto,
 } from './types';
 
@@ -89,6 +91,11 @@ function App() {
   const [auditConfigs, setAuditConfigs] = useState<AuditConfig[]>([]);
   const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
   const [weeklyConfig, setWeeklyConfig] = useState<WeeklyTargetConfigDto | null>(null);
+  const [userStats, setUserStats] = useState<UserStatsDto>({
+    activeNow: 0,
+    totalRegistered: 0,
+    windowMinutes: 5,
+  });
 
   const [newUser, setNewUser] = useState<NewUserForm>(emptyNewUser);
   const [newProject, setNewProject] = useState<NewProjectForm>(emptyNewProject);
@@ -108,6 +115,7 @@ function App() {
     proyectos: true,
     auditoria: false,
   });
+  const [reportFormat, setReportFormat] = useState<ReportFormat>('xlsx');
 
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
@@ -142,7 +150,7 @@ function App() {
 
   async function loadInitialData(currentToken: string) {
     try {
-      const [projectData, entriesData, subordinateFlag, usersAllData] = await Promise.all([
+      const [projectData, entriesData, subordinateFlag, usersAllData, statsData] = await Promise.all([
         apiRequest<ProjectDto[]>('/api/projects', 'GET', currentToken),
         apiRequest<TimeEntryDto[]>(
           `/api/time-entries/my?from=${fromDate}&to=${toDate}`,
@@ -151,11 +159,13 @@ function App() {
         ),
         apiRequest<boolean>('/api/users/has-subordinates', 'GET', currentToken),
         apiRequest<UserDto[]>('/api/users/all', 'GET', currentToken),
+        apiRequest<UserStatsDto>('/api/users/stats?windowMinutes=5', 'GET', currentToken),
       ]);
       setProjects(projectData);
       setMyEntries(entriesData);
       setHasSubordinates(subordinateFlag);
       setAllUsers(usersAllData);
+      setUserStats(statsData);
 
       if (user?.systemRole === 'ADMIN') {
         await loadAdminData(currentToken);
@@ -265,7 +275,7 @@ function App() {
     setInfo('');
     try {
       const response = await fetch(
-        `${API_BASE_URL}/api/reports/export?from=${fromDate}&to=${toDate}`,
+        `${API_BASE_URL}/api/reports/export?from=${fromDate}&to=${toDate}&format=${reportFormat}`,
         {
           method: 'POST',
           headers: {
@@ -284,7 +294,7 @@ function App() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `reporte_${fromDate}_${toDate}.xlsx`;
+      a.download = `reporte_${fromDate}_${toDate}.${reportFormat}`;
       a.click();
       window.URL.revokeObjectURL(url);
       setInfo('Reporte exportado correctamente');
@@ -570,8 +580,12 @@ function App() {
                   <span>Imputaciones en rango</span>
                 </article>
                 <article className="kpi-card">
-                  <strong>{allUsers.length}</strong>
-                  <span>Usuarios activos</span>
+                  <strong>{userStats.activeNow}</strong>
+                  <span>Usuarios activos ({userStats.windowMinutes} min)</span>
+                </article>
+                <article className="kpi-card">
+                  <strong>{userStats.totalRegistered}</strong>
+                  <span>Usuarios registrados</span>
                 </article>
                 <article className="kpi-card">
                   <strong>{isAdmin ? hierarchyLinks.length : 0}</strong>
@@ -1103,7 +1117,19 @@ function App() {
 
           {activeTab === 'reports' && isManagerOrAdmin && (
             <section className="card">
-              <h2>Exportar reporte (XLSX)</h2>
+              <h2>Exportar reporte</h2>
+              <div className="date-filters">
+                <label>
+                  Formato
+                  <select
+                    value={reportFormat}
+                    onChange={(e) => setReportFormat(e.target.value as ReportFormat)}
+                  >
+                    <option value="xlsx">Excel (XLSX)</option>
+                    <option value="pdf">PDF</option>
+                  </select>
+                </label>
+              </div>
               <div className="checkboxes">
                 {Object.entries(sections).map(([key, value]) => (
                   <label key={key}>

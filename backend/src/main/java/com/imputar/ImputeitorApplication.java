@@ -6,9 +6,9 @@ import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication
 @EnableAsync
-public class ImputarApplication {
+public class ImputeitorApplication {
     public static void main(String[] args) {
-        SpringApplication.run(ImputarApplication.class, args);
+        SpringApplication.run(ImputeitorApplication.class, args);
     }
 }
 

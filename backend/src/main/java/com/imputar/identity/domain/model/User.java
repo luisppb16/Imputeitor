@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.OffsetDateTime;
+
 @Entity
 @Table(name = "users")
 @Getter
@@ -37,6 +39,9 @@ public class User extends BaseEntity {
 
     @Column(nullable = false)
     private boolean active = true;
+
+    @Column(name = "last_seen_at")
+    private OffsetDateTime lastSeenAt;
 
     public User(String employeeNumber, String email, String passwordHash,
                 String firstName, String lastName, SystemRole systemRole) {
