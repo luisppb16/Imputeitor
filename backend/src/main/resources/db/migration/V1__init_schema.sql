@@ -128,6 +128,11 @@ CREATE TABLE audit_events
 CREATE INDEX idx_audit_events_type ON audit_events (event_type);
 CREATE INDEX idx_audit_events_user ON audit_events (user_id);
 CREATE INDEX idx_audit_events_created_at ON audit_events (created_at);
+/*
+ * Copyright (c) 2026 Luis Paolo Pepe Barra (@LuisPPB16).
+ * All rights reserved.
+ */
+
 -- ============================================================
 -- CONFIGURACION DE AUDITORIA
 -- ============================================================

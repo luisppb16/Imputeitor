@@ -1,6 +1,6 @@
 ﻿spring:
   datasource:
-    url: ${DB_URL:jdbc:postgresql://${LOCALHOST:192.168.1.30}:5432/imputar?currentSchema=public}
+    url: ${DB_URL:jdbc:postgresql://${LOCALHOST:localhost}:5432/imputar?currentSchema=public}
     username: ${DB_USERNAME:imputar}
     password: ${DB_PASSWORD:imputar_password}
   jpa:
@@ -17,7 +17,7 @@
     default-schema: public
     schemas: public
   mail:
-    host: ${SMTP_HOST:${LOCALHOST:192.168.1.30}}
+    host: ${SMTP_HOST:${LOCALHOST:localhost}}
     port: ${SMTP_PORT:1025}
     username: ${SMTP_USERNAME:}
     password: ${SMTP_PASSWORD:}
@@ -38,7 +38,7 @@ app:
     restrict-to-corporate-domain: ${SMTP_RESTRICT_DOMAIN:false}
     corporate-domain: ${SMTP_CORPORATE_DOMAIN:}
   frontend:
-    url: ${FRONTEND_URL:http://${LOCALHOST:192.168.1.30}:3000}
+    url: ${FRONTEND_URL:http://${LOCALHOST:localhost}:3000}
 server:
   port: ${SERVER_PORT:8080}
   servlet:

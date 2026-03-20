@@ -20,7 +20,7 @@ SPA en React + TypeScript con dashboard estilo backoffice para gestionar la apli
 Archivo `frontend/.env` (basado en `frontend/.env.example`):
 
 - `VITE_LOCALHOST`: host por defecto para construir URL de API
-- `VITE_API_BASE_URL`: si se define, tiene prioridad total (ej. `http://192.168.1.30:8080`)
+- `VITE_API_BASE_URL`: si se define, tiene prioridad total (ej. `http://localhost:8080`)
 
 ## Ejecutar en desarrollo
 

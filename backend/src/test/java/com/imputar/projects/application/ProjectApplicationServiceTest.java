@@ -1,0 +1,278 @@
+/*
+ * Copyright (c) 2026 Luis Paolo Pepe Barra (@LuisPPB16).
+ * All rights reserved.
+ */
+
+package com.imputar.projects.application;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.imputar.projects.application.dto.CreateProjectRequest;
+import com.imputar.projects.application.dto.UpdateProjectRequest;
+import com.imputar.projects.application.dto.WeeklyTargetConfigDto;
+import com.imputar.projects.domain.model.Project;
+import com.imputar.projects.domain.model.WeeklyTargetConfig;
+import com.imputar.projects.domain.repository.ProjectRepository;
+import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
+import com.imputar.reporting.application.AuditApplicationService;
+import jakarta.persistence.EntityNotFoundException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
+
+@ExtendWith(MockitoExtension.class)
+class ProjectApplicationServiceTest {
+
+  @Mock private ProjectRepository projectRepository;
+
+  @Mock private WeeklyTargetConfigRepository weeklyTargetConfigRepository;
+
+  @Mock private AuditApplicationService auditApplicationService;
+
+  @InjectMocks private ProjectApplicationService service;
+
+  private CreateProjectRequest createProjectRequest() {
+    CreateProjectRequest request = new CreateProjectRequest();
+    request.setCode("PR-1");
+    request.setName("Project One");
+    request.setDescription("Important project");
+    request.setWeeklyTargetHoursOverride(new BigDecimal("35.5"));
+    return request;
+  }
+
+  private Project project(String code, String name) {
+    return new Project(code, name, "Description");
+  }
+
+  private InputStream inputStream(String content) {
+    return new java.io.ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
+  }
+
+  @Nested
+  class ListActiveProjects {
+
+    @Test
+    void shouldMapActiveProjectsToDtos() {
+      when(projectRepository.findByActiveTrueOrderByNameAsc())
+          .thenReturn(List.of(project("PR-1", "Project One")));
+
+      var result = service.listActiveProjects();
+
+      assertThat(result)
+          .singleElement()
+          .satisfies(
+              dto -> {
+                assertThat(dto.getCode()).isEqualTo("PR-1");
+                assertThat(dto.getName()).isEqualTo("Project One");
+              });
+    }
+  }
+
+  @Nested
+  class CreateProject {
+
+    @Test
+    void shouldThrowWhenProjectCodeAlreadyExists() {
+      CreateProjectRequest request = createProjectRequest();
+      when(projectRepository.existsByCode("PR-1")).thenReturn(true);
+
+      assertThatThrownBy(() -> service.createProject(request, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("Ya existe un proyecto con el código: PR-1");
+    }
+
+    @Test
+    void shouldCreateProjectAndAuditIt() {
+      UUID createdBy = UUID.randomUUID();
+      CreateProjectRequest request = createProjectRequest();
+      when(projectRepository.existsByCode("PR-1")).thenReturn(false);
+      when(projectRepository.save(any(Project.class)))
+          .thenAnswer(
+              invocation -> {
+                Project project = invocation.getArgument(0);
+                ReflectionTestUtils.setField(project, "id", UUID.randomUUID());
+                return project;
+              });
+
+      var result = service.createProject(request, createdBy, "127.0.0.1");
+
+      assertThat(result.getCode()).isEqualTo("PR-1");
+      assertThat(result.getWeeklyTargetHoursOverride()).isEqualByComparingTo("35.5");
+      verify(auditApplicationService)
+          .log(
+              eq("CREATE_PROJECT"),
+              eq(createdBy),
+              eq(null),
+              any(),
+              eq("Project"),
+              eq(null),
+              eq("PR-1"),
+              eq("127.0.0.1"),
+              eq("Proyecto creado"));
+    }
+  }
+
+  @Nested
+  class UpdateProject {
+
+    @Test
+    void shouldThrowWhenProjectDoesNotExist() {
+      UUID projectId = UUID.randomUUID();
+      when(projectRepository.findById(projectId)).thenReturn(Optional.empty());
+
+      assertThatThrownBy(
+              () ->
+                  service.updateProject(
+                      projectId, new UpdateProjectRequest(), UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(EntityNotFoundException.class)
+          .hasMessage("Proyecto no encontrado: " + projectId);
+    }
+
+    @Test
+    void shouldUpdateOnlyProvidedFields() {
+      UUID projectId = UUID.randomUUID();
+      Project project = project("PR-1", "Project One");
+      ReflectionTestUtils.setField(project, "id", projectId);
+      UpdateProjectRequest request = new UpdateProjectRequest();
+      request.setName("Updated");
+      request.setDescription("New description");
+      request.setActive(false);
+      request.setWeeklyTargetHoursOverride(new BigDecimal("41.0"));
+      when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
+      when(projectRepository.save(project)).thenReturn(project);
+
+      var result = service.updateProject(projectId, request, UUID.randomUUID(), "127.0.0.1");
+
+      assertThat(result.getName()).isEqualTo("Updated");
+      assertThat(result.getDescription()).isEqualTo("New description");
+      assertThat(result.isActive()).isFalse();
+      assertThat(result.getWeeklyTargetHoursOverride()).isEqualByComparingTo("41.0");
+      verify(auditApplicationService)
+          .log(
+              eq("UPDATE_PROJECT"),
+              any(),
+              eq(null),
+              eq(projectId.toString()),
+              eq("Project"),
+              eq("PR-1"),
+              eq("Updated"),
+              eq("127.0.0.1"),
+              eq("Proyecto actualizado"));
+    }
+  }
+
+  @Nested
+  class BulkImportProjects {
+
+    @Test
+    void shouldCreateUpdateAndCountFailures() {
+      UUID importedBy = UUID.randomUUID();
+      Project existing = project("PR-1", "Original");
+      when(projectRepository.findByCode("PR-1")).thenReturn(Optional.of(existing));
+      when(projectRepository.findByCode("PR-2")).thenReturn(Optional.empty());
+      when(projectRepository.save(any(Project.class)))
+          .thenAnswer(invocation -> invocation.getArgument(0));
+
+      String csv =
+          String.join(
+              "\n",
+              "code,name,description,override",
+              "PR-1,Updated,Updated description,",
+              "PR-2,Created,Description,32.5",
+              "BROKEN");
+
+      var response = service.bulkImportProjects(inputStream(csv), importedBy, "127.0.0.1");
+
+      assertThat(response.isSuccess()).isTrue();
+      assertThat(response.getData()).isEqualTo(2);
+      assertThat(response.getMessage()).contains("1 creados, 1 actualizados, 1 fallidos");
+      assertThat(existing.getName()).isEqualTo("Updated");
+      verify(auditApplicationService)
+          .log(
+              "IMPORT_PROJECTS_CSV",
+              importedBy,
+              null,
+              null,
+              null,
+              null,
+              "creados=1,actualizados=1,fallidos=1",
+              "127.0.0.1",
+              "Importación masiva de proyectos CSV");
+    }
+
+    @Test
+    void shouldWrapCsvReadErrors() {
+      InputStream nullStream = null;
+
+      assertThatThrownBy(
+              () -> service.bulkImportProjects(nullStream, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("Error al leer el CSV");
+    }
+  }
+
+  @Nested
+  class WeeklyTargetConfigOperations {
+
+    @Test
+    void shouldThrowWhenWeeklyTargetConfigIsMissing() {
+      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of());
+
+      assertThatThrownBy(() -> service.getWeeklyTargetConfig())
+          .isInstanceOf(EntityNotFoundException.class)
+          .hasMessage("Configuración no encontrada");
+    }
+
+    @Test
+    void shouldUpdateWeeklyTargetConfigAndAuditIt() {
+      UUID updatedBy = UUID.randomUUID();
+      WeeklyTargetConfig config = new WeeklyTargetConfig();
+      UUID configId = UUID.randomUUID();
+      ReflectionTestUtils.setField(config, "id", configId);
+      config.setTargetHours(new BigDecimal("40.0"));
+      config.setDailyMaxHours(new BigDecimal("10.0"));
+      config.setWarnOnExceed(true);
+      WeeklyTargetConfigDto request =
+          WeeklyTargetConfigDto.builder()
+              .targetHours(new BigDecimal("37.5"))
+              .dailyMaxHours(new BigDecimal("9.5"))
+              .warnOnExceed(false)
+              .build();
+      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+      when(weeklyTargetConfigRepository.save(config)).thenReturn(config);
+
+      var result = service.updateWeeklyTargetConfig(request, updatedBy, "127.0.0.1");
+
+      assertThat(result.getTargetHours()).isEqualByComparingTo("37.5");
+      assertThat(result.getDailyMaxHours()).isEqualByComparingTo("9.5");
+      assertThat(result.getWarnOnExceed()).isFalse();
+      assertThat(config.getUpdatedBy()).isEqualTo(updatedBy);
+      verify(auditApplicationService)
+          .log(
+              "CONFIG_CHANGE",
+              updatedBy,
+              null,
+              configId.toString(),
+              "WeeklyTargetConfig",
+              "40.0/10.0",
+              "37.5/9.5",
+              "127.0.0.1",
+              "Config semanal actualizada");
+    }
+  }
+}

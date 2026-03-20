@@ -1,12 +1,16 @@
-package com.imputar.shared.infrastructure.security;
+/*
+ * Copyright (c) 2026 Luis Paolo Pepe Barra (@LuisPPB16).
+ * All rights reserved.
+ */
 
-import lombok.Getter;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
+package com.imputar.shared.infrastructure.security;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
+import lombok.Getter;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 @Getter
 public class AppUserDetails implements UserDetails {

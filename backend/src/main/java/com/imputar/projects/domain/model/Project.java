@@ -1,10 +1,16 @@
+/*
+ * Copyright (c) 2026 Luis Paolo Pepe Barra (@LuisPPB16).
+ * All rights reserved.
+ */
+
 package com.imputar.projects.domain.model;
 import com.imputar.shared.domain.BaseEntity;
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import java.math.BigDecimal;
+
 @Entity
 @Table(name = "projects")
 @Getter @Setter @NoArgsConstructor

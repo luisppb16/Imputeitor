@@ -2,7 +2,7 @@
 REM Script para levantar los servicios de Imputeitor sin docker-compose
 REM Levanta PostgreSQL, Maildev, Backend y Frontend
 
-set "$LOCALHOST=192.168.1.30"
+set "$LOCALHOST=localhost"
 
 echo Starting Imputeitor services...
 

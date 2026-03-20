@@ -11,7 +11,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U imputar -d imputar"]
+      test: [ "CMD-SHELL", "pg_isready -U imputar -d imputar" ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -33,7 +33,7 @@ services:
       DB_USERNAME: ${DB_USERNAME:-imputar}
       DB_PASSWORD: ${DB_PASSWORD:-imputar_password}
       JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-en-produccion-minimo-256-bits-123456}
-      FRONTEND_URL: ${FRONTEND_URL:-http://${LOCALHOST:-192.168.1.30}:3000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://${LOCALHOST:-localhost}:3000}
       SMTP_HOST: ${SMTP_HOST:-maildev}
       SMTP_PORT: ${SMTP_PORT:-1025}
       SMTP_FROM: ${SMTP_FROM:-noreply@imputar.local}

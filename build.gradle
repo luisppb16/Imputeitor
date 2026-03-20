@@ -1,8 +1,14 @@
+/*
+ * Copyright (c) 2026 Luis Paolo Pepe Barra (@LuisPPB16).
+ * All rights reserved.
+ */
+
 plugins {
     id 'java'
     id 'war'
     id 'org.springframework.boot' version '3.5.11'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'jacoco'
 }
 
 group = 'com.luisppb16'
@@ -78,8 +84,58 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+def jacocoExclusions = [
+        'com/imputar/ImputeitorApplication*',
+        'com/imputar/**/application/dto/**',
+        'com/imputar/**/domain/model/**',
+        'com/imputar/**/domain/repository/**',
+        'com/imputar/**/infrastructure/web/**',
+        'com/imputar/shared/infrastructure/security/SecurityConfig*',
+        'com/imputar/shared/domain/BaseEntity*',
+        'com/imputar/shared/infrastructure/web/ApiResponse*'
+]
+
 tasks.named('test') {
     useJUnitPlatform()
+    // Keep regular test runs free of JaCoCo agent to avoid duplicate -javaagent issues in IDE runs.
+    doFirst {
+        jvmArgs = jvmArgs.findAll { !it.contains('jacoco') }
+    }
+}
+
+def jacocoTestTask = tasks.register('jacocoTest', Test) {
+    group = 'verification'
+    description = 'Runs tests with JaCoCo instrumentation enabled.'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    jacoco {
+        destinationFile = file("$buildDir/jacoco/jacocoTest.exec")
+    }
+}
+
+tasks.named('jacocoTestReport') {
+    dependsOn jacocoTestTask
+    executionData(layout.buildDirectory.file('jacoco/jacocoTest.exec'))
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    classDirectories.setFrom(
+            sourceSets.main.output.asFileTree.matching {
+                exclude jacocoExclusions
+            }
+    )
+}
+
+tasks.named('jacocoTestCoverageVerification') {
+    dependsOn jacocoTestTask
+    executionData(layout.buildDirectory.file('jacoco/jacocoTest.exec'))
+    classDirectories.setFrom(
+            sourceSets.main.output.asFileTree.matching {
+                exclude jacocoExclusions
+            }
+    )
 }
 
 tasks.withType(JavaCompile).configureEach {

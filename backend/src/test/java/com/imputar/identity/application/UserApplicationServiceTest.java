@@ -1,0 +1,328 @@
+/*
+ * Copyright (c) 2026 Luis Paolo Pepe Barra (@LuisPPB16).
+ * All rights reserved.
+ */
+
+package com.imputar.identity.application;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import com.imputar.identity.application.dto.BulkImportResult;
+import com.imputar.identity.application.dto.CreateUserRequest;
+import com.imputar.identity.application.dto.UpdateUserRequest;
+import com.imputar.identity.domain.model.SystemRole;
+import com.imputar.identity.domain.model.User;
+import com.imputar.identity.domain.repository.UserRepository;
+import com.imputar.notification.application.EmailApplicationService;
+import com.imputar.reporting.application.AuditApplicationService;
+import jakarta.persistence.EntityNotFoundException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.util.ReflectionTestUtils;
+
+@ExtendWith(MockitoExtension.class)
+class UserApplicationServiceTest {
+
+  @Mock private UserRepository userRepository;
+
+  @Mock private PasswordEncoder passwordEncoder;
+
+  @Mock private EmailApplicationService emailApplicationService;
+
+  @Mock private AuditApplicationService auditApplicationService;
+
+  @InjectMocks private UserApplicationService service;
+
+  private CreateUserRequest createUserRequest() {
+    CreateUserRequest request = new CreateUserRequest();
+    request.setEmployeeNumber("EMP-1");
+    request.setEmail("user@example.com");
+    request.setFirstName("Ana");
+    request.setLastName("López");
+    request.setSystemRole("ADMIN");
+    return request;
+  }
+
+  private InputStream inputStream(String content) {
+    return new java.io.ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
+  }
+
+  private User user(String employeeNumber, SystemRole role, boolean active) {
+    User user =
+        new User(
+            employeeNumber,
+            employeeNumber.toLowerCase() + "@example.com",
+            "hash",
+            "Ana",
+            "López",
+            role);
+    user.setActive(active);
+    return user;
+  }
+
+  @Nested
+  class ListUsers {
+
+    @Test
+    void shouldMapPagedUsersToDtos() {
+      User user = user("EMP-1", SystemRole.ADMIN, true);
+      when(userRepository.findAll(PageRequest.of(0, 10))).thenReturn(new PageImpl<>(List.of(user)));
+
+      var result = service.listUsers(PageRequest.of(0, 10));
+
+      assertThat(result.getContent())
+          .singleElement()
+          .satisfies(
+              dto -> {
+                assertThat(dto.getEmployeeNumber()).isEqualTo("EMP-1");
+                assertThat(dto.getSystemRole()).isEqualTo("ADMIN");
+              });
+    }
+  }
+
+  @Nested
+  class ListAllActiveUsers {
+
+    @Test
+    void shouldReturnOnlyActiveUsers() {
+      when(userRepository.findAll())
+          .thenReturn(
+              List.of(
+                  user("EMP-1", SystemRole.USER, true), user("EMP-2", SystemRole.ADMIN, false)));
+
+      var result = service.listAllActiveUsers();
+
+      assertThat(result).extracting(dto -> dto.getEmployeeNumber()).containsExactly("EMP-1");
+    }
+  }
+
+  @Nested
+  class GetUserStats {
+
+    @Test
+    void shouldClampWindowMinutesToAtLeastOneMinute() {
+      when(userRepository.countByActiveTrueAndLastSeenAtAfter(any(OffsetDateTime.class)))
+          .thenReturn(3L);
+      when(userRepository.count()).thenReturn(12L);
+
+      var result = service.getUserStats(0);
+
+      assertThat(result.getWindowMinutes()).isEqualTo(1);
+      assertThat(result.getActiveNow()).isEqualTo(3L);
+      assertThat(result.getTotalRegistered()).isEqualTo(12L);
+    }
+  }
+
+  @Nested
+  class CreateUser {
+
+    @Test
+    void shouldThrowWhenEmployeeNumberAlreadyExists() {
+      CreateUserRequest request = createUserRequest();
+      when(userRepository.existsByEmployeeNumber("EMP-1")).thenReturn(true);
+
+      assertThatThrownBy(() -> service.createUser(request, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("Ya existe un usuario con el número de empleado: EMP-1");
+
+      verify(userRepository, never()).existsByEmail(any());
+      verifyNoInteractions(passwordEncoder, emailApplicationService, auditApplicationService);
+    }
+
+    @Test
+    void shouldThrowWhenEmailAlreadyExists() {
+      CreateUserRequest request = createUserRequest();
+      when(userRepository.existsByEmployeeNumber("EMP-1")).thenReturn(false);
+      when(userRepository.existsByEmail("user@example.com")).thenReturn(true);
+
+      assertThatThrownBy(() -> service.createUser(request, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("Ya existe un usuario con el email: user@example.com");
+
+      verifyNoInteractions(passwordEncoder, emailApplicationService, auditApplicationService);
+    }
+
+    @Test
+    void shouldCreateUserAndSendWelcomeEmail() {
+      UUID createdBy = UUID.randomUUID();
+      CreateUserRequest request = createUserRequest();
+      when(userRepository.existsByEmployeeNumber("EMP-1")).thenReturn(false);
+      when(userRepository.existsByEmail("user@example.com")).thenReturn(false);
+      when(passwordEncoder.encode("EMP-1")).thenReturn("encoded-password");
+      when(userRepository.save(any(User.class)))
+          .thenAnswer(
+              invocation -> {
+                User saved = invocation.getArgument(0);
+                ReflectionTestUtils.setField(saved, "id", UUID.randomUUID());
+                return saved;
+              });
+
+      var result = service.createUser(request, createdBy, "127.0.0.1");
+
+      assertThat(result.getEmployeeNumber()).isEqualTo("EMP-1");
+      assertThat(result.getEmail()).isEqualTo("user@example.com");
+      assertThat(result.getSystemRole()).isEqualTo("ADMIN");
+      verify(emailApplicationService).sendWelcomeEmail("user@example.com", "Ana López", "EMP-1");
+      verify(auditApplicationService)
+          .log(
+              eq("CREATE_USER"),
+              eq(createdBy),
+              eq(null),
+              any(),
+              eq("User"),
+              eq(null),
+              eq("EMP-1"),
+              eq("127.0.0.1"),
+              eq("Usuario creado"));
+    }
+  }
+
+  @Nested
+  class UpdateUser {
+
+    @Test
+    void shouldThrowWhenUserDoesNotExist() {
+      UUID userId = UUID.randomUUID();
+      when(userRepository.findById(userId)).thenReturn(Optional.empty());
+
+      assertThatThrownBy(
+              () ->
+                  service.updateUser(
+                      userId, new UpdateUserRequest(), UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(EntityNotFoundException.class)
+          .hasMessage("Usuario no encontrado: " + userId);
+    }
+
+    @Test
+    void shouldUpdateOnlyProvidedFieldsAndFallbackToUserRoleWhenRoleIsInvalid() {
+      UUID userId = UUID.randomUUID();
+      User user = user("EMP-1", SystemRole.ADMIN, true);
+      ReflectionTestUtils.setField(user, "id", userId);
+      UpdateUserRequest request = new UpdateUserRequest();
+      request.setEmail("updated@example.com");
+      request.setFirstName("María");
+      request.setSystemRole("invalid-role");
+      request.setActive(false);
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+      when(userRepository.save(user)).thenReturn(user);
+
+      var result = service.updateUser(userId, request, UUID.randomUUID(), "127.0.0.1");
+
+      assertThat(result.getEmail()).isEqualTo("updated@example.com");
+      assertThat(result.getFirstName()).isEqualTo("María");
+      assertThat(result.getSystemRole()).isEqualTo("USER");
+      assertThat(result.isActive()).isFalse();
+      verify(auditApplicationService)
+          .log(
+              eq("UPDATE_USER"),
+              any(),
+              eq(null),
+              eq(userId.toString()),
+              eq("User"),
+              eq("EMP-1/ADMIN"),
+              eq("invalid-role"),
+              eq("127.0.0.1"),
+              eq("Usuario actualizado"));
+    }
+  }
+
+  @Nested
+  class ResetUserPassword {
+
+    @Test
+    void shouldResetPasswordAndMarkFirstLogin() {
+      UUID userId = UUID.randomUUID();
+      User user = user("EMP-1", SystemRole.USER, true);
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+      when(passwordEncoder.encode("EMP-1")).thenReturn("reset-hash");
+
+      service.resetUserPassword(userId, UUID.randomUUID(), "127.0.0.1");
+
+      assertThat(user.getPasswordHash()).isEqualTo("reset-hash");
+      assertThat(user.isFirstLogin()).isTrue();
+      verify(userRepository).save(user);
+      verify(auditApplicationService)
+          .log(
+              eq("PASSWORD_CHANGE"),
+              any(),
+              eq(null),
+              eq(userId.toString()),
+              eq("User"),
+              eq(null),
+              eq("RESET_BY_ADMIN"),
+              eq("127.0.0.1"),
+              eq("Contraseña reseteada por admin"));
+    }
+  }
+
+  @Nested
+  class BulkImportUsers {
+
+    @Test
+    void shouldCreateUpdateAndTrackFailuresDuringImport() {
+      UUID importedBy = UUID.randomUUID();
+      User existing = user("EMP-1", SystemRole.USER, true);
+      when(userRepository.findByEmployeeNumber("EMP-1")).thenReturn(Optional.of(existing));
+      when(userRepository.findByEmployeeNumber("EMP-2")).thenReturn(Optional.empty());
+      when(passwordEncoder.encode("EMP-2")).thenReturn("hash-2");
+      when(userRepository.save(any(User.class)))
+          .thenAnswer(invocation -> invocation.getArgument(0));
+
+      String csv =
+          String.join(
+              "\n",
+              "employeeNumber,email,firstName,lastName,role",
+              "EMP-1,updated@example.com,Ana,López,ADMIN",
+              "EMP-2,new@example.com,Carlos,Pérez,invalid-role",
+              "BROKEN");
+
+      BulkImportResult result = service.bulkImportUsers(inputStream(csv), importedBy, "127.0.0.1");
+
+      assertThat(result.getUpdated()).isEqualTo(1);
+      assertThat(result.getCreated()).isEqualTo(1);
+      assertThat(result.getFailed()).isEqualTo(1);
+      assertThat(result.getErrors()).singleElement().isEqualTo("Fila 4: formato inválido");
+      assertThat(existing.getEmail()).isEqualTo("updated@example.com");
+      verify(auditApplicationService)
+          .log(
+              "IMPORT_USERS_CSV",
+              importedBy,
+              null,
+              null,
+              null,
+              null,
+              "creados=1,actualizados=1,fallidos=1",
+              "127.0.0.1",
+              "Importación masiva de usuarios CSV");
+    }
+
+    @Test
+    void shouldWrapCsvReadErrors() {
+      InputStream nullStream = null;
+
+      assertThatThrownBy(() -> service.bulkImportUsers(nullStream, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("Error al leer el CSV");
+    }
+  }
+}
