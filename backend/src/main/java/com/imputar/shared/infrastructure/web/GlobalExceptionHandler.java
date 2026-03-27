@@ -33,7 +33,8 @@ public class GlobalExceptionHandler {
               String field = ((FieldError) error).getField();
               errors.put(field, error.getDefaultMessage());
             });
-    return ResponseEntity.badRequest().body(ApiResponse.error("Errores de validación"));
+    return ResponseEntity.badRequest()
+        .body(ApiResponse.<Map<String, String>>builder().success(false).message("Errores de validación").data(errors).build());
   }
 
   @ExceptionHandler(EntityNotFoundException.class)
@@ -42,13 +43,15 @@ public class GlobalExceptionHandler {
   }
 
   @ExceptionHandler(BadCredentialsException.class)
-  public ResponseEntity<ApiResponse<Void>> handleBadCredentials(BadCredentialsException ex) {
+  public ResponseEntity<ApiResponse<Void>> handleBadCredentials(BadCredentialsException _ex) {
+    log.warn("Intento de login con credenciales incorrectas");
     return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
         .body(ApiResponse.error("Credenciales incorrectas"));
   }
 
   @ExceptionHandler(AccessDeniedException.class)
-  public ResponseEntity<ApiResponse<Void>> handleAccessDenied(AccessDeniedException ex) {
+  public ResponseEntity<ApiResponse<Void>> handleAccessDenied(AccessDeniedException _ex) {
+    log.warn("Acceso denegado para el recurso solicitado");
     return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ApiResponse.error("Acceso denegado"));
   }
 

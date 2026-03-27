@@ -7,6 +7,7 @@ package com.imputar.shared.infrastructure.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.UUID;
 import javax.crypto.SecretKey;
@@ -25,7 +26,7 @@ public class JwtTokenProvider {
   private long jwtExpiration;
 
   private SecretKey getSigningKey() {
-    byte[] keyBytes = jwtSecret.getBytes();
+    byte[] keyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
     return Keys.hmacShaKeyFor(keyBytes);
   }
 

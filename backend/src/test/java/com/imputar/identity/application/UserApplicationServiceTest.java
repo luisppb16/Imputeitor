@@ -8,6 +8,7 @@ package com.imputar.identity.application;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -182,7 +183,8 @@ class UserApplicationServiceTest {
       assertThat(result.getEmployeeNumber()).isEqualTo("EMP-1");
       assertThat(result.getEmail()).isEqualTo("user@example.com");
       assertThat(result.getSystemRole()).isEqualTo("ADMIN");
-      verify(emailApplicationService).sendWelcomeEmail("user@example.com", "Ana López", "EMP-1");
+      verify(emailApplicationService)
+          .sendWelcomeEmail(eq("user@example.com"), eq("Ana López"), eq("EMP-1"), anyString());
       verify(auditApplicationService)
           .log(
               eq("CREATE_USER"),
@@ -301,7 +303,9 @@ class UserApplicationServiceTest {
       assertThat(result.getUpdated()).isEqualTo(1);
       assertThat(result.getCreated()).isEqualTo(1);
       assertThat(result.getFailed()).isEqualTo(1);
-      assertThat(result.getErrors()).singleElement().isEqualTo("Fila 4: formato inválido");
+      assertThat(result.getErrors())
+          .singleElement()
+          .satisfies(error -> assertThat(error).contains("Fila 4: Formato inválido"));
       assertThat(existing.getEmail()).isEqualTo("updated@example.com");
       verify(auditApplicationService)
           .log(

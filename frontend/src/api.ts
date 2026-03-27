@@ -25,6 +25,10 @@ export async function apiRequest<T>(
 
     if (!response.ok) {
         const text = await response.text();
+        if (response.status === 401) {
+            window.dispatchEvent(new Event('unauthorized'));
+            throw new Error('Sesión expirada. Por favor, inicia sesión de nuevo.');
+        }
         throw new Error(text || `HTTP ${response.status}`);
     }
 
@@ -35,4 +39,3 @@ export async function apiRequest<T>(
 
     return json.data;
 }
-

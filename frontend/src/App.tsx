@@ -338,11 +338,31 @@ function App() {
     );
     const isAdmin = user?.systemRole === 'ADMIN';
 
+    function doLogout() {
+        localStorage.removeItem('imputeitor_token');
+        setToken('');
+        setUser(null);
+        setLines([emptyLine()]);
+        setWarnings([]);
+        setError('');
+        setInfo('');
+    }
+
     useEffect(() => {
         const savedToken = localStorage.getItem('imputeitor_token');
         if (!savedToken) return;
         setToken(savedToken);
         void hydrateSession(savedToken);
+    }, []);
+
+    useEffect(() => {
+        const handleUnauthorized = () => {
+            doLogout();
+            setError('Sesión expirada. Por favor, inicia sesión de nuevo.');
+        };
+
+        window.addEventListener('unauthorized', handleUnauthorized);
+        return () => window.removeEventListener('unauthorized', handleUnauthorized);
     }, []);
 
     useEffect(() => {
@@ -699,15 +719,6 @@ function App() {
         }
     }
 
-    function doLogout() {
-        localStorage.removeItem('imputeitor_token');
-        setToken('');
-        setUser(null);
-        setLines([emptyLine()]);
-        setWarnings([]);
-        setError('');
-        setInfo('');
-    }
 
     const visibleTabs = useMemo(
         () =>

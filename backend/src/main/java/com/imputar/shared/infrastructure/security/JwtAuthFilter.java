@@ -47,9 +47,12 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if (userDetails instanceof AppUserDetails appUser) {
           userPresenceService.markSeen(appUser.getUserId());
         }
+      } else {
+        SecurityContextHolder.clearContext();
       }
     } catch (Exception e) {
       log.error("Error al procesar autenticación JWT: {}", e.getMessage());
+      SecurityContextHolder.clearContext();
     }
     filterChain.doFilter(request, response);
   }

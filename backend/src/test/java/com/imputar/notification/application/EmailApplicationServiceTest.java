@@ -74,7 +74,7 @@ class EmailApplicationServiceTest {
           .when(mailSender)
           .send(any(SimpleMailMessage.class));
 
-      service.sendWelcomeEmail("user@example.com", "Ana", "EMP-1");
+      service.sendWelcomeEmail("user@example.com", "Ana", "EMP-1", "activation-token-123");
 
       verify(mailSender).send(any(SimpleMailMessage.class));
     }

@@ -92,8 +92,9 @@ public class UserApplicationService {
         ipAddress,
         "Usuario creado");
 
+    String activationToken = UUID.randomUUID().toString();
     emailApplicationService.sendWelcomeEmail(
-        user.getEmail(), user.getFullName(), user.getEmployeeNumber());
+        user.getEmail(), user.getFullName(), user.getEmployeeNumber(), activationToken);
     return AuthApplicationService.toDto(user);
   }
 
@@ -153,51 +154,9 @@ public class UserApplicationService {
   @Transactional
   public BulkImportResult bulkImportUsers(
       InputStream csvStream, UUID importedBy, String ipAddress) {
-    int created = 0, updated = 0, failed = 0;
     List<String> errors = new ArrayList<>();
-
-    try (CSVReader reader = new CSVReader(new InputStreamReader(csvStream))) {
-      String[] headers = reader.readNext(); // skip header
-      String[] line;
-      int row = 1;
-      while ((line = reader.readNext()) != null) {
-        row++;
-        try {
-          if (line.length < 2) {
-            errors.add("Fila " + row + ": formato inválido");
-            failed++;
-            continue;
-          }
-          String empNum = line[0].trim();
-          String email = line[1].trim();
-          String firstName = line.length > 2 ? line[2].trim() : null;
-          String lastName = line.length > 3 ? line[3].trim() : null;
-          String roleStr = line.length > 4 ? line[4].trim() : "USER";
-
-          Optional<User> existing = userRepository.findByEmployeeNumber(empNum);
-          if (existing.isPresent()) {
-            User u = existing.get();
-            u.setEmail(email);
-            if (firstName != null) u.setFirstName(firstName);
-            if (lastName != null) u.setLastName(lastName);
-            userRepository.save(u);
-            updated++;
-          } else {
-            SystemRole role = parseRole(roleStr);
-            User u =
-                new User(empNum, email, passwordEncoder.encode(empNum), firstName, lastName, role);
-            userRepository.save(u);
-            created++;
-          }
-        } catch (Exception e) {
-          errors.add("Fila " + row + ": " + e.getMessage());
-          failed++;
-        }
-      }
-    } catch (Exception e) {
-      throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage());
-    }
-
+    BulkImportResult result = processCsvStream(csvStream, errors);
+    
     auditApplicationService.log(
         "IMPORT_USERS_CSV",
         importedBy,
@@ -205,16 +164,71 @@ public class UserApplicationService {
         null,
         null,
         null,
-        "creados=" + created + ",actualizados=" + updated + ",fallidos=" + failed,
+        "creados=" + result.getCreated() + ",actualizados=" + result.getUpdated() + ",fallidos=" + result.getFailed(),
         ipAddress,
         "Importación masiva de usuarios CSV");
 
+    return result;
+  }
+
+  private BulkImportResult processCsvStream(InputStream csvStream, List<String> errors) {
+    ImportCounters counters = new ImportCounters();
+
+    try (CSVReader reader = new CSVReader(new InputStreamReader(csvStream))) {
+      reader.readNext(); // skip header
+      String[] line;
+      int row = 1;
+      while ((line = reader.readNext()) != null) {
+        row++;
+        processCsvLine(line, row, errors, counters);
+      }
+    } catch (Exception e) {
+      throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage());
+    }
+
     return BulkImportResult.builder()
-        .created(created)
-        .updated(updated)
-        .failed(failed)
+        .created(counters.created)
+        .updated(counters.updated)
+        .failed(counters.failed)
         .errors(errors)
         .build();
+  }
+
+  private void processCsvLine(String[] line, int row, List<String> errors, ImportCounters counters) {
+    try {
+      if (line.length < 2) {
+        throw new IllegalArgumentException("Formato inválido: se requieren al menos número de empleado y email");
+      }
+      String empNum = line[0].trim();
+      String email = line[1].trim();
+      String firstName = line.length > 2 ? line[2].trim() : null;
+      String lastName = line.length > 3 ? line[3].trim() : null;
+      String roleStr = line.length > 4 ? line[4].trim() : "USER";
+
+      Optional<User> existing = userRepository.findByEmployeeNumber(empNum);
+      if (existing.isPresent()) {
+        User u = existing.get();
+        u.setEmail(email);
+        if (firstName != null) u.setFirstName(firstName);
+        if (lastName != null) u.setLastName(lastName);
+        userRepository.save(u);
+        counters.updated++;
+      } else {
+        SystemRole role = parseRole(roleStr);
+        User u = new User(empNum, email, passwordEncoder.encode(empNum), firstName, lastName, role);
+        userRepository.save(u);
+        counters.created++;
+      }
+    } catch (Exception e) {
+      errors.add("Fila " + row + ": " + e.getMessage());
+      counters.failed++;
+    }
+  }
+
+  private static class ImportCounters {
+    int created = 0;
+    int updated = 0;
+    int failed = 0;
   }
 
   private SystemRole parseRole(String role) {

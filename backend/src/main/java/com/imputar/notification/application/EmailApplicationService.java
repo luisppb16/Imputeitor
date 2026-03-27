@@ -34,7 +34,7 @@ public class EmailApplicationService {
 
   @Async
   public void sendPasswordResetEmail(String toEmail, String token, String employeeName) {
-    if (!isEmailAllowed(toEmail)) {
+    if (restrictToCorporateDomain && corporateDomain != null && !corporateDomain.isBlank() && !toEmail.endsWith("@" + corporateDomain)) {
       log.warn("Email {} no está permitido por la política de dominio corporativo", toEmail);
       return;
     }
@@ -53,24 +53,21 @@ public class EmailApplicationService {
   }
 
   @Async
-  public void sendWelcomeEmail(String toEmail, String employeeName, String employeeNumber) {
-    if (!isEmailAllowed(toEmail)) return;
+  public void sendWelcomeEmail(String toEmail, String employeeName, String employeeNumber, String activationToken) {
+    if (restrictToCorporateDomain && corporateDomain != null && !corporateDomain.isBlank() && !toEmail.endsWith("@" + corporateDomain)) {
+      log.warn("Email {} no está permitido por la política de dominio corporativo", toEmail);
+      return;
+    }
     try {
       SimpleMailMessage message = new SimpleMailMessage();
       message.setFrom(fromEmail);
       message.setTo(toEmail);
       message.setSubject("Bienvenido al Sistema de Imputación de Horas");
-      message.setText(buildWelcomeEmailBody(employeeName, employeeNumber));
+      message.setText(buildWelcomeEmailBody(employeeName, employeeNumber, activationToken));
       mailSender.send(message);
     } catch (Exception e) {
       log.error("Error al enviar email de bienvenida a {}: {}", toEmail, e.getMessage());
     }
-  }
-
-  private boolean isEmailAllowed(String email) {
-    if (!restrictToCorporateDomain || corporateDomain == null || corporateDomain.isBlank())
-      return true;
-    return email.endsWith("@" + corporateDomain);
   }
 
   private String buildResetEmailBody(String name, String resetUrl) {
@@ -92,7 +89,7 @@ public class EmailApplicationService {
         name, resetUrl);
   }
 
-  private String buildWelcomeEmailBody(String name, String employeeNumber) {
+  private String buildWelcomeEmailBody(String name, String employeeNumber, String activationToken) {
     return String.format(
         """
                 Hola %s,
@@ -100,12 +97,12 @@ public class EmailApplicationService {
                 Tu cuenta en el Sistema de Imputación de Horas ha sido creada.
 
                 - Número de empleado: %s
-                - Contraseña inicial: %s (deberás cambiarla en tu primer acceso)
+                - Enlace de activación: %s
 
                 Accede al sistema en: %s
 
                 Sistema de Imputación de Horas
                 """,
-        name, employeeNumber, employeeNumber, frontendUrl);
+        name, employeeNumber, activationToken, frontendUrl);
   }
 }

@@ -18,7 +18,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.*;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +25,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 public class TimeTrackingApplicationService {
+  private static final String ENTITY_NAME = "TimeEntry";
+
   private final TimeEntryRepository timeEntryRepository;
   private final ProjectRepository projectRepository;
   private final WeeklyTargetConfigRepository weeklyTargetConfigRepository;
@@ -34,6 +35,10 @@ public class TimeTrackingApplicationService {
 
   @Transactional
   public SaveEntriesResponse saveEntries(UUID userId, SaveEntriesRequest request, String ip) {
+    if (request.getEntries() == null || request.getEntries().isEmpty()) {
+      return SaveEntriesResponse.builder().saved(List.of()).warnings(List.of()).build();
+    }
+
     WeeklyTargetConfig config = getConfig();
     List<TimeEntryDto> saved = new ArrayList<>();
     List<ValidationWarning> warnings = new ArrayList<>();
@@ -76,15 +81,15 @@ public class TimeTrackingApplicationService {
         userId,
         null,
         null,
-        "TimeEntry",
+        ENTITY_NAME,
         null,
         saved.size() + " entradas",
         ip,
         "Imputacion guardada");
     if (config.isWarnOnExceed() && !request.getEntries().isEmpty()) {
-      LocalDate d = request.getEntries().get(0).getEntryDate();
-      LocalDate ws = d.with(WeekFields.ISO.dayOfWeek(), 1),
-          we = d.with(WeekFields.ISO.dayOfWeek(), 7);
+      LocalDate d = request.getEntries().getFirst().getEntryDate();
+      LocalDate ws = d.with(WeekFields.ISO.dayOfWeek(), 1);
+      LocalDate we = d.with(WeekFields.ISO.dayOfWeek(), 7);
       BigDecimal wt = timeEntryRepository.sumHoursByUserAndWeek(userId, ws, we);
       if (wt.compareTo(config.getTargetHours()) < 0)
         warnings.add(
@@ -119,7 +124,7 @@ public class TimeTrackingApplicationService {
             ? userIds
             : userIds.stream()
                 .filter(hierarchyVisibilityService.getVisibleUserIds(requesterId)::contains)
-                .collect(Collectors.toList());
+                .toList();
     return timeEntryRepository
         .findByUserIdInAndEntryDateBetweenOrderByEntryDateDesc(allowed, from, to)
         .stream()
@@ -152,7 +157,7 @@ public class TimeTrackingApplicationService {
         adminId,
         null,
         entryId.toString(),
-        "TimeEntry",
+        ENTITY_NAME,
         old,
         e.getHours() + "h - " + e.getEntryDate(),
         ip,
@@ -173,7 +178,7 @@ public class TimeTrackingApplicationService {
         adminId,
         null,
         entryId.toString(),
-        "TimeEntry",
+        ENTITY_NAME,
         old,
         null,
         ip,
@@ -181,7 +186,8 @@ public class TimeTrackingApplicationService {
   }
 
   private WeeklyTargetConfig getConfig() {
-    return weeklyTargetConfigRepository.findAll().stream().findFirst().orElseThrow();
+    return weeklyTargetConfigRepository.findAll().stream().findFirst()
+        .orElseThrow(() -> new IllegalStateException("No se encontró configuración de horas semanales. Contacte al administrador."));
   }
 
   private TimeEntryDto toDto(TimeEntry e) {
