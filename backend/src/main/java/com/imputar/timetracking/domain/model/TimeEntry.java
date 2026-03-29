@@ -6,20 +6,26 @@
 package com.imputar.timetracking.domain.model;
 
 import com.imputar.shared.domain.BaseEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.AllArgsConstructor;
 
 @Entity
 @Table(name = "time_entries")
 @Getter
-@Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Builder
 public class TimeEntry extends BaseEntity {
+
   @Column(name = "user_id", nullable = false)
   private UUID userId;
 
@@ -38,12 +44,17 @@ public class TimeEntry extends BaseEntity {
   @Column(name = "last_modified_by")
   private UUID lastModifiedBy;
 
-  public TimeEntry(
-      UUID userId, UUID projectId, LocalDate entryDate, BigDecimal hours, String notes) {
-    this.userId = userId;
-    this.projectId = projectId;
-    this.entryDate = entryDate;
+  public void update(BigDecimal hours, String notes, UUID modifiedBy) {
     this.hours = hours;
     this.notes = notes;
+    this.lastModifiedBy = modifiedBy;
+  }
+
+  public void updateProject(UUID projectId) {
+    this.projectId = projectId;
+  }
+
+  public void updateDate(LocalDate entryDate) {
+    this.entryDate = entryDate;
   }
 }

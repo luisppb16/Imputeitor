@@ -74,14 +74,20 @@ dependencies {
     implementation 'org.apache.pdfbox:pdfbox:2.0.33'
     implementation 'commons-beanutils:commons-beanutils:1.11.0'
     implementation 'org.apache.commons:commons-lang3:3.18.0'
+    implementation 'org.mapstruct:mapstruct:1.6.0.Beta1'
     compileOnly 'org.projectlombok:lombok'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.0.Beta1'
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
     annotationProcessor 'org.projectlombok:lombok'
     runtimeOnly 'org.postgresql:postgresql'
     providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:postgresql'
 }
 
 def jacocoExclusions = [
@@ -97,9 +103,29 @@ def jacocoExclusions = [
 
 tasks.named('test') {
     useJUnitPlatform()
+    
+    // Ignore tests tagged with 'integration' by default so builds pass on machines without Docker.
+    systemProperty 'junit.jupiter.execution.parallel.enabled', 'true'
+    
     // Keep regular test runs free of JaCoCo agent to avoid duplicate -javaagent issues in IDE runs.
     doFirst {
         jvmArgs = jvmArgs.findAll { !it.contains('jacoco') }
+    }
+}
+
+tasks.register('integrationTest', Test) {
+    description = 'Runs integration tests.'
+    group = 'verification'
+    useJUnitPlatform {
+        includeTags 'integration'
+    }
+    shouldRunAfter test
+}
+
+// Ensure the regular test task doesn't run integration-tagged tests.
+tasks.named('test') {
+    useJUnitPlatform {
+        excludeTags 'integration'
     }
 }
 
@@ -120,6 +146,7 @@ tasks.named('jacocoTestReport') {
     reports {
         xml.required = true
         html.required = true
+        csv.required = true
     }
     classDirectories.setFrom(
             sourceSets.main.output.asFileTree.matching {
@@ -136,9 +163,15 @@ tasks.named('jacocoTestCoverageVerification') {
                 exclude jacocoExclusions
             }
     )
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.80
+            }
+        }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
-

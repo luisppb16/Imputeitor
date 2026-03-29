@@ -174,6 +174,31 @@ class ProjectApplicationServiceTest {
               eq("127.0.0.1"),
               eq("Proyecto actualizado"));
     }
+
+    @Test
+    void shouldNotUpdateFieldsWhenNullProvided() {
+      UUID projectId = UUID.randomUUID();
+      Project project = project("PR-1", "Original Name");
+      project.setDescription("Original Desc");
+      project.setActive(true);
+      ReflectionTestUtils.setField(project, "id", projectId);
+      
+      UpdateProjectRequest request = new UpdateProjectRequest();
+      request.setName(null);
+      request.setDescription(null);
+      request.setActive(null);
+      request.setWeeklyTargetHoursOverride(null);
+      
+      when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
+      when(projectRepository.save(project)).thenReturn(project);
+
+      var result = service.updateProject(projectId, request, UUID.randomUUID(), "127.0.0.1");
+
+      assertThat(result.getName()).isEqualTo("Original Name");
+      assertThat(result.getDescription()).isEqualTo("Original Desc");
+      assertThat(result.isActive()).isTrue();
+      assertThat(result.getWeeklyTargetHoursOverride()).isNull();
+    }
   }
 
   @Nested
@@ -213,6 +238,47 @@ class ProjectApplicationServiceTest {
               "creados=1,actualizados=1,fallidos=1",
               "127.0.0.1",
               "Importación masiva de proyectos CSV");
+    }
+
+    @Test
+    void shouldSkipLinesWithInsufficientColumns() {
+      UUID importedBy = UUID.randomUUID();
+      String csv = String.join("\n", "code,name,description,override", "PR-ONLY");
+
+      var response = service.bulkImportProjects(inputStream(csv), importedBy, "127.0.0.1");
+
+      assertThat(response.isSuccess()).isTrue();
+      assertThat(response.getData()).isEqualTo(0);
+      assertThat(response.getMessage()).contains("0 creados, 0 actualizados, 1 fallidos");
+      verify(auditApplicationService)
+          .log(
+              "IMPORT_PROJECTS_CSV",
+              importedBy,
+              null,
+              null,
+              null,
+              null,
+              "creados=0,actualizados=0,fallidos=1",
+              "127.0.0.1",
+              "Importación masiva de proyectos CSV");
+    }
+
+    @Test
+    void shouldUpdateProjectIgnoringNullOrBlankColumns() {
+      UUID importedBy = UUID.randomUUID();
+      Project existing = project("PR-1", "Original Name");
+      existing.setDescription("Original Desc");
+      when(projectRepository.findByCode("PR-1")).thenReturn(Optional.of(existing));
+      when(projectRepository.save(any(Project.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+      // line with only one column, line length 2
+      String csv = String.join("\n", "code,name", "PR-1,New Name");
+
+      var response = service.bulkImportProjects(inputStream(csv), importedBy, "127.0.0.1");
+
+      assertThat(response.isSuccess()).isTrue();
+      assertThat(existing.getName()).isEqualTo("New Name");
+      assertThat(existing.getDescription()).isEqualTo("Original Desc");
     }
 
     @Test
@@ -273,6 +339,32 @@ class ProjectApplicationServiceTest {
               "37.5/9.5",
               "127.0.0.1",
               "Config semanal actualizada");
+    }
+
+    @Test
+    void shouldNotUpdateWeeklyTargetConfigFieldsWhenNullProvided() {
+      UUID updatedBy = UUID.randomUUID();
+      WeeklyTargetConfig config = new WeeklyTargetConfig();
+      UUID configId = UUID.randomUUID();
+      ReflectionTestUtils.setField(config, "id", configId);
+      config.setTargetHours(new BigDecimal("40.0"));
+      config.setDailyMaxHours(new BigDecimal("10.0"));
+      config.setWarnOnExceed(true);
+      
+      WeeklyTargetConfigDto request = WeeklyTargetConfigDto.builder()
+          .targetHours(null)
+          .dailyMaxHours(null)
+          .warnOnExceed(null)
+          .build();
+          
+      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+      when(weeklyTargetConfigRepository.save(config)).thenReturn(config);
+
+      var result = service.updateWeeklyTargetConfig(request, updatedBy, "127.0.0.1");
+
+      assertThat(result.getTargetHours()).isEqualByComparingTo("40.0");
+      assertThat(result.getDailyMaxHours()).isEqualByComparingTo("10.0");
+      assertThat(result.getWarnOnExceed()).isTrue();
     }
   }
 }

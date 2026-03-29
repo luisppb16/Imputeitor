@@ -77,7 +77,13 @@ class ReportApplicationServiceTest {
 
   private TimeEntry timeEntry(
       UUID userId, UUID projectId, LocalDate date, String hours, String notes) {
-    return new TimeEntry(userId, projectId, date, new BigDecimal(hours), notes);
+    return TimeEntry.builder()
+        .userId(userId)
+        .projectId(projectId)
+        .entryDate(date)
+        .hours(new BigDecimal(hours))
+        .notes(notes)
+        .build();
   }
 
   private AuditEvent auditEvent(UUID userId) {

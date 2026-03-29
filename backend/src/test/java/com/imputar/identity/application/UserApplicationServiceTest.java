@@ -246,6 +246,25 @@ class UserApplicationServiceTest {
               eq("127.0.0.1"),
               eq("Usuario actualizado"));
     }
+
+    @Test
+    void shouldNotUpdateFieldsWhenNullProvided() {
+      UUID userId = UUID.randomUUID();
+      User user = user("EMP-1", SystemRole.ADMIN, true);
+      ReflectionTestUtils.setField(user, "id", userId);
+      UpdateUserRequest request = new UpdateUserRequest();
+      // all fields null
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+      when(userRepository.save(user)).thenReturn(user);
+
+      var result = service.updateUser(userId, request, UUID.randomUUID(), "127.0.0.1");
+
+      assertThat(result.getEmail()).isEqualTo("emp-1@example.com");
+      assertThat(result.getFirstName()).isEqualTo("Ana");
+      assertThat(result.getLastName()).isEqualTo("López");
+      assertThat(result.getSystemRole()).isEqualTo("ADMIN");
+      assertThat(result.isActive()).isTrue();
+    }
   }
 
   @Nested
@@ -318,6 +337,37 @@ class UserApplicationServiceTest {
               "creados=1,actualizados=1,fallidos=1",
               "127.0.0.1",
               "Importación masiva de usuarios CSV");
+    }
+
+    @Test
+    void shouldSkipLinesWithInsufficientColumns() {
+      UUID importedBy = UUID.randomUUID();
+      String csv = String.join("\n", "employeeNumber,email,firstName,lastName,role", "SHORT");
+
+      var result = service.bulkImportUsers(inputStream(csv), importedBy, "127.0.0.1");
+
+      assertThat(result.getFailed()).isEqualTo(1);
+      assertThat(result.getErrors())
+          .singleElement()
+          .satisfies(error -> assertThat(error).contains("Fila 2: Formato inválido"));
+    }
+
+    @Test
+    void shouldUpdateUserIgnoringNullOrBlankColumns() {
+      UUID importedBy = UUID.randomUUID();
+      User existing = user("EMP-1", SystemRole.ADMIN, true);
+      when(userRepository.findByEmployeeNumber("EMP-1")).thenReturn(Optional.of(existing));
+      when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+      // Leave name un-changed
+      String csv = String.join("\n", "employeeNumber,email", "EMP-1,new@example.com");
+
+      var result = service.bulkImportUsers(inputStream(csv), importedBy, "127.0.0.1");
+
+      assertThat(result.getUpdated()).isEqualTo(1);
+      assertThat(existing.getEmail()).isEqualTo("new@example.com");
+      assertThat(existing.getFirstName()).isEqualTo("Ana"); // remains original
+      assertThat(existing.getLastName()).isEqualTo("López");
     }
 
     @Test

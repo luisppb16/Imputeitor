@@ -7,9 +7,6 @@ package com.imputar.timetracking.application.dto;
 
 import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
-import lombok.Data;
 
-@Data
-public class SaveEntriesRequest {
-  @NotEmpty private List<EntryLine> entries;
+public record SaveEntriesRequest(@NotEmpty List<EntryLine> entries) {
 }

@@ -57,6 +57,7 @@ export type ProjectDto = {
 export type EntryLine = {
     projectId: string;
     entryDate: string;
+    endDate?: string;
     hours: number;
     notes?: string;
 };
@@ -74,6 +75,7 @@ export type TimeEntryDto = {
     userId: string;
     projectId: string;
     entryDate: string;
+    endDate?: string;
     hours: number;
     notes?: string;
 };

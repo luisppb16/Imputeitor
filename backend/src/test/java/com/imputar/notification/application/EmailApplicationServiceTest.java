@@ -59,6 +59,54 @@ class EmailApplicationServiceTest {
 
       verify(mailSender, never()).send(any(SimpleMailMessage.class));
     }
+
+    @Test
+    void shouldSendResetEmailWhenRestrictIsFalse() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", false);
+      ReflectionTestUtils.setField(service, "corporateDomain", "example.com");
+
+      service.sendPasswordResetEmail("user@external.com", "token-123", "Ana");
+
+      verify(mailSender).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldSendResetEmailWhenCorporateDomainIsNull() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", true);
+      ReflectionTestUtils.setField(service, "corporateDomain", null);
+
+      service.sendPasswordResetEmail("user@external.com", "token-123", "Ana");
+
+      verify(mailSender).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldSendResetEmailWhenCorporateDomainIsBlank() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", true);
+      ReflectionTestUtils.setField(service, "corporateDomain", "   ");
+
+      service.sendPasswordResetEmail("user@external.com", "token-123", "Ana");
+
+      verify(mailSender).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldSwallowMailSenderErrors() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", false);
+      doThrow(new RuntimeException("smtp down")).when(mailSender).send(any(SimpleMailMessage.class));
+
+      service.sendPasswordResetEmail("user@example.com", "token-123", "Ana");
+
+      verify(mailSender).send(any(SimpleMailMessage.class));
+    }
   }
 
   @Nested
@@ -75,6 +123,52 @@ class EmailApplicationServiceTest {
           .send(any(SimpleMailMessage.class));
 
       service.sendWelcomeEmail("user@example.com", "Ana", "EMP-1", "activation-token-123");
+
+      verify(mailSender).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldSkipSendingWhenCorporatePolicyRejectsAddress() {
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", true);
+      ReflectionTestUtils.setField(service, "corporateDomain", "example.com");
+
+      service.sendWelcomeEmail("user@external.com", "Ana", "EMP-1", "token");
+
+      verify(mailSender, never()).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldSendWelcomeEmailWhenRestrictIsFalse() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", false);
+      ReflectionTestUtils.setField(service, "corporateDomain", "example.com");
+
+      service.sendWelcomeEmail("user@external.com", "Ana", "EMP-1", "token");
+
+      verify(mailSender).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldSendWelcomeEmailWhenCorporateDomainIsNull() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", true);
+      ReflectionTestUtils.setField(service, "corporateDomain", null);
+
+      service.sendWelcomeEmail("user@external.com", "Ana", "EMP-1", "token");
+
+      verify(mailSender).send(any(SimpleMailMessage.class));
+    }
+
+    @Test
+    void shouldSendWelcomeEmailWhenCorporateDomainIsBlank() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", true);
+      ReflectionTestUtils.setField(service, "corporateDomain", "   ");
+
+      service.sendWelcomeEmail("user@external.com", "Ana", "EMP-1", "token");
 
       verify(mailSender).send(any(SimpleMailMessage.class));
     }

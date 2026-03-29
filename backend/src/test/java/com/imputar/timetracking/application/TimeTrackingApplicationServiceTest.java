@@ -19,7 +19,9 @@ import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
 import com.imputar.timetracking.application.dto.EntryLine;
 import com.imputar.timetracking.application.dto.SaveEntriesRequest;
+import com.imputar.timetracking.application.dto.SaveEntriesResponse;
 import com.imputar.timetracking.application.dto.UpdateTimeEntryRequest;
+import com.imputar.timetracking.application.mapper.TimeEntryMapper;
 import com.imputar.timetracking.domain.model.TimeEntry;
 import com.imputar.timetracking.domain.repository.TimeEntryRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -30,6 +32,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -50,13 +53,33 @@ class TimeTrackingApplicationServiceTest {
   @Mock private HierarchyVisibilityService hierarchyVisibilityService;
 
   @Mock private AuditApplicationService auditApplicationService;
+  
+  @Mock private TimeEntryMapper timeEntryMapper;
 
   @InjectMocks private TimeTrackingApplicationService service;
 
+  @BeforeEach
+  void setUp() {
+    // Definimos un comportamiento por defecto para el mapper mockeado
+    org.mockito.Mockito.lenient().when(timeEntryMapper.toDto(any(TimeEntry.class))).thenAnswer(invocation -> {
+      TimeEntry e = invocation.getArgument(0);
+      if (e == null) return null;
+      return com.imputar.timetracking.application.dto.TimeEntryDto.builder()
+          .id(e.getId())
+          .userId(e.getUserId())
+          .projectId(e.getProjectId())
+          .entryDate(e.getEntryDate())
+          .hours(e.getHours())
+          .notes(e.getNotes())
+          .createdAt(e.getCreatedAt())
+          .updatedAt(e.getUpdatedAt())
+          .lastModifiedBy(e.getLastModifiedBy())
+          .build();
+    });
+  }
+
   private SaveEntriesRequest saveEntriesRequest(EntryLine... entries) {
-    SaveEntriesRequest request = new SaveEntriesRequest();
-    request.setEntries(List.of(entries));
-    return request;
+    return new SaveEntriesRequest(List.of(entries));
   }
 
   private EntryLine entry(UUID projectId, LocalDate date, String hours, String notes) {
@@ -70,7 +93,13 @@ class TimeTrackingApplicationServiceTest {
 
   private TimeEntry timeEntry(
       UUID userId, UUID projectId, LocalDate date, String hours, String notes) {
-    TimeEntry entry = new TimeEntry(userId, projectId, date, new BigDecimal(hours), notes);
+    TimeEntry entry = TimeEntry.builder()
+        .userId(userId)
+        .projectId(projectId)
+        .entryDate(date)
+        .hours(new BigDecimal(hours))
+        .notes(notes)
+        .build();
     ReflectionTestUtils.setField(entry, "createdAt", OffsetDateTime.now());
     ReflectionTestUtils.setField(entry, "updatedAt", OffsetDateTime.now());
     return entry;
@@ -78,6 +107,52 @@ class TimeTrackingApplicationServiceTest {
 
   @Nested
   class SaveEntries {
+
+    @Test
+    void shouldReturnEmptyWhenRequestEntriesAreNullOrEmpty() {
+      SaveEntriesRequest nullReq = new SaveEntriesRequest(null);
+      SaveEntriesResponse res1 = service.saveEntries(UUID.randomUUID(), nullReq, "127.0.0.1");
+      assertThat(res1.getSaved()).isEmpty();
+
+      SaveEntriesRequest emptyReq = new SaveEntriesRequest(List.of());
+      SaveEntriesResponse res2 = service.saveEntries(UUID.randomUUID(), emptyReq, "127.0.0.1");
+      assertThat(res2.getSaved()).isEmpty();
+    }
+
+    @Test
+    void shouldSaveValidEntriesAndReturnThem() {
+      UUID userId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      LocalDate date = LocalDate.of(2026, 3, 10);
+      EntryLine line = new EntryLine();
+      line.setProjectId(projectId);
+      line.setEntryDate(date);
+      line.setHours(new BigDecimal("4.0"));
+      line.setNotes("Work");
+
+      SaveEntriesRequest request = new SaveEntriesRequest(List.of(line));
+
+      WeeklyTargetConfig config = new WeeklyTargetConfig();
+      config.setWarnOnExceed(false);
+      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+
+      when(projectRepository.findById(projectId))
+          .thenReturn(Optional.of(new Project("PR-1", "Project", "Desc")));
+      when(timeEntryRepository.save(any(TimeEntry.class)))
+          .thenAnswer(
+              invocation -> {
+                TimeEntry entry = invocation.getArgument(0);
+                ReflectionTestUtils.setField(entry, "id", UUID.randomUUID());
+                ReflectionTestUtils.setField(entry, "createdAt", OffsetDateTime.now());
+                ReflectionTestUtils.setField(entry, "updatedAt", OffsetDateTime.now());
+                return entry;
+              });
+
+      var result = service.saveEntries(userId, request, "127.0.0.1");
+
+      assertThat(result.getSaved()).hasSize(1);
+      assertThat(result.getWarnings()).isEmpty();
+    }
 
     @Test
     void shouldSaveEntriesAndReturnDailyAndWeeklyWarningsWhenConfigured() {
@@ -283,6 +358,45 @@ class TimeTrackingApplicationServiceTest {
               "7.5h - 2026-03-11",
               "127.0.0.1",
               "Editado por admin: Fix");
+    }
+
+    @Test
+    void shouldUpdateToleratingPartialFieldsAndLogAudit() {
+      UUID entryId = UUID.randomUUID();
+      UUID adminId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      LocalDate date = LocalDate.of(2026, 3, 10);
+      TimeEntry entry = TimeEntry.builder()
+          .userId(UUID.randomUUID())
+          .projectId(projectId)
+          .entryDate(date)
+          .hours(new BigDecimal("8.0"))
+          .notes("Old")
+          .build();
+      ReflectionTestUtils.setField(entry, "id", entryId);
+      UpdateTimeEntryRequest request = new UpdateTimeEntryRequest();
+      request.setHours(new BigDecimal("7.5"));
+      request.setAdminReason("Partial update");
+      when(timeEntryRepository.findById(entryId)).thenReturn(Optional.of(entry));
+      when(timeEntryRepository.save(entry)).thenReturn(entry);
+
+      var result = service.updateEntry(entryId, request, adminId, "127.0.0.1");
+
+      assertThat(result.getHours()).isEqualByComparingTo("7.5");
+      assertThat(result.getNotes()).isEqualTo("Old");
+      assertThat(result.getEntryDate()).isEqualTo(date);
+      assertThat(entry.getLastModifiedBy()).isEqualTo(adminId);
+      verify(auditApplicationService)
+          .log(
+              "EDIT_TIME_ENTRY",
+              adminId,
+              null,
+              entryId.toString(),
+              "TimeEntry",
+              "8.0h - 2026-03-10",
+              "7.5h - 2026-03-10",
+              "127.0.0.1",
+              "Editado por admin: Partial update");
     }
   }
 

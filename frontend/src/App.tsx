@@ -104,6 +104,7 @@ const emptyNewProject: NewProjectForm = {
 const emptyLine = (): EntryLine => ({
     projectId: '',
     entryDate: new Date().toISOString().slice(0, 10),
+    endDate: '', // por defecto vaco o el mismo da
     hours: 8,
     notes: '',
 });
@@ -484,11 +485,36 @@ function App() {
         setLoading(true);
 
         try {
+            const finalLines: Omit<EntryLine, 'endDate'>[] = [];
+            for (const line of lines) {
+                if (line.endDate && line.endDate >= line.entryDate) {
+                    const startPos = new Date(line.entryDate);
+                    const endPos = new Date(line.endDate);
+                    const isSingleDay = startPos.getTime() === endPos.getTime();
+
+                    for (let d = new Date(startPos); d <= endPos; d.setUTCDate(d.getUTCDate() + 1)) {
+                        const dayOfWeek = d.getUTCDay();
+                        if (!isSingleDay && (dayOfWeek === 0 || dayOfWeek === 6)) continue; // Skip fines de semana si es un rango de ms de 1 da
+
+                        finalLines.push({
+                            projectId: line.projectId,
+                            entryDate: d.toISOString().slice(0, 10),
+                            hours: Number(line.hours),
+                            notes: line.notes,
+                        });
+                    }
+                } else {
+                    finalLines.push({
+                        projectId: line.projectId,
+                        entryDate: line.entryDate,
+                        hours: Number(line.hours),
+                        notes: line.notes,
+                    });
+                }
+            }
+
             const payload = {
-                entries: lines.map((line) => ({
-                    ...line,
-                    hours: Number(line.hours),
-                })),
+                entries: finalLines,
             };
 
             const result = await apiRequest<SaveEntriesResponse>('/api/time-entries', 'POST', token, payload);
@@ -1190,7 +1216,7 @@ function App() {
                                                 </label>
 
                                                 <label className="field compact-field">
-                                                    <span>Fecha</span>
+                                                    <span>Fecha Desde</span>
                                                     <input
                                                         type="date"
                                                         value={line.entryDate}
@@ -1200,6 +1226,20 @@ function App() {
                                                             setLines(clone);
                                                         }}
                                                         required
+                                                    />
+                                                </label>
+
+                                                <label className="field compact-field">
+                                                    <span>Fecha Hasta</span>
+                                                    <input
+                                                        type="date"
+                                                        value={line.endDate ?? ''}
+                                                        min={line.entryDate}
+                                                        onChange={(e) => {
+                                                            const clone = [...lines];
+                                                            clone[index].endDate = e.target.value;
+                                                            setLines(clone);
+                                                        }}
                                                     />
                                                 </label>
 

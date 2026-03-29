@@ -48,5 +48,14 @@ class JwtTokenProviderTest {
     void shouldReturnFalseForMalformedTokens() {
       assertThat(provider.validateToken("not-a-jwt")).isFalse();
     }
+
+    @Test
+    void shouldReturnFalseForExpiredToken() {
+      ReflectionTestUtils.setField(provider, "jwtExpiration", -100L); // Token expired immediately
+
+      String token = provider.generateToken(UUID.randomUUID(), "EMP-123", "USER");
+
+      assertThat(provider.validateToken(token)).isFalse();
+    }
   }
 }
