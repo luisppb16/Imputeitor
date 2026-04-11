@@ -8,7 +8,6 @@ package com.imputar.projects.application;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -20,6 +19,7 @@ import com.imputar.projects.domain.model.WeeklyTargetConfig;
 import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import jakarta.persistence.EntityNotFoundException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -30,6 +30,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -113,17 +114,15 @@ class ProjectApplicationServiceTest {
 
       assertThat(result.getCode()).isEqualTo("PR-1");
       assertThat(result.getWeeklyTargetHoursOverride()).isEqualByComparingTo("35.5");
-      verify(auditApplicationService)
-          .log(
-              eq("CREATE_PROJECT"),
-              eq(createdBy),
-              eq(null),
-              any(),
-              eq("Project"),
-              eq(null),
-              eq("PR-1"),
-              eq("127.0.0.1"),
-              eq("Proyecto creado"));
+      ArgumentCaptor<AuditLogEntry> captor = ArgumentCaptor.forClass(AuditLogEntry.class);
+      verify(auditApplicationService).log(captor.capture());
+      AuditLogEntry entry = captor.getValue();
+      assertThat(entry.eventType()).isEqualTo("CREATE_PROJECT");
+      assertThat(entry.userId()).isEqualTo(createdBy);
+      assertThat(entry.targetType()).isEqualTo("Project");
+      assertThat(entry.newValue()).isEqualTo("PR-1");
+      assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
+      assertThat(entry.description()).isEqualTo("Proyecto creado");
     }
   }
 
@@ -162,17 +161,16 @@ class ProjectApplicationServiceTest {
       assertThat(result.getDescription()).isEqualTo("New description");
       assertThat(result.isActive()).isFalse();
       assertThat(result.getWeeklyTargetHoursOverride()).isEqualByComparingTo("41.0");
-      verify(auditApplicationService)
-          .log(
-              eq("UPDATE_PROJECT"),
-              any(),
-              eq(null),
-              eq(projectId.toString()),
-              eq("Project"),
-              eq("PR-1"),
-              eq("Updated"),
-              eq("127.0.0.1"),
-              eq("Proyecto actualizado"));
+      ArgumentCaptor<AuditLogEntry> captor = ArgumentCaptor.forClass(AuditLogEntry.class);
+      verify(auditApplicationService).log(captor.capture());
+      AuditLogEntry entry = captor.getValue();
+      assertThat(entry.eventType()).isEqualTo("UPDATE_PROJECT");
+      assertThat(entry.targetId()).isEqualTo(projectId.toString());
+      assertThat(entry.targetType()).isEqualTo("Project");
+      assertThat(entry.oldValue()).isEqualTo("PR-1");
+      assertThat(entry.newValue()).isEqualTo("Updated");
+      assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
+      assertThat(entry.description()).isEqualTo("Proyecto actualizado");
     }
 
     @Test
@@ -182,13 +180,13 @@ class ProjectApplicationServiceTest {
       project.setDescription("Original Desc");
       project.setActive(true);
       ReflectionTestUtils.setField(project, "id", projectId);
-      
+
       UpdateProjectRequest request = new UpdateProjectRequest();
       request.setName(null);
       request.setDescription(null);
       request.setActive(null);
       request.setWeeklyTargetHoursOverride(null);
-      
+
       when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
       when(projectRepository.save(project)).thenReturn(project);
 
@@ -229,15 +227,13 @@ class ProjectApplicationServiceTest {
       assertThat(existing.getName()).isEqualTo("Updated");
       verify(auditApplicationService)
           .log(
-              "IMPORT_PROJECTS_CSV",
-              importedBy,
-              null,
-              null,
-              null,
-              null,
-              "creados=1,actualizados=1,fallidos=1",
-              "127.0.0.1",
-              "Importación masiva de proyectos CSV");
+              AuditLogEntry.builder()
+                  .eventType("IMPORT_PROJECTS_CSV")
+                  .userId(importedBy)
+                  .newValue("creados=1,actualizados=1,fallidos=1")
+                  .ipAddress("127.0.0.1")
+                  .description("Importación masiva de proyectos CSV")
+                  .build());
     }
 
     @Test
@@ -252,15 +248,13 @@ class ProjectApplicationServiceTest {
       assertThat(response.getMessage()).contains("0 creados, 0 actualizados, 1 fallidos");
       verify(auditApplicationService)
           .log(
-              "IMPORT_PROJECTS_CSV",
-              importedBy,
-              null,
-              null,
-              null,
-              null,
-              "creados=0,actualizados=0,fallidos=1",
-              "127.0.0.1",
-              "Importación masiva de proyectos CSV");
+              AuditLogEntry.builder()
+                  .eventType("IMPORT_PROJECTS_CSV")
+                  .userId(importedBy)
+                  .newValue("creados=0,actualizados=0,fallidos=1")
+                  .ipAddress("127.0.0.1")
+                  .description("Importación masiva de proyectos CSV")
+                  .build());
     }
 
     @Test
@@ -269,7 +263,8 @@ class ProjectApplicationServiceTest {
       Project existing = project("PR-1", "Original Name");
       existing.setDescription("Original Desc");
       when(projectRepository.findByCode("PR-1")).thenReturn(Optional.of(existing));
-      when(projectRepository.save(any(Project.class))).thenAnswer(invocation -> invocation.getArgument(0));
+      when(projectRepository.save(any(Project.class)))
+          .thenAnswer(invocation -> invocation.getArgument(0));
 
       // line with only one column, line length 2
       String csv = String.join("\n", "code,name", "PR-1,New Name");
@@ -297,7 +292,7 @@ class ProjectApplicationServiceTest {
 
     @Test
     void shouldThrowWhenWeeklyTargetConfigIsMissing() {
-      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of());
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(null);
 
       assertThatThrownBy(() -> service.getWeeklyTargetConfig())
           .isInstanceOf(EntityNotFoundException.class)
@@ -319,7 +314,7 @@ class ProjectApplicationServiceTest {
               .dailyMaxHours(new BigDecimal("9.5"))
               .warnOnExceed(false)
               .build();
-      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config);
       when(weeklyTargetConfigRepository.save(config)).thenReturn(config);
 
       var result = service.updateWeeklyTargetConfig(request, updatedBy, "127.0.0.1");
@@ -330,15 +325,16 @@ class ProjectApplicationServiceTest {
       assertThat(config.getUpdatedBy()).isEqualTo(updatedBy);
       verify(auditApplicationService)
           .log(
-              "CONFIG_CHANGE",
-              updatedBy,
-              null,
-              configId.toString(),
-              "WeeklyTargetConfig",
-              "40.0/10.0",
-              "37.5/9.5",
-              "127.0.0.1",
-              "Config semanal actualizada");
+              AuditLogEntry.builder()
+                  .eventType("CONFIG_CHANGE")
+                  .userId(updatedBy)
+                  .targetId(configId.toString())
+                  .targetType("WeeklyTargetConfig")
+                  .oldValue("40.0/10.0")
+                  .newValue("37.5/9.5")
+                  .ipAddress("127.0.0.1")
+                  .description("Config semanal actualizada")
+                  .build());
     }
 
     @Test
@@ -350,14 +346,15 @@ class ProjectApplicationServiceTest {
       config.setTargetHours(new BigDecimal("40.0"));
       config.setDailyMaxHours(new BigDecimal("10.0"));
       config.setWarnOnExceed(true);
-      
-      WeeklyTargetConfigDto request = WeeklyTargetConfigDto.builder()
-          .targetHours(null)
-          .dailyMaxHours(null)
-          .warnOnExceed(null)
-          .build();
-          
-      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+
+      WeeklyTargetConfigDto request =
+          WeeklyTargetConfigDto.builder()
+              .targetHours(null)
+              .dailyMaxHours(null)
+              .warnOnExceed(null)
+              .build();
+
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config);
       when(weeklyTargetConfigRepository.save(config)).thenReturn(config);
 
       var result = service.updateWeeklyTargetConfig(request, updatedBy, "127.0.0.1");

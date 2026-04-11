@@ -101,7 +101,9 @@ class EmailApplicationServiceTest {
       ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
       ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
       ReflectionTestUtils.setField(service, "restrictToCorporateDomain", false);
-      doThrow(new RuntimeException("smtp down")).when(mailSender).send(any(SimpleMailMessage.class));
+      doThrow(new RuntimeException("smtp down"))
+          .when(mailSender)
+          .send(any(SimpleMailMessage.class));
 
       service.sendPasswordResetEmail("user@example.com", "token-123", "Ana");
 

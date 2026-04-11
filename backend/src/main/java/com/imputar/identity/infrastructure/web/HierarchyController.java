@@ -32,13 +32,21 @@ public class HierarchyController {
 
   @GetMapping("/subordinates/{userId}")
   public ResponseEntity<ApiResponse<List<HierarchyLinkDto>>> getSubordinates(
-      @PathVariable UUID userId) {
+      @PathVariable UUID userId, @AuthenticationPrincipal AppUserDetails currentUser) {
+    if (!currentUser.getRole().equals("ADMIN") && !currentUser.getUserId().equals(userId)) {
+      return ResponseEntity.status(org.springframework.http.HttpStatus.FORBIDDEN)
+          .body(ApiResponse.error("No tiene permisos para ver esta información"));
+    }
     return ResponseEntity.ok(ApiResponse.ok(hierarchyService.getSubordinatesOf(userId)));
   }
 
   @GetMapping("/superiors/{userId}")
   public ResponseEntity<ApiResponse<List<HierarchyLinkDto>>> getSuperiors(
-      @PathVariable UUID userId) {
+      @PathVariable UUID userId, @AuthenticationPrincipal AppUserDetails currentUser) {
+    if (!currentUser.getRole().equals("ADMIN") && !currentUser.getUserId().equals(userId)) {
+      return ResponseEntity.status(org.springframework.http.HttpStatus.FORBIDDEN)
+          .body(ApiResponse.error("No tiene permisos para ver esta información"));
+    }
     return ResponseEntity.ok(ApiResponse.ok(hierarchyService.getSuperiorsOf(userId)));
   }
 

@@ -142,15 +142,13 @@ class ReportApplicationServiceTest {
 
       verify(auditApplicationService)
           .log(
-              "EXPORT_REPORT",
-              requesterId,
-              null,
-              null,
-              null,
-              null,
-              "from=2026-03-01,to=2026-03-31,format=xlsx",
-              "127.0.0.1",
-              "Exportacion de informe");
+              AuditLogEntry.builder()
+                  .eventType("EXPORT_REPORT")
+                  .userId(requesterId)
+                  .newValue("from=2026-03-01,to=2026-03-31,format=xlsx")
+                  .ipAddress("127.0.0.1")
+                  .description("Exportacion de informe")
+                  .build());
     }
 
     @Test
@@ -231,15 +229,13 @@ class ReportApplicationServiceTest {
 
       verify(auditApplicationService)
           .log(
-              "EXPORT_REPORT",
-              requesterId,
-              null,
-              null,
-              null,
-              null,
-              "from=2026-03-01,to=2026-03-31,format=pdf",
-              "127.0.0.1",
-              "Exportacion de informe");
+              AuditLogEntry.builder()
+                  .eventType("EXPORT_REPORT")
+                  .userId(requesterId)
+                  .newValue("from=2026-03-01,to=2026-03-31,format=pdf")
+                  .ipAddress("127.0.0.1")
+                  .description("Exportacion de informe")
+                  .build());
     }
   }
 }

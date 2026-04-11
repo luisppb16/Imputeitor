@@ -10,6 +10,7 @@ import com.imputar.identity.domain.model.*;
 import com.imputar.identity.domain.repository.*;
 import com.imputar.notification.application.EmailApplicationService;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import com.opencsv.CSVReader;
 import jakarta.persistence.EntityNotFoundException;
 import java.io.InputStream;
@@ -39,10 +40,7 @@ public class UserApplicationService {
   }
 
   public List<UserDto> listAllActiveUsers() {
-    return userRepository.findAll().stream()
-        .filter(User::isActive)
-        .map(AuthApplicationService::toDto)
-        .toList();
+    return userRepository.findByActiveTrue().stream().map(AuthApplicationService::toDto).toList();
   }
 
   public UserStatsDto getUserStats(int windowMinutes) {
@@ -82,15 +80,15 @@ public class UserApplicationService {
     user = userRepository.save(user);
 
     auditApplicationService.log(
-        "CREATE_USER",
-        createdBy,
-        null,
-        user.getId().toString(),
-        "User",
-        null,
-        request.getEmployeeNumber(),
-        ipAddress,
-        "Usuario creado");
+        AuditLogEntry.builder()
+            .eventType("CREATE_USER")
+            .userId(createdBy)
+            .targetId(user.getId().toString())
+            .targetType("User")
+            .newValue(request.getEmployeeNumber())
+            .ipAddress(ipAddress)
+            .description("Usuario creado")
+            .build());
 
     String activationToken = UUID.randomUUID().toString();
     emailApplicationService.sendWelcomeEmail(
@@ -108,7 +106,12 @@ public class UserApplicationService {
 
     String oldValue = user.getEmployeeNumber() + "/" + user.getSystemRole();
 
-    if (request.getEmail() != null) user.setEmail(request.getEmail());
+    if (request.getEmail() != null && !request.getEmail().equals(user.getEmail())) {
+      if (userRepository.existsByEmail(request.getEmail())) {
+        throw new IllegalArgumentException("El email ya está en uso");
+      }
+      user.setEmail(request.getEmail());
+    }
     if (request.getFirstName() != null) user.setFirstName(request.getFirstName());
     if (request.getLastName() != null) user.setLastName(request.getLastName());
     if (request.getSystemRole() != null) user.setSystemRole(parseRole(request.getSystemRole()));
@@ -117,15 +120,16 @@ public class UserApplicationService {
     user = userRepository.save(user);
 
     auditApplicationService.log(
-        "UPDATE_USER",
-        updatedBy,
-        null,
-        userId.toString(),
-        "User",
-        oldValue,
-        request.getSystemRole(),
-        ipAddress,
-        "Usuario actualizado");
+        AuditLogEntry.builder()
+            .eventType("UPDATE_USER")
+            .userId(updatedBy)
+            .targetId(userId.toString())
+            .targetType("User")
+            .oldValue(oldValue)
+            .newValue(request.getSystemRole())
+            .ipAddress(ipAddress)
+            .description("Usuario actualizado")
+            .build());
 
     return AuthApplicationService.toDto(user);
   }
@@ -136,19 +140,19 @@ public class UserApplicationService {
         userRepository
             .findById(userId)
             .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
-    user.setPasswordHash(passwordEncoder.encode(user.getEmployeeNumber()));
+    user.changePassword(passwordEncoder.encode(user.getEmployeeNumber()));
     user.setFirstLogin(true);
     userRepository.save(user);
     auditApplicationService.log(
-        "PASSWORD_CHANGE",
-        adminId,
-        null,
-        userId.toString(),
-        "User",
-        null,
-        "RESET_BY_ADMIN",
-        ipAddress,
-        "Contraseña reseteada por admin");
+        AuditLogEntry.builder()
+            .eventType("PASSWORD_CHANGE")
+            .userId(adminId)
+            .targetId(userId.toString())
+            .targetType("User")
+            .newValue("RESET_BY_ADMIN")
+            .ipAddress(ipAddress)
+            .description("Contraseña reseteada por admin")
+            .build());
   }
 
   @Transactional
@@ -156,17 +160,21 @@ public class UserApplicationService {
       InputStream csvStream, UUID importedBy, String ipAddress) {
     List<String> errors = new ArrayList<>();
     BulkImportResult result = processCsvStream(csvStream, errors);
-    
+
     auditApplicationService.log(
-        "IMPORT_USERS_CSV",
-        importedBy,
-        null,
-        null,
-        null,
-        null,
-        "creados=" + result.getCreated() + ",actualizados=" + result.getUpdated() + ",fallidos=" + result.getFailed(),
-        ipAddress,
-        "Importación masiva de usuarios CSV");
+        AuditLogEntry.builder()
+            .eventType("IMPORT_USERS_CSV")
+            .userId(importedBy)
+            .newValue(
+                "creados="
+                    + result.getCreated()
+                    + ",actualizados="
+                    + result.getUpdated()
+                    + ",fallidos="
+                    + result.getFailed())
+            .ipAddress(ipAddress)
+            .description("Importación masiva de usuarios CSV")
+            .build());
 
     return result;
   }
@@ -194,10 +202,12 @@ public class UserApplicationService {
         .build();
   }
 
-  private void processCsvLine(String[] line, int row, List<String> errors, ImportCounters counters) {
+  private void processCsvLine(
+      String[] line, int row, List<String> errors, ImportCounters counters) {
     try {
       if (line.length < 2) {
-        throw new IllegalArgumentException("Formato inválido: se requieren al menos número de empleado y email");
+        throw new IllegalArgumentException(
+            "Formato inválido: se requieren al menos número de empleado y email");
       }
       String empNum = line[0].trim();
       String email = line[1].trim();
@@ -225,12 +235,6 @@ public class UserApplicationService {
     }
   }
 
-  private static class ImportCounters {
-    int created = 0;
-    int updated = 0;
-    int failed = 0;
-  }
-
   private SystemRole parseRole(String role) {
     if (role == null || role.isBlank()) return SystemRole.USER;
     try {
@@ -238,5 +242,11 @@ public class UserApplicationService {
     } catch (IllegalArgumentException e) {
       return SystemRole.USER;
     }
+  }
+
+  private static class ImportCounters {
+    int created = 0;
+    int updated = 0;
+    int failed = 0;
   }
 }

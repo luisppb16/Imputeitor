@@ -49,21 +49,24 @@ class TimeTrackingIT extends AbstractIntegrationTest {
     timeEntryRepository.deleteAll();
 
     if (testProject == null) {
-      testProject = projectRepository.save(new Project("PR-TEST", "Proyecto de Prueba", "Descripcion de prueba"));
+      testProject =
+          projectRepository.save(
+              new Project("PR-TEST", "Proyecto de Prueba", "Descripcion de prueba"));
     }
 
     LoginRequest request = new LoginRequest();
     request.setEmployeeNumber("ADMIN001");
     request.setPassword("ADMIN001");
 
-    String response = mockMvc
-        .perform(
-            post("/api/auth/login")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(request)))
-        .andReturn()
-        .getResponse()
-        .getContentAsString();
+    String response =
+        mockMvc
+            .perform(
+                post("/api/auth/login")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(request)))
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
 
     adminToken = "Bearer " + objectMapper.readTree(response).path("data").path("token").asText();
   }
@@ -118,6 +121,9 @@ class TimeTrackingIT extends AbstractIntegrationTest {
             post("/api/time-entries")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)))
-        .andExpect(status().isForbidden()); // JWT Auth Filter typically returns 403 when Spring Security kicks in.
+        .andExpect(
+            status()
+                .isForbidden()); // JWT Auth Filter typically returns 403 when Spring Security kicks
+                                 // in.
   }
 }

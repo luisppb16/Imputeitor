@@ -10,6 +10,7 @@ import com.imputar.identity.domain.model.*;
 import com.imputar.identity.domain.repository.*;
 import com.imputar.notification.application.EmailApplicationService;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import com.imputar.shared.infrastructure.security.AppUserDetails;
 import com.imputar.shared.infrastructure.security.JwtTokenProvider;
 import jakarta.persistence.EntityNotFoundException;
@@ -76,15 +77,13 @@ public class AuthApplicationService {
     userRepository.save(user);
 
     auditApplicationService.log(
-        "LOGIN",
-        user.getId(),
-        user.getEmployeeNumber(),
-        null,
-        null,
-        null,
-        null,
-        ipAddress,
-        "Login exitoso");
+        AuditLogEntry.builder()
+            .eventType("LOGIN")
+            .userId(user.getId())
+            .employeeNumber(user.getEmployeeNumber())
+            .ipAddress(ipAddress)
+            .description("Login exitoso")
+            .build());
 
     return LoginResponse.builder()
         .token(token)
@@ -100,26 +99,25 @@ public class AuthApplicationService {
             .findById(userId)
             .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado"));
 
-    if (!user.isFirstLogin() && request.getCurrentPassword() != null) {
-      if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPasswordHash())) {
+    if (!user.isFirstLogin()) {
+      if (request.getCurrentPassword() == null
+          || !passwordEncoder.matches(request.getCurrentPassword(), user.getPasswordHash())) {
         throw new IllegalArgumentException("La contraseña actual es incorrecta");
       }
     }
 
-    user.setPasswordHash(passwordEncoder.encode(request.getNewPassword()));
+    user.changePassword(passwordEncoder.encode(request.getNewPassword()));
     user.setFirstLogin(false);
     userRepository.save(user);
 
     auditApplicationService.log(
-        "PASSWORD_CHANGE",
-        userId,
-        user.getEmployeeNumber(),
-        null,
-        null,
-        null,
-        null,
-        ipAddress,
-        "Contraseña cambiada");
+        AuditLogEntry.builder()
+            .eventType("PASSWORD_CHANGE")
+            .userId(userId)
+            .employeeNumber(user.getEmployeeNumber())
+            .ipAddress(ipAddress)
+            .description("Contraseña cambiada")
+            .build());
   }
 
   @Transactional
@@ -135,15 +133,13 @@ public class AuthApplicationService {
               emailApplicationService.sendPasswordResetEmail(
                   user.getEmail(), token, user.getFullName());
               auditApplicationService.log(
-                  "RESET_PASSWORD_REQUEST",
-                  user.getId(),
-                  user.getEmployeeNumber(),
-                  null,
-                  null,
-                  null,
-                  null,
-                  ipAddress,
-                  "Solicitud de reset de contraseña");
+                  AuditLogEntry.builder()
+                      .eventType("RESET_PASSWORD_REQUEST")
+                      .userId(user.getId())
+                      .employeeNumber(user.getEmployeeNumber())
+                      .ipAddress(ipAddress)
+                      .description("Solicitud de reset de contraseña")
+                      .build());
             });
   }
 
@@ -159,7 +155,7 @@ public class AuthApplicationService {
     }
 
     User user = resetToken.getUser();
-    user.setPasswordHash(passwordEncoder.encode(request.getNewPassword()));
+    user.changePassword(passwordEncoder.encode(request.getNewPassword()));
     user.setFirstLogin(false);
     userRepository.save(user);
 
@@ -167,15 +163,13 @@ public class AuthApplicationService {
     passwordResetTokenRepository.save(resetToken);
 
     auditApplicationService.log(
-        "RESET_PASSWORD_COMPLETE",
-        user.getId(),
-        user.getEmployeeNumber(),
-        null,
-        null,
-        null,
-        null,
-        ipAddress,
-        "Reset de contraseña completado");
+        AuditLogEntry.builder()
+            .eventType("RESET_PASSWORD_COMPLETE")
+            .userId(user.getId())
+            .employeeNumber(user.getEmployeeNumber())
+            .ipAddress(ipAddress)
+            .description("Reset de contraseña completado")
+            .build());
   }
 
   public UserDto getMe(UUID userId) {

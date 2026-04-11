@@ -24,6 +24,7 @@ import com.imputar.identity.domain.repository.PasswordResetTokenRepository;
 import com.imputar.identity.domain.repository.UserRepository;
 import com.imputar.notification.application.EmailApplicationService;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import com.imputar.shared.infrastructure.security.AppUserDetails;
 import com.imputar.shared.infrastructure.security.JwtTokenProvider;
 import jakarta.persistence.EntityNotFoundException;
@@ -110,7 +111,14 @@ class AuthApplicationServiceTest {
       assertThat(user.getLastSeenAt()).isNotNull();
       verify(userRepository).save(user);
       verify(auditApplicationService)
-          .log("LOGIN", userId, "EMP-1", null, null, null, null, "127.0.0.1", "Login exitoso");
+          .log(
+              AuditLogEntry.builder()
+                  .eventType("LOGIN")
+                  .userId(userId)
+                  .employeeNumber("EMP-1")
+                  .ipAddress("127.0.0.1")
+                  .description("Login exitoso")
+                  .build());
     }
 
     @Test
@@ -178,15 +186,13 @@ class AuthApplicationServiceTest {
       verify(userRepository).save(user);
       verify(auditApplicationService)
           .log(
-              "PASSWORD_CHANGE",
-              userId,
-              "EMP-1",
-              null,
-              null,
-              null,
-              null,
-              "127.0.0.1",
-              "Contraseña cambiada");
+              AuditLogEntry.builder()
+                  .eventType("PASSWORD_CHANGE")
+                  .userId(userId)
+                  .employeeNumber("EMP-1")
+                  .ipAddress("127.0.0.1")
+                  .description("Contraseña cambiada")
+                  .build());
       verify(passwordEncoder, never()).matches(any(), any());
     }
   }
@@ -221,15 +227,13 @@ class AuthApplicationServiceTest {
               user.getEmail(), tokenCaptor.getValue().getToken(), user.getFullName());
       verify(auditApplicationService)
           .log(
-              "RESET_PASSWORD_REQUEST",
-              userId,
-              "EMP-1",
-              null,
-              null,
-              null,
-              null,
-              "127.0.0.1",
-              "Solicitud de reset de contraseña");
+              AuditLogEntry.builder()
+                  .eventType("RESET_PASSWORD_REQUEST")
+                  .userId(userId)
+                  .employeeNumber("EMP-1")
+                  .ipAddress("127.0.0.1")
+                  .description("Solicitud de reset de contraseña")
+                  .build());
     }
 
     @Test
@@ -301,15 +305,13 @@ class AuthApplicationServiceTest {
       verify(passwordResetTokenRepository).save(token);
       verify(auditApplicationService)
           .log(
-              "RESET_PASSWORD_COMPLETE",
-              userId,
-              "EMP-1",
-              null,
-              null,
-              null,
-              null,
-              "127.0.0.1",
-              "Reset de contraseña completado");
+              AuditLogEntry.builder()
+                  .eventType("RESET_PASSWORD_COMPLETE")
+                  .userId(userId)
+                  .employeeNumber("EMP-1")
+                  .ipAddress("127.0.0.1")
+                  .description("Reset de contraseña completado")
+                  .build());
     }
   }
 

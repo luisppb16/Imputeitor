@@ -58,11 +58,9 @@ class HierarchyVisibilityServiceTest {
       UUID leadId = UUID.randomUUID();
       UUID developerId = UUID.randomUUID();
 
-      when(hierarchyLinkRepository.findSubordinatesOf(managerId))
-          .thenReturn(List.of(link(managerId, leadId)));
-      when(hierarchyLinkRepository.findSubordinatesOf(leadId))
-          .thenReturn(List.of(link(leadId, developerId), link(leadId, managerId)));
-      when(hierarchyLinkRepository.findSubordinatesOf(developerId)).thenReturn(List.of());
+      when(hierarchyLinkRepository.findAllWithUsers())
+          .thenReturn(
+              List.of(link(managerId, leadId), link(leadId, developerId), link(leadId, managerId)));
 
       assertThat(service.getAllSubordinateIds(managerId))
           .containsExactlyInAnyOrder(leadId, developerId);
@@ -83,9 +81,8 @@ class HierarchyVisibilityServiceTest {
     void shouldReturnTrueWhenTargetIsSubordinate() {
       UUID viewerId = UUID.randomUUID();
       UUID subordinateId = UUID.randomUUID();
-      when(hierarchyLinkRepository.findSubordinatesOf(viewerId))
+      when(hierarchyLinkRepository.findAllWithUsers())
           .thenReturn(List.of(link(viewerId, subordinateId)));
-      when(hierarchyLinkRepository.findSubordinatesOf(subordinateId)).thenReturn(List.of());
 
       assertThat(service.canViewUser(viewerId, subordinateId)).isTrue();
     }
@@ -93,10 +90,9 @@ class HierarchyVisibilityServiceTest {
     @Test
     void shouldReturnFalseWhenTargetIsNotVisible() {
       UUID viewerId = UUID.randomUUID();
-      UUID targetId = UUID.randomUUID();
-      when(hierarchyLinkRepository.findSubordinatesOf(viewerId)).thenReturn(List.of());
+      when(hierarchyLinkRepository.findAllWithUsers()).thenReturn(List.of());
 
-      assertThat(service.canViewUser(viewerId, targetId)).isFalse();
+      assertThat(service.canViewUser(viewerId, UUID.randomUUID())).isFalse();
     }
   }
 
@@ -107,9 +103,8 @@ class HierarchyVisibilityServiceTest {
     void shouldIncludeViewerAndAllSubordinates() {
       UUID viewerId = UUID.randomUUID();
       UUID subordinateId = UUID.randomUUID();
-      when(hierarchyLinkRepository.findSubordinatesOf(viewerId))
+      when(hierarchyLinkRepository.findAllWithUsers())
           .thenReturn(List.of(link(viewerId, subordinateId)));
-      when(hierarchyLinkRepository.findSubordinatesOf(subordinateId)).thenReturn(List.of());
 
       Set<UUID> result = service.getVisibleUserIds(viewerId);
 

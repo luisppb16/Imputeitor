@@ -11,4 +11,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface WeeklyTargetConfigRepository extends JpaRepository<WeeklyTargetConfig, UUID> {}
+public interface WeeklyTargetConfigRepository extends JpaRepository<WeeklyTargetConfig, UUID> {
+  WeeklyTargetConfig findTopByOrderByIdAsc();
+}

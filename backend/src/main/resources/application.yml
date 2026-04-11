@@ -29,7 +29,7 @@
             enable: ${SMTP_TLS:false}
 app:
   jwt:
-    secret: ${JWT_SECRET:imputar-default-secret-key-replace-in-prod-minimum-256-bits}
+    secret: ${JWT_SECRET}
     expiration: ${JWT_EXPIRATION:86400000}
   password-reset:
     expiration-hours: ${RESET_TOKEN_HOURS:24}

@@ -45,7 +45,14 @@ class AuditApplicationServiceTest {
     void shouldSaveEventWhenConfigIsMissingBecauseItDefaultsToEnabled() {
       when(auditConfigRepository.findByEventType("LOGIN")).thenReturn(Optional.empty());
 
-      service.log("LOGIN", UUID.randomUUID(), "EMP-1", null, null, null, null, "127.0.0.1", "desc");
+      service.log(
+          AuditLogEntry.builder()
+              .eventType("LOGIN")
+              .userId(UUID.randomUUID())
+              .employeeNumber("EMP-1")
+              .ipAddress("127.0.0.1")
+              .description("desc")
+              .build());
 
       verify(auditEventRepository).save(any());
     }
@@ -56,7 +63,14 @@ class AuditApplicationServiceTest {
       config.setEnabled(false);
       when(auditConfigRepository.findByEventType("LOGIN")).thenReturn(Optional.of(config));
 
-      service.log("LOGIN", UUID.randomUUID(), "EMP-1", null, null, null, null, "127.0.0.1", "desc");
+      service.log(
+          AuditLogEntry.builder()
+              .eventType("LOGIN")
+              .userId(UUID.randomUUID())
+              .employeeNumber("EMP-1")
+              .ipAddress("127.0.0.1")
+              .description("desc")
+              .build());
 
       verify(auditEventRepository, never()).save(any());
     }
@@ -66,7 +80,14 @@ class AuditApplicationServiceTest {
       when(auditConfigRepository.findByEventType("LOGIN")).thenReturn(Optional.empty());
       doThrow(new RuntimeException("boom")).when(auditEventRepository).save(any());
 
-      service.log("LOGIN", UUID.randomUUID(), "EMP-1", null, null, null, null, "127.0.0.1", "desc");
+      service.log(
+          AuditLogEntry.builder()
+              .eventType("LOGIN")
+              .userId(UUID.randomUUID())
+              .employeeNumber("EMP-1")
+              .ipAddress("127.0.0.1")
+              .description("desc")
+              .build());
 
       verify(auditEventRepository).save(any());
     }

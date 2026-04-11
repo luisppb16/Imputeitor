@@ -9,6 +9,7 @@ import com.imputar.identity.application.dto.*;
 import com.imputar.identity.domain.model.*;
 import com.imputar.identity.domain.repository.*;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import jakarta.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.UUID;
@@ -68,15 +69,15 @@ public class HierarchyApplicationService {
         new HierarchyHistory(superior.getId(), subordinate.getId(), "CREATED", admin));
 
     auditApplicationService.log(
-        "HIERARCHY_CHANGE",
-        adminId,
-        null,
-        link.getId().toString(),
-        "HierarchyLink",
-        null,
-        superior.getEmployeeNumber() + " -> " + subordinate.getEmployeeNumber(),
-        ipAddress,
-        "Relación jerárquica creada");
+        AuditLogEntry.builder()
+            .eventType("HIERARCHY_CHANGE")
+            .userId(adminId)
+            .targetId(link.getId().toString())
+            .targetType("HierarchyLink")
+            .newValue(superior.getEmployeeNumber() + " -> " + subordinate.getEmployeeNumber())
+            .ipAddress(ipAddress)
+            .description("Relación jerárquica creada")
+            .build());
 
     return toDto(link);
   }
@@ -98,15 +99,18 @@ public class HierarchyApplicationService {
             link.getSuperior().getId(), link.getSubordinate().getId(), "DELETED", admin));
 
     auditApplicationService.log(
-        "HIERARCHY_CHANGE",
-        adminId,
-        null,
-        linkId.toString(),
-        "HierarchyLink",
-        link.getSuperior().getEmployeeNumber() + " -> " + link.getSubordinate().getEmployeeNumber(),
-        null,
-        ipAddress,
-        "Relación jerárquica eliminada");
+        AuditLogEntry.builder()
+            .eventType("HIERARCHY_CHANGE")
+            .userId(adminId)
+            .targetId(linkId.toString())
+            .targetType("HierarchyLink")
+            .oldValue(
+                link.getSuperior().getEmployeeNumber()
+                    + " -> "
+                    + link.getSubordinate().getEmployeeNumber())
+            .ipAddress(ipAddress)
+            .description("Relación jerárquica eliminada")
+            .build());
 
     hierarchyLinkRepository.delete(link);
   }

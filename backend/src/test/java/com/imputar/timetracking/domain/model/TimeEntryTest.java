@@ -21,13 +21,14 @@ class TimeEntryTest {
     LocalDate date = LocalDate.of(2026, 3, 10);
     UUID modifiedBy = UUID.randomUUID();
 
-    TimeEntry entry = TimeEntry.builder()
-        .userId(userId)
-        .projectId(projectId)
-        .entryDate(date)
-        .hours(new BigDecimal("4.0"))
-        .notes("Initial notes")
-        .build();
+    TimeEntry entry =
+        TimeEntry.builder()
+            .userId(userId)
+            .projectId(projectId)
+            .entryDate(date)
+            .hours(new BigDecimal("4.0"))
+            .notes("Initial notes")
+            .build();
 
     entry.update(new BigDecimal("6.5"), "Updated notes", modifiedBy);
 
@@ -41,9 +42,7 @@ class TimeEntryTest {
     UUID initialProject = UUID.randomUUID();
     UUID newProject = UUID.randomUUID();
 
-    TimeEntry entry = TimeEntry.builder()
-        .projectId(initialProject)
-        .build();
+    TimeEntry entry = TimeEntry.builder().projectId(initialProject).build();
 
     entry.updateProject(newProject);
 
@@ -55,13 +54,10 @@ class TimeEntryTest {
     LocalDate initialDate = LocalDate.of(2026, 3, 10);
     LocalDate newDate = LocalDate.of(2026, 3, 11);
 
-    TimeEntry entry = TimeEntry.builder()
-        .entryDate(initialDate)
-        .build();
+    TimeEntry entry = TimeEntry.builder().entryDate(initialDate).build();
 
     entry.updateDate(newDate);
 
     assertThat(entry.getEntryDate()).isEqualTo(newDate);
   }
 }
-

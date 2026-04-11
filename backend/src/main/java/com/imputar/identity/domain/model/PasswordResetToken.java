@@ -20,36 +20,35 @@ import org.hibernate.annotations.CreationTimestamp;
 @NoArgsConstructor
 public class PasswordResetToken {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.UUID)
+  private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", nullable = false)
+  private User user;
 
-    @Column(unique = true, nullable = false)
-    private String token;
+  @Column(unique = true, nullable = false)
+  private String token;
 
-    @Column(name = "expires_at", nullable = false)
-    private OffsetDateTime expiresAt;
+  @Column(name = "expires_at", nullable = false)
+  private OffsetDateTime expiresAt;
 
-    @Column(nullable = false)
-    private boolean used = false;
+  @Column(nullable = false)
+  private boolean used = false;
 
-    @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
-    private OffsetDateTime createdAt;
+  @CreationTimestamp
+  @Column(name = "created_at", updatable = false)
+  private OffsetDateTime createdAt;
 
-    public PasswordResetToken(User user, String token, OffsetDateTime expiresAt) {
-        this.user = user;
-        this.token = token;
-        this.expiresAt = expiresAt;
-        this.used = false;
-    }
+  public PasswordResetToken(User user, String token, OffsetDateTime expiresAt) {
+    this.user = user;
+    this.token = token;
+    this.expiresAt = expiresAt;
+    this.used = false;
+  }
 
-    public boolean isExpired() {
-        return OffsetDateTime.now().isAfter(expiresAt);
-    }
+  public boolean isExpired() {
+    return OffsetDateTime.now().isAfter(expiresAt);
+  }
 }
-

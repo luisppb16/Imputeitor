@@ -23,6 +23,7 @@ import com.imputar.identity.domain.model.User;
 import com.imputar.identity.domain.repository.UserRepository;
 import com.imputar.notification.application.EmailApplicationService;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import jakarta.persistence.EntityNotFoundException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -33,6 +34,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -106,10 +108,8 @@ class UserApplicationServiceTest {
 
     @Test
     void shouldReturnOnlyActiveUsers() {
-      when(userRepository.findAll())
-          .thenReturn(
-              List.of(
-                  user("EMP-1", SystemRole.USER, true), user("EMP-2", SystemRole.ADMIN, false)));
+      when(userRepository.findByActiveTrue())
+          .thenReturn(List.of(user("EMP-1", SystemRole.USER, true)));
 
       var result = service.listAllActiveUsers();
 
@@ -185,17 +185,15 @@ class UserApplicationServiceTest {
       assertThat(result.getSystemRole()).isEqualTo("ADMIN");
       verify(emailApplicationService)
           .sendWelcomeEmail(eq("user@example.com"), eq("Ana López"), eq("EMP-1"), anyString());
-      verify(auditApplicationService)
-          .log(
-              eq("CREATE_USER"),
-              eq(createdBy),
-              eq(null),
-              any(),
-              eq("User"),
-              eq(null),
-              eq("EMP-1"),
-              eq("127.0.0.1"),
-              eq("Usuario creado"));
+      ArgumentCaptor<AuditLogEntry> captor = ArgumentCaptor.forClass(AuditLogEntry.class);
+      verify(auditApplicationService).log(captor.capture());
+      AuditLogEntry entry = captor.getValue();
+      assertThat(entry.eventType()).isEqualTo("CREATE_USER");
+      assertThat(entry.userId()).isEqualTo(createdBy);
+      assertThat(entry.targetType()).isEqualTo("User");
+      assertThat(entry.newValue()).isEqualTo("EMP-1");
+      assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
+      assertThat(entry.description()).isEqualTo("Usuario creado");
     }
   }
 
@@ -234,17 +232,16 @@ class UserApplicationServiceTest {
       assertThat(result.getFirstName()).isEqualTo("María");
       assertThat(result.getSystemRole()).isEqualTo("USER");
       assertThat(result.isActive()).isFalse();
-      verify(auditApplicationService)
-          .log(
-              eq("UPDATE_USER"),
-              any(),
-              eq(null),
-              eq(userId.toString()),
-              eq("User"),
-              eq("EMP-1/ADMIN"),
-              eq("invalid-role"),
-              eq("127.0.0.1"),
-              eq("Usuario actualizado"));
+      ArgumentCaptor<AuditLogEntry> captor = ArgumentCaptor.forClass(AuditLogEntry.class);
+      verify(auditApplicationService).log(captor.capture());
+      AuditLogEntry entry = captor.getValue();
+      assertThat(entry.eventType()).isEqualTo("UPDATE_USER");
+      assertThat(entry.targetId()).isEqualTo(userId.toString());
+      assertThat(entry.targetType()).isEqualTo("User");
+      assertThat(entry.oldValue()).isEqualTo("EMP-1/ADMIN");
+      assertThat(entry.newValue()).isEqualTo("invalid-role");
+      assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
+      assertThat(entry.description()).isEqualTo("Usuario actualizado");
     }
 
     @Test
@@ -282,17 +279,15 @@ class UserApplicationServiceTest {
       assertThat(user.getPasswordHash()).isEqualTo("reset-hash");
       assertThat(user.isFirstLogin()).isTrue();
       verify(userRepository).save(user);
-      verify(auditApplicationService)
-          .log(
-              eq("PASSWORD_CHANGE"),
-              any(),
-              eq(null),
-              eq(userId.toString()),
-              eq("User"),
-              eq(null),
-              eq("RESET_BY_ADMIN"),
-              eq("127.0.0.1"),
-              eq("Contraseña reseteada por admin"));
+      ArgumentCaptor<AuditLogEntry> captor = ArgumentCaptor.forClass(AuditLogEntry.class);
+      verify(auditApplicationService).log(captor.capture());
+      AuditLogEntry entry = captor.getValue();
+      assertThat(entry.eventType()).isEqualTo("PASSWORD_CHANGE");
+      assertThat(entry.targetId()).isEqualTo(userId.toString());
+      assertThat(entry.targetType()).isEqualTo("User");
+      assertThat(entry.newValue()).isEqualTo("RESET_BY_ADMIN");
+      assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
+      assertThat(entry.description()).isEqualTo("Contraseña reseteada por admin");
     }
   }
 
@@ -328,15 +323,13 @@ class UserApplicationServiceTest {
       assertThat(existing.getEmail()).isEqualTo("updated@example.com");
       verify(auditApplicationService)
           .log(
-              "IMPORT_USERS_CSV",
-              importedBy,
-              null,
-              null,
-              null,
-              null,
-              "creados=1,actualizados=1,fallidos=1",
-              "127.0.0.1",
-              "Importación masiva de usuarios CSV");
+              AuditLogEntry.builder()
+                  .eventType("IMPORT_USERS_CSV")
+                  .userId(importedBy)
+                  .newValue("creados=1,actualizados=1,fallidos=1")
+                  .ipAddress("127.0.0.1")
+                  .description("Importación masiva de usuarios CSV")
+                  .build());
     }
 
     @Test
@@ -357,7 +350,8 @@ class UserApplicationServiceTest {
       UUID importedBy = UUID.randomUUID();
       User existing = user("EMP-1", SystemRole.ADMIN, true);
       when(userRepository.findByEmployeeNumber("EMP-1")).thenReturn(Optional.of(existing));
-      when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+      when(userRepository.save(any(User.class)))
+          .thenAnswer(invocation -> invocation.getArgument(0));
 
       // Leave name un-changed
       String csv = String.join("\n", "employeeNumber,email", "EMP-1,new@example.com");

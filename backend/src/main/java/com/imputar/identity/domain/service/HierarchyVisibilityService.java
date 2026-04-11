@@ -5,6 +5,7 @@
 
 package com.imputar.identity.domain.service;
 
+import com.imputar.identity.domain.model.HierarchyLink;
 import com.imputar.identity.domain.repository.HierarchyLinkRepository;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
@@ -18,9 +19,18 @@ public class HierarchyVisibilityService {
 
   /**
    * Devuelve todos los IDs de subordinados directos e indirectos de un usuario usando BFS sobre el
-   * grafo de jerarquía.
+   * grafo de jerarquía. Fetches all links in one query to avoid N+1.
    */
   public Set<UUID> getAllSubordinateIds(UUID userId) {
+    List<HierarchyLink> allLinks = hierarchyLinkRepository.findAllWithUsers();
+
+    Map<UUID, Set<UUID>> adjacency = new HashMap<>();
+    for (HierarchyLink link : allLinks) {
+      adjacency
+          .computeIfAbsent(link.getSuperior().getId(), k -> new HashSet<>())
+          .add(link.getSubordinate().getId());
+    }
+
     Set<UUID> visited = new HashSet<>();
     Queue<UUID> queue = new LinkedList<>();
     queue.add(userId);
@@ -30,17 +40,14 @@ public class HierarchyVisibilityService {
       if (visited.contains(current)) continue;
       visited.add(current);
 
-      hierarchyLinkRepository
-          .findSubordinatesOf(current)
-          .forEach(
-              link -> {
-                UUID subId = link.getSubordinate().getId();
-                if (!visited.contains(subId)) {
-                  queue.add(subId);
-                }
-              });
+      Set<UUID> subs = adjacency.getOrDefault(current, Set.of());
+      for (UUID subId : subs) {
+        if (!visited.contains(subId)) {
+          queue.add(subId);
+        }
+      }
     }
-    visited.remove(userId); // excluir al propio usuario
+    visited.remove(userId);
     return visited;
   }
 
@@ -55,7 +62,7 @@ public class HierarchyVisibilityService {
 
   /** Devuelve todos los IDs visibles para un usuario (él mismo + subordinados). */
   public Set<UUID> getVisibleUserIds(UUID userId) {
-    Set<UUID> ids = getAllSubordinateIds(userId);
+    Set<UUID> ids = new HashSet<>(getAllSubordinateIds(userId));
     ids.add(userId);
     return ids;
   }

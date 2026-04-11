@@ -51,7 +51,7 @@ public class ProjectController {
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<ApiResponse<ProjectDto>> update(
       @PathVariable UUID id,
-      @RequestBody UpdateProjectRequest req,
+      @Valid @RequestBody UpdateProjectRequest req,
       @AuthenticationPrincipal AppUserDetails admin,
       HttpServletRequest http) {
     return ResponseEntity.ok(
@@ -79,7 +79,7 @@ public class ProjectController {
   @PutMapping("/config")
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<ApiResponse<WeeklyTargetConfigDto>> updateConfig(
-      @RequestBody WeeklyTargetConfigDto dto,
+      @Valid @RequestBody WeeklyTargetConfigDto dto,
       @AuthenticationPrincipal AppUserDetails admin,
       HttpServletRequest http) {
     return ResponseEntity.ok(

@@ -330,15 +330,13 @@ public class ReportApplicationService {
   private void logExport(
       LocalDate from, LocalDate to, String format, UUID requesterId, String ipAddress) {
     auditApplicationService.log(
-        "EXPORT_REPORT",
-        requesterId,
-        null,
-        null,
-        null,
-        null,
-        "from=" + from + ",to=" + to + ",format=" + format,
-        ipAddress,
-        "Exportacion de informe");
+        AuditLogEntry.builder()
+            .eventType("EXPORT_REPORT")
+            .userId(requesterId)
+            .newValue("from=" + from + ",to=" + to + ",format=" + format)
+            .ipAddress(ipAddress)
+            .description("Exportacion de informe")
+            .build());
   }
 
   private CellStyle createHeaderStyle(Workbook workbook) {

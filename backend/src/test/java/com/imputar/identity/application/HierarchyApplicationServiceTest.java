@@ -8,7 +8,6 @@ package com.imputar.identity.application;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -20,6 +19,7 @@ import com.imputar.identity.domain.repository.HierarchyHistoryRepository;
 import com.imputar.identity.domain.repository.HierarchyLinkRepository;
 import com.imputar.identity.domain.repository.UserRepository;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import jakarta.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.Optional;
@@ -162,17 +162,15 @@ class HierarchyApplicationServiceTest {
       assertThat(result.getSuperiorId()).isEqualTo(superiorId);
       assertThat(result.getSubordinateId()).isEqualTo(subordinateId);
       verify(hierarchyHistoryRepository).save(any());
-      verify(auditApplicationService)
-          .log(
-              eq("HIERARCHY_CHANGE"),
-              eq(adminId),
-              eq(null),
-              any(),
-              eq("HierarchyLink"),
-              eq(null),
-              eq("SUP-1 -> SUB-1"),
-              eq("127.0.0.1"),
-              eq("Relación jerárquica creada"));
+      ArgumentCaptor<AuditLogEntry> captor = ArgumentCaptor.forClass(AuditLogEntry.class);
+      verify(auditApplicationService).log(captor.capture());
+      AuditLogEntry entry = captor.getValue();
+      assertThat(entry.eventType()).isEqualTo("HIERARCHY_CHANGE");
+      assertThat(entry.userId()).isEqualTo(adminId);
+      assertThat(entry.targetType()).isEqualTo("HierarchyLink");
+      assertThat(entry.newValue()).isEqualTo("SUP-1 -> SUB-1");
+      assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
+      assertThat(entry.description()).isEqualTo("Relación jerárquica creada");
     }
   }
 
@@ -209,15 +207,15 @@ class HierarchyApplicationServiceTest {
       verify(hierarchyLinkRepository).delete(link);
       verify(auditApplicationService)
           .log(
-              "HIERARCHY_CHANGE",
-              adminId,
-              null,
-              linkId.toString(),
-              "HierarchyLink",
-              "SUP-" + superiorId + " -> SUB-" + subordinateId,
-              null,
-              "127.0.0.1",
-              "Relación jerárquica eliminada");
+              AuditLogEntry.builder()
+                  .eventType("HIERARCHY_CHANGE")
+                  .userId(adminId)
+                  .targetId(linkId.toString())
+                  .targetType("HierarchyLink")
+                  .oldValue("SUP-" + superiorId + " -> SUB-" + subordinateId)
+                  .ipAddress("127.0.0.1")
+                  .description("Relación jerárquica eliminada")
+                  .build());
     }
   }
 }

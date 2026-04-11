@@ -30,11 +30,19 @@ public class GlobalExceptionHandler {
         .getAllErrors()
         .forEach(
             error -> {
-              String field = ((FieldError) error).getField();
-              errors.put(field, error.getDefaultMessage());
+              if (error instanceof FieldError fieldError) {
+                errors.put(fieldError.getField(), fieldError.getDefaultMessage());
+              } else {
+                errors.put(error.getObjectName(), error.getDefaultMessage());
+              }
             });
     return ResponseEntity.badRequest()
-        .body(ApiResponse.<Map<String, String>>builder().success(false).message("Errores de validación").data(errors).build());
+        .body(
+            ApiResponse.<Map<String, String>>builder()
+                .success(false)
+                .message("Errores de validación")
+                .data(errors)
+                .build());
   }
 
   @ExceptionHandler(EntityNotFoundException.class)

@@ -37,19 +37,20 @@ class TimeEntryMapperTest {
     String notes = "Test notes";
     UUID lastModifiedBy = java.util.UUID.randomUUID();
 
-    TimeEntry entity = TimeEntry.builder()
-        .userId(userId)
-        .projectId(projectId)
-        .entryDate(entryDate)
-        .hours(hours)
-        .notes(notes)
-        .lastModifiedBy(lastModifiedBy)
-        .build();
+    TimeEntry entity =
+        TimeEntry.builder()
+            .userId(userId)
+            .projectId(projectId)
+            .entryDate(entryDate)
+            .hours(hours)
+            .notes(notes)
+            .lastModifiedBy(lastModifiedBy)
+            .build();
     entity.setId(java.util.UUID.randomUUID());
-    
+
     // When
     TimeEntryDto result = mapper.toDto(entity);
-    
+
     // Then
     assertThat(result).isNotNull();
     assertThat(result.getId()).isEqualTo(entity.getId());
@@ -66,10 +67,8 @@ class TimeEntryMapperTest {
   void should_returnNull_when_entityIsNull() {
     // When
     TimeEntryDto result = mapper.toDto(null);
-    
+
     // Then
     assertThat(result).isNull();
   }
 }
-
-

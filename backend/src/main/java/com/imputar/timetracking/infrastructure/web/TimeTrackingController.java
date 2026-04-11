@@ -66,7 +66,7 @@ public class TimeTrackingController {
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<ApiResponse<TimeEntryDto>> update(
       @PathVariable UUID id,
-      @RequestBody UpdateTimeEntryRequest req,
+      @Valid @RequestBody UpdateTimeEntryRequest req,
       @AuthenticationPrincipal AppUserDetails admin,
       HttpServletRequest http) {
     return ResponseEntity.ok(

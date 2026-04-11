@@ -10,6 +10,7 @@ import com.imputar.projects.domain.model.WeeklyTargetConfig;
 import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import com.imputar.timetracking.application.dto.EntryLine;
 import com.imputar.timetracking.application.dto.SaveEntriesRequest;
 import com.imputar.timetracking.application.dto.SaveEntriesResponse;
@@ -25,8 +26,10 @@ import java.time.LocalDate;
 import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -54,11 +57,11 @@ public class TimeTrackingApplicationService {
     List<TimeEntryDto> saved = new ArrayList<>();
     List<ValidationWarning> warnings = new ArrayList<>();
     Map<LocalDate, BigDecimal> dailyMap = new HashMap<>();
-    
+
     for (EntryLine l : request.entries()) {
       dailyMap.merge(l.getEntryDate(), l.getHours(), BigDecimal::add);
     }
-    
+
     if (config.isWarnOnExceed()) {
       dailyMap.forEach(
           (LocalDate date, BigDecimal total) -> {
@@ -83,53 +86,63 @@ public class TimeTrackingApplicationService {
             }
           });
     }
-    
+
     for (EntryLine l : request.entries()) {
       projectRepository
           .findById(l.getProjectId())
           .orElseThrow(() -> new EntityNotFoundException("Proyecto no encontrado"));
-          
-      TimeEntry e = TimeEntry.builder()
-          .userId(userId)
-          .projectId(l.getProjectId())
-          .entryDate(l.getEntryDate())
-          .hours(l.getHours())
-          .notes(l.getNotes())
-          .build();
-          
+
+      if (timeEntryRepository.existsByUserIdAndProjectIdAndEntryDate(
+          userId, l.getProjectId(), l.getEntryDate())) {
+        throw new IllegalArgumentException(
+            "Ya existe una imputación para el proyecto y fecha: " + l.getEntryDate());
+      }
+
+      TimeEntry e =
+          TimeEntry.builder()
+              .userId(userId)
+              .projectId(l.getProjectId())
+              .entryDate(l.getEntryDate())
+              .hours(l.getHours())
+              .notes(l.getNotes())
+              .build();
+
       saved.add(timeEntryMapper.toDto(timeEntryRepository.save(e)));
     }
-    
+
     auditApplicationService.log(
-        "SAVE_TIME_ENTRY",
-        userId,
-        null,
-        null,
-        ENTITY_NAME,
-        null,
-        saved.size() + " entradas",
-        ip,
-        "Imputacion guardada");
-        
+        AuditLogEntry.builder()
+            .eventType("SAVE_TIME_ENTRY")
+            .userId(userId)
+            .targetType(ENTITY_NAME)
+            .newValue(saved.size() + " entradas")
+            .ipAddress(ip)
+            .description("Imputacion guardada")
+            .build());
+
     if (config.isWarnOnExceed() && !request.entries().isEmpty()) {
-      LocalDate d = request.entries().getFirst().getEntryDate();
-      LocalDate ws = d.with(WeekFields.ISO.dayOfWeek(), 1);
-      LocalDate we = d.with(WeekFields.ISO.dayOfWeek(), 7);
-      BigDecimal wt = timeEntryRepository.sumHoursByUserAndWeek(userId, ws, we);
-      if (wt.compareTo(config.getTargetHours()) < 0) {
-        warnings.add(
-            ValidationWarning.builder()
-                .type("WEEKLY_HOURS_BELOW_TARGET")
-                .date(d)
-                .totalHours(wt)
-                .limitHours(config.getTargetHours())
-                .message(
-                    "Horas semanales ("
-                        + wt
-                        + "h) por debajo del objetivo ("
-                        + config.getTargetHours()
-                        + "h)")
-                .build());
+      Set<LocalDate> weeksChecked = new HashSet<>();
+      for (EntryLine l : request.entries()) {
+        LocalDate ws = l.getEntryDate().with(WeekFields.ISO.dayOfWeek(), 1);
+        if (weeksChecked.add(ws)) {
+          LocalDate we = ws.with(WeekFields.ISO.dayOfWeek(), 7);
+          BigDecimal wt = timeEntryRepository.sumHoursByUserAndWeek(userId, ws, we);
+          if (wt.compareTo(config.getTargetHours()) < 0) {
+            warnings.add(
+                ValidationWarning.builder()
+                    .type("WEEKLY_HOURS_BELOW_TARGET")
+                    .date(ws)
+                    .totalHours(wt)
+                    .limitHours(config.getTargetHours())
+                    .message(
+                        "Horas semanales ("
+                            + wt
+                            + "h) por debajo del objetivo ("
+                            + config.getTargetHours()
+                            + "h)")
+                    .build());
+          }
+        }
       }
     }
     return SaveEntriesResponse.builder().saved(saved).warnings(warnings).build();
@@ -151,6 +164,9 @@ public class TimeTrackingApplicationService {
             : userIds.stream()
                 .filter(hierarchyVisibilityService.getVisibleUserIds(requesterId)::contains)
                 .toList();
+    if (allowed.isEmpty()) {
+      return List.of();
+    }
     return timeEntryRepository
         .findByUserIdInAndEntryDateBetweenOrderByEntryDateDesc(allowed, from, to)
         .stream()
@@ -171,34 +187,35 @@ public class TimeTrackingApplicationService {
         timeEntryRepository
             .findById(entryId)
             .orElseThrow(() -> new EntityNotFoundException("Imputacion no encontrada"));
-            
+
     String old = e.getHours() + "h - " + e.getEntryDate();
-    
+
     BigDecimal newHours = req.getHours() != null ? req.getHours() : e.getHours();
     String newNotes = req.getNotes() != null ? req.getNotes() : e.getNotes();
-    
+
     e.update(newHours, newNotes, adminId);
-    
+
     if (req.getProjectId() != null) {
       e.updateProject(req.getProjectId());
     }
     if (req.getEntryDate() != null) {
       e.updateDate(req.getEntryDate());
     }
-    
+
     e = timeEntryRepository.save(e);
-    
+
     auditApplicationService.log(
-        "EDIT_TIME_ENTRY",
-        adminId,
-        null,
-        entryId.toString(),
-        ENTITY_NAME,
-        old,
-        e.getHours() + "h - " + e.getEntryDate(),
-        ip,
-        "Editado por admin: " + req.getAdminReason());
-        
+        AuditLogEntry.builder()
+            .eventType("EDIT_TIME_ENTRY")
+            .userId(adminId)
+            .targetId(entryId.toString())
+            .targetType(ENTITY_NAME)
+            .oldValue(old)
+            .newValue(e.getHours() + "h - " + e.getEntryDate())
+            .ipAddress(ip)
+            .description("Editado por admin: " + req.getAdminReason())
+            .build());
+
     return timeEntryMapper.toDto(e);
   }
 
@@ -211,19 +228,23 @@ public class TimeTrackingApplicationService {
     String old = e.getHours() + "h - " + e.getEntryDate();
     timeEntryRepository.delete(e);
     auditApplicationService.log(
-        "DELETE_TIME_ENTRY",
-        adminId,
-        null,
-        entryId.toString(),
-        ENTITY_NAME,
-        old,
-        null,
-        ip,
-        "Eliminado por admin");
+        AuditLogEntry.builder()
+            .eventType("DELETE_TIME_ENTRY")
+            .userId(adminId)
+            .targetId(entryId.toString())
+            .targetType(ENTITY_NAME)
+            .oldValue(old)
+            .ipAddress(ip)
+            .description("Eliminado por admin")
+            .build());
   }
 
   private WeeklyTargetConfig getConfig() {
-    return weeklyTargetConfigRepository.findAll().stream().findFirst()
-        .orElseThrow(() -> new IllegalStateException("No se encontró configuración de horas semanales. Contacte al administrador."));
+    WeeklyTargetConfig config = weeklyTargetConfigRepository.findTopByOrderByIdAsc();
+    if (config == null) {
+      throw new IllegalStateException(
+          "No se encontró configuración de horas semanales. Contacte al administrador.");
+    }
+    return config;
   }
 }

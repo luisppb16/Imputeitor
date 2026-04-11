@@ -12,7 +12,6 @@ import com.imputar.reporting.domain.repository.AuditEventRepository;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -32,35 +31,30 @@ public class AuditApplicationService {
 
   @Async
   @Transactional(propagation = Propagation.REQUIRES_NEW)
-  public void log(
-      String eventType,
-      UUID userId,
-      String employeeNumber,
-      String targetId,
-      String targetType,
-      String oldValue,
-      String newValue,
-      String ipAddress,
-      String description) {
+  public void log(AuditLogEntry entry) {
     try {
       boolean enabled =
-          auditConfigRepository.findByEventType(eventType).map(AuditConfig::isEnabled).orElse(true);
+          auditConfigRepository
+              .findByEventType(entry.eventType())
+              .map(AuditConfig::isEnabled)
+              .orElse(true);
 
       if (enabled) {
         auditEventRepository.save(
             new AuditEvent(
-                eventType,
-                userId,
-                employeeNumber,
-                targetId,
-                targetType,
-                oldValue,
-                newValue,
-                ipAddress,
-                description));
+                entry.eventType(),
+                entry.userId(),
+                entry.employeeNumber(),
+                entry.targetId(),
+                entry.targetType(),
+                entry.oldValue(),
+                entry.newValue(),
+                entry.ipAddress(),
+                entry.description()));
       }
     } catch (Exception e) {
-      log.error("Error al registrar evento de auditoría '{}': {}", eventType, e.getMessage());
+      log.error(
+          "Error al registrar evento de auditoría '{}': {}", entry.eventType(), e.getMessage());
     }
   }
 

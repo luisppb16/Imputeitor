@@ -60,7 +60,7 @@ public class UserController {
   @PreAuthorize("hasRole('ADMIN')")
   public ResponseEntity<ApiResponse<UserDto>> update(
       @PathVariable UUID id,
-      @RequestBody UpdateUserRequest req,
+      @Valid @RequestBody UpdateUserRequest req,
       @AuthenticationPrincipal AppUserDetails admin,
       HttpServletRequest http) {
     return ResponseEntity.ok(

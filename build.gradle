@@ -72,13 +72,12 @@ dependencies {
     implementation 'com.opencsv:opencsv:5.9'
     implementation 'org.apache.poi:poi-ooxml:5.4.1'
     implementation 'org.apache.pdfbox:pdfbox:2.0.33'
-    implementation 'commons-beanutils:commons-beanutils:1.11.0'
     implementation 'org.apache.commons:commons-lang3:3.18.0'
-    implementation 'org.mapstruct:mapstruct:1.6.0.Beta1'
+    implementation 'org.mapstruct:mapstruct:1.6.3'
     compileOnly 'org.projectlombok:lombok'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
-    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.0.Beta1'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
     annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
     annotationProcessor 'org.projectlombok:lombok'
     runtimeOnly 'org.postgresql:postgresql'
@@ -103,10 +102,10 @@ def jacocoExclusions = [
 
 tasks.named('test') {
     useJUnitPlatform()
-    
+
     // Ignore tests tagged with 'integration' by default so builds pass on machines without Docker.
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'true'
-    
+
     // Keep regular test runs free of JaCoCo agent to avoid duplicate -javaagent issues in IDE runs.
     doFirst {
         jvmArgs = jvmArgs.findAll { !it.contains('jacoco') }

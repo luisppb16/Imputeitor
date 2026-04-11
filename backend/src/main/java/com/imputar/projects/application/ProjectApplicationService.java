@@ -11,6 +11,7 @@ import com.imputar.projects.domain.model.WeeklyTargetConfig;
 import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import com.opencsv.CSVReader;
 import jakarta.persistence.EntityNotFoundException;
 import java.io.InputStream;
@@ -51,15 +52,15 @@ public class ProjectApplicationService {
     }
     project = projectRepository.save(project);
     auditApplicationService.log(
-        "CREATE_PROJECT",
-        createdBy,
-        null,
-        project.getId().toString(),
-        "Project",
-        null,
-        project.getCode(),
-        ipAddress,
-        "Proyecto creado");
+        AuditLogEntry.builder()
+            .eventType("CREATE_PROJECT")
+            .userId(createdBy)
+            .targetId(project.getId().toString())
+            .targetType("Project")
+            .newValue(project.getCode())
+            .ipAddress(ipAddress)
+            .description("Proyecto creado")
+            .build());
     return toDto(project);
   }
 
@@ -78,15 +79,16 @@ public class ProjectApplicationService {
       project.setWeeklyTargetHoursOverride(request.getWeeklyTargetHoursOverride());
     project = projectRepository.save(project);
     auditApplicationService.log(
-        "UPDATE_PROJECT",
-        updatedBy,
-        null,
-        id.toString(),
-        "Project",
-        oldCode,
-        project.getName(),
-        ipAddress,
-        "Proyecto actualizado");
+        AuditLogEntry.builder()
+            .eventType("UPDATE_PROJECT")
+            .userId(updatedBy)
+            .targetId(id.toString())
+            .targetType("Project")
+            .oldValue(oldCode)
+            .newValue(project.getName())
+            .ipAddress(ipAddress)
+            .description("Proyecto actualizado")
+            .build());
     return toDto(project);
   }
 
@@ -129,15 +131,13 @@ public class ProjectApplicationService {
       throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage());
     }
     auditApplicationService.log(
-        "IMPORT_PROJECTS_CSV",
-        importedBy,
-        null,
-        null,
-        null,
-        null,
-        "creados=" + created + ",actualizados=" + updated + ",fallidos=" + failed,
-        ipAddress,
-        "Importación masiva de proyectos CSV");
+        AuditLogEntry.builder()
+            .eventType("IMPORT_PROJECTS_CSV")
+            .userId(importedBy)
+            .newValue("creados=" + created + ",actualizados=" + updated + ",fallidos=" + failed)
+            .ipAddress(ipAddress)
+            .description("Importación masiva de proyectos CSV")
+            .build());
     return com.imputar.shared.infrastructure.web.ApiResponse.ok(
         "Importación completada: "
             + created
@@ -150,19 +150,20 @@ public class ProjectApplicationService {
   }
 
   public WeeklyTargetConfigDto getWeeklyTargetConfig() {
-    return weeklyTargetConfigRepository.findAll().stream()
-        .findFirst()
-        .map(this::toConfigDto)
-        .orElseThrow(() -> new EntityNotFoundException("Configuración no encontrada"));
+    WeeklyTargetConfig config = weeklyTargetConfigRepository.findTopByOrderByIdAsc();
+    if (config == null) {
+      throw new EntityNotFoundException("Configuración no encontrada");
+    }
+    return toConfigDto(config);
   }
 
   @Transactional
   public WeeklyTargetConfigDto updateWeeklyTargetConfig(
       WeeklyTargetConfigDto dto, UUID updatedBy, String ipAddress) {
-    WeeklyTargetConfig config =
-        weeklyTargetConfigRepository.findAll().stream()
-            .findFirst()
-            .orElseThrow(() -> new EntityNotFoundException("Configuración no encontrada"));
+    WeeklyTargetConfig config = weeklyTargetConfigRepository.findTopByOrderByIdAsc();
+    if (config == null) {
+      throw new EntityNotFoundException("Configuración no encontrada");
+    }
     String oldVal = config.getTargetHours() + "/" + config.getDailyMaxHours();
     if (dto.getTargetHours() != null) config.setTargetHours(dto.getTargetHours());
     if (dto.getDailyMaxHours() != null) config.setDailyMaxHours(dto.getDailyMaxHours());
@@ -170,15 +171,16 @@ public class ProjectApplicationService {
     config.setUpdatedBy(updatedBy);
     config = weeklyTargetConfigRepository.save(config);
     auditApplicationService.log(
-        "CONFIG_CHANGE",
-        updatedBy,
-        null,
-        config.getId().toString(),
-        "WeeklyTargetConfig",
-        oldVal,
-        config.getTargetHours() + "/" + config.getDailyMaxHours(),
-        ipAddress,
-        "Config semanal actualizada");
+        AuditLogEntry.builder()
+            .eventType("CONFIG_CHANGE")
+            .userId(updatedBy)
+            .targetId(config.getId().toString())
+            .targetType("WeeklyTargetConfig")
+            .oldValue(oldVal)
+            .newValue(config.getTargetHours() + "/" + config.getDailyMaxHours())
+            .ipAddress(ipAddress)
+            .description("Config semanal actualizada")
+            .build());
     return toConfigDto(config);
   }
 

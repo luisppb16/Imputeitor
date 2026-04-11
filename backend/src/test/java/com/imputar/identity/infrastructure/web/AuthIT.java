@@ -54,7 +54,9 @@ class AuthIT extends AbstractIntegrationTest {
             post("/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)))
-        .andExpect(status().isUnauthorized()); // Or whatever status your bad credentials handler throws, usually 401
+        .andExpect(
+            status()
+                .isUnauthorized()); // Or whatever status your bad credentials handler throws,
+                                    // usually 401
   }
 }
-

@@ -34,7 +34,10 @@ public class EmailApplicationService {
 
   @Async
   public void sendPasswordResetEmail(String toEmail, String token, String employeeName) {
-    if (restrictToCorporateDomain && corporateDomain != null && !corporateDomain.isBlank() && !toEmail.endsWith("@" + corporateDomain)) {
+    if (restrictToCorporateDomain
+        && corporateDomain != null
+        && !corporateDomain.isBlank()
+        && !toEmail.endsWith("@" + corporateDomain)) {
       log.warn("Email {} no está permitido por la política de dominio corporativo", toEmail);
       return;
     }
@@ -53,8 +56,12 @@ public class EmailApplicationService {
   }
 
   @Async
-  public void sendWelcomeEmail(String toEmail, String employeeName, String employeeNumber, String activationToken) {
-    if (restrictToCorporateDomain && corporateDomain != null && !corporateDomain.isBlank() && !toEmail.endsWith("@" + corporateDomain)) {
+  public void sendWelcomeEmail(
+      String toEmail, String employeeName, String employeeNumber, String activationToken) {
+    if (restrictToCorporateDomain
+        && corporateDomain != null
+        && !corporateDomain.isBlank()
+        && !toEmail.endsWith("@" + corporateDomain)) {
       log.warn("Email {} no está permitido por la política de dominio corporativo", toEmail);
       return;
     }

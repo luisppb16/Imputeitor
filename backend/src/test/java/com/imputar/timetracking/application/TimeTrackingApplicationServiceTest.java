@@ -17,6 +17,7 @@ import com.imputar.projects.domain.model.WeeklyTargetConfig;
 import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
+import com.imputar.reporting.application.AuditLogEntry;
 import com.imputar.timetracking.application.dto.EntryLine;
 import com.imputar.timetracking.application.dto.SaveEntriesRequest;
 import com.imputar.timetracking.application.dto.SaveEntriesResponse;
@@ -53,7 +54,7 @@ class TimeTrackingApplicationServiceTest {
   @Mock private HierarchyVisibilityService hierarchyVisibilityService;
 
   @Mock private AuditApplicationService auditApplicationService;
-  
+
   @Mock private TimeEntryMapper timeEntryMapper;
 
   @InjectMocks private TimeTrackingApplicationService service;
@@ -61,21 +62,24 @@ class TimeTrackingApplicationServiceTest {
   @BeforeEach
   void setUp() {
     // Definimos un comportamiento por defecto para el mapper mockeado
-    org.mockito.Mockito.lenient().when(timeEntryMapper.toDto(any(TimeEntry.class))).thenAnswer(invocation -> {
-      TimeEntry e = invocation.getArgument(0);
-      if (e == null) return null;
-      return com.imputar.timetracking.application.dto.TimeEntryDto.builder()
-          .id(e.getId())
-          .userId(e.getUserId())
-          .projectId(e.getProjectId())
-          .entryDate(e.getEntryDate())
-          .hours(e.getHours())
-          .notes(e.getNotes())
-          .createdAt(e.getCreatedAt())
-          .updatedAt(e.getUpdatedAt())
-          .lastModifiedBy(e.getLastModifiedBy())
-          .build();
-    });
+    org.mockito.Mockito.lenient()
+        .when(timeEntryMapper.toDto(any(TimeEntry.class)))
+        .thenAnswer(
+            invocation -> {
+              TimeEntry e = invocation.getArgument(0);
+              if (e == null) return null;
+              return com.imputar.timetracking.application.dto.TimeEntryDto.builder()
+                  .id(e.getId())
+                  .userId(e.getUserId())
+                  .projectId(e.getProjectId())
+                  .entryDate(e.getEntryDate())
+                  .hours(e.getHours())
+                  .notes(e.getNotes())
+                  .createdAt(e.getCreatedAt())
+                  .updatedAt(e.getUpdatedAt())
+                  .lastModifiedBy(e.getLastModifiedBy())
+                  .build();
+            });
   }
 
   private SaveEntriesRequest saveEntriesRequest(EntryLine... entries) {
@@ -93,13 +97,14 @@ class TimeTrackingApplicationServiceTest {
 
   private TimeEntry timeEntry(
       UUID userId, UUID projectId, LocalDate date, String hours, String notes) {
-    TimeEntry entry = TimeEntry.builder()
-        .userId(userId)
-        .projectId(projectId)
-        .entryDate(date)
-        .hours(new BigDecimal(hours))
-        .notes(notes)
-        .build();
+    TimeEntry entry =
+        TimeEntry.builder()
+            .userId(userId)
+            .projectId(projectId)
+            .entryDate(date)
+            .hours(new BigDecimal(hours))
+            .notes(notes)
+            .build();
     ReflectionTestUtils.setField(entry, "createdAt", OffsetDateTime.now());
     ReflectionTestUtils.setField(entry, "updatedAt", OffsetDateTime.now());
     return entry;
@@ -134,7 +139,7 @@ class TimeTrackingApplicationServiceTest {
 
       WeeklyTargetConfig config = new WeeklyTargetConfig();
       config.setWarnOnExceed(false);
-      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config);
 
       when(projectRepository.findById(projectId))
           .thenReturn(Optional.of(new Project("PR-1", "Project", "Desc")));
@@ -165,7 +170,7 @@ class TimeTrackingApplicationServiceTest {
       SaveEntriesRequest request =
           saveEntriesRequest(
               entry(projectId, LocalDate.of(2026, 3, 16), "5.0", "LONGWORDWITHOUTSPACES"));
-      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config);
       when(timeEntryRepository.sumHoursByUserAndDate(userId, LocalDate.of(2026, 3, 16)))
           .thenReturn(new BigDecimal("4.0"));
       when(projectRepository.findById(projectId))
@@ -191,15 +196,14 @@ class TimeTrackingApplicationServiceTest {
           .containsExactlyInAnyOrder("DAILY_HOURS_EXCEEDED", "WEEKLY_HOURS_BELOW_TARGET");
       verify(auditApplicationService)
           .log(
-              "SAVE_TIME_ENTRY",
-              userId,
-              null,
-              null,
-              "TimeEntry",
-              null,
-              "1 entradas",
-              "127.0.0.1",
-              "Imputacion guardada");
+              AuditLogEntry.builder()
+                  .eventType("SAVE_TIME_ENTRY")
+                  .userId(userId)
+                  .targetType("TimeEntry")
+                  .newValue("1 entradas")
+                  .ipAddress("127.0.0.1")
+                  .description("Imputacion guardada")
+                  .build());
     }
 
     @Test
@@ -210,7 +214,7 @@ class TimeTrackingApplicationServiceTest {
       config.setWarnOnExceed(false);
       SaveEntriesRequest request =
           saveEntriesRequest(entry(projectId, LocalDate.of(2026, 3, 16), "2.0", "note"));
-      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config);
       when(projectRepository.findById(projectId))
           .thenReturn(Optional.of(new Project("PR-1", "Project", "Desc")));
       when(timeEntryRepository.save(any(TimeEntry.class)))
@@ -227,7 +231,7 @@ class TimeTrackingApplicationServiceTest {
       UUID projectId = UUID.randomUUID();
       WeeklyTargetConfig config = new WeeklyTargetConfig();
       config.setWarnOnExceed(false);
-      when(weeklyTargetConfigRepository.findAll()).thenReturn(List.of(config));
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config);
       when(projectRepository.findById(projectId)).thenReturn(Optional.empty());
 
       assertThatThrownBy(
@@ -349,15 +353,16 @@ class TimeTrackingApplicationServiceTest {
       assertThat(entry.getLastModifiedBy()).isEqualTo(adminId);
       verify(auditApplicationService)
           .log(
-              "EDIT_TIME_ENTRY",
-              adminId,
-              null,
-              entryId.toString(),
-              "TimeEntry",
-              "2.0h - 2026-03-10",
-              "7.5h - 2026-03-11",
-              "127.0.0.1",
-              "Editado por admin: Fix");
+              AuditLogEntry.builder()
+                  .eventType("EDIT_TIME_ENTRY")
+                  .userId(adminId)
+                  .targetId(entryId.toString())
+                  .targetType("TimeEntry")
+                  .oldValue("2.0h - 2026-03-10")
+                  .newValue("7.5h - 2026-03-11")
+                  .ipAddress("127.0.0.1")
+                  .description("Editado por admin: Fix")
+                  .build());
     }
 
     @Test
@@ -366,13 +371,14 @@ class TimeTrackingApplicationServiceTest {
       UUID adminId = UUID.randomUUID();
       UUID projectId = UUID.randomUUID();
       LocalDate date = LocalDate.of(2026, 3, 10);
-      TimeEntry entry = TimeEntry.builder()
-          .userId(UUID.randomUUID())
-          .projectId(projectId)
-          .entryDate(date)
-          .hours(new BigDecimal("8.0"))
-          .notes("Old")
-          .build();
+      TimeEntry entry =
+          TimeEntry.builder()
+              .userId(UUID.randomUUID())
+              .projectId(projectId)
+              .entryDate(date)
+              .hours(new BigDecimal("8.0"))
+              .notes("Old")
+              .build();
       ReflectionTestUtils.setField(entry, "id", entryId);
       UpdateTimeEntryRequest request = new UpdateTimeEntryRequest();
       request.setHours(new BigDecimal("7.5"));
@@ -388,15 +394,16 @@ class TimeTrackingApplicationServiceTest {
       assertThat(entry.getLastModifiedBy()).isEqualTo(adminId);
       verify(auditApplicationService)
           .log(
-              "EDIT_TIME_ENTRY",
-              adminId,
-              null,
-              entryId.toString(),
-              "TimeEntry",
-              "8.0h - 2026-03-10",
-              "7.5h - 2026-03-10",
-              "127.0.0.1",
-              "Editado por admin: Partial update");
+              AuditLogEntry.builder()
+                  .eventType("EDIT_TIME_ENTRY")
+                  .userId(adminId)
+                  .targetId(entryId.toString())
+                  .targetType("TimeEntry")
+                  .oldValue("8.0h - 2026-03-10")
+                  .newValue("7.5h - 2026-03-10")
+                  .ipAddress("127.0.0.1")
+                  .description("Editado por admin: Partial update")
+                  .build());
     }
   }
 
@@ -417,15 +424,15 @@ class TimeTrackingApplicationServiceTest {
       verify(timeEntryRepository).delete(entry);
       verify(auditApplicationService)
           .log(
-              "DELETE_TIME_ENTRY",
-              adminId,
-              null,
-              entryId.toString(),
-              "TimeEntry",
-              "2.0h - 2026-03-10",
-              null,
-              "127.0.0.1",
-              "Eliminado por admin");
+              AuditLogEntry.builder()
+                  .eventType("DELETE_TIME_ENTRY")
+                  .userId(adminId)
+                  .targetId(entryId.toString())
+                  .targetType("TimeEntry")
+                  .oldValue("2.0h - 2026-03-10")
+                  .ipAddress("127.0.0.1")
+                  .description("Eliminado por admin")
+                  .build());
     }
   }
 }
