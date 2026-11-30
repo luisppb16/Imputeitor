@@ -52,9 +52,8 @@ public class AuditApplicationService {
                 entry.ipAddress(),
                 entry.description()));
       }
-    } catch (Exception e) {
-      log.error(
-          "Error al registrar evento de auditoría '{}': {}", entry.eventType(), e.getMessage());
+    } catch (RuntimeException e) {
+      log.error("Error al registrar evento de auditoria", e);
     }
   }
 
@@ -72,15 +71,17 @@ public class AuditApplicationService {
 
   @Transactional
   public List<AuditConfig> updateConfigs(Map<String, Boolean> updates) {
-    updates.forEach(
-        (eventType, enabled) ->
-            auditConfigRepository
-                .findByEventType(eventType)
-                .ifPresent(
-                    config -> {
-                      config.setEnabled(enabled);
-                      auditConfigRepository.save(config);
-                    }));
+    updates.forEach((eventType, enabled) -> {
+      if (enabled == null) {
+        return;
+      }
+      auditConfigRepository
+          .findByEventType(eventType)
+          .ifPresent(config -> {
+            config.setEnabled(enabled);
+            auditConfigRepository.save(config);
+          });
+    });
     return auditConfigRepository.findAll();
   }
 }

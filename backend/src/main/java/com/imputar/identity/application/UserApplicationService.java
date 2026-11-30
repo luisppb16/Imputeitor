@@ -5,18 +5,29 @@
 
 package com.imputar.identity.application;
 
-import com.imputar.identity.application.dto.*;
-import com.imputar.identity.domain.model.*;
-import com.imputar.identity.domain.repository.*;
+import com.imputar.identity.application.dto.BulkImportResult;
+import com.imputar.identity.application.dto.CreateUserRequest;
+import com.imputar.identity.application.dto.UpdateUserRequest;
+import com.imputar.identity.application.dto.UserDto;
+import com.imputar.identity.application.dto.UserStatsDto;
+import com.imputar.identity.domain.model.SystemRole;
+import com.imputar.identity.domain.model.User;
+import com.imputar.identity.domain.repository.UserRepository;
 import com.imputar.notification.application.EmailApplicationService;
 import com.imputar.reporting.application.AuditApplicationService;
 import com.imputar.reporting.application.AuditLogEntry;
 import com.opencsv.CSVReader;
+import com.opencsv.exceptions.CsvValidationException;
 import jakarta.persistence.EntityNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.time.OffsetDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -34,6 +45,7 @@ public class UserApplicationService {
   private final PasswordEncoder passwordEncoder;
   private final EmailApplicationService emailApplicationService;
   private final AuditApplicationService auditApplicationService;
+  private final AccountActivationService accountActivationService;
 
   public Page<UserDto> listUsers(Pageable pageable) {
     return userRepository.findAll(pageable).map(AuthApplicationService::toDto);
@@ -58,6 +70,7 @@ public class UserApplicationService {
 
   @Transactional
   public UserDto createUser(CreateUserRequest request, UUID createdBy, String ipAddress) {
+    requireValidEmployeeNumber(request.getEmployeeNumber());
     if (userRepository.existsByEmployeeNumber(request.getEmployeeNumber())) {
       throw new IllegalArgumentException(
           "Ya existe un usuario con el número de empleado: " + request.getEmployeeNumber());
@@ -90,9 +103,8 @@ public class UserApplicationService {
             .description("Usuario creado")
             .build());
 
-    String activationToken = UUID.randomUUID().toString();
     emailApplicationService.sendWelcomeEmail(
-        user.getEmail(), user.getFullName(), user.getEmployeeNumber(), activationToken);
+        user.getEmail(), user.getFullName(), user.getEmployeeNumber());
     return AuthApplicationService.toDto(user);
   }
 
@@ -104,13 +116,20 @@ public class UserApplicationService {
             .findById(userId)
             .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado: " + userId));
 
-    String oldValue = user.getEmployeeNumber() + "/" + user.getSystemRole();
+    String oldEmail = user.getEmail();
+    String oldRole = user.getSystemRole().name();
 
-    if (request.getEmail() != null && !request.getEmail().equals(user.getEmail())) {
-      if (userRepository.existsByEmail(request.getEmail())) {
-        throw new IllegalArgumentException("El email ya está en uso");
+    if (request.getEmail() != null) {
+      String newEmail = request.getEmail().trim();
+      if (newEmail.isEmpty()) {
+        throw new IllegalArgumentException("El email no puede estar vacio");
       }
-      user.setEmail(request.getEmail());
+      if (!newEmail.equals(user.getEmail())) {
+        if (userRepository.existsByEmail(newEmail)) {
+          throw new IllegalArgumentException("El email ya está en uso");
+        }
+        user.setEmail(newEmail);
+      }
     }
     if (request.getFirstName() != null) user.setFirstName(request.getFirstName());
     if (request.getLastName() != null) user.setLastName(request.getLastName());
@@ -119,14 +138,18 @@ public class UserApplicationService {
 
     user = userRepository.save(user);
 
+    if (!user.getEmail().equals(oldEmail) && user.isFirstLogin()) {
+      accountActivationService.issueToken(user, ipAddress);
+    }
+
     auditApplicationService.log(
         AuditLogEntry.builder()
             .eventType("UPDATE_USER")
             .userId(updatedBy)
             .targetId(userId.toString())
             .targetType("User")
-            .oldValue(oldValue)
-            .newValue(request.getSystemRole())
+            .oldValue(user.getEmployeeNumber() + "/" + oldRole + "/" + oldEmail)
+            .newValue(user.getSystemRole() + "/" + user.getEmail())
             .ipAddress(ipAddress)
             .description("Usuario actualizado")
             .build());
@@ -143,6 +166,7 @@ public class UserApplicationService {
     user.changePassword(passwordEncoder.encode(user.getEmployeeNumber()));
     user.setFirstLogin(true);
     userRepository.save(user);
+    accountActivationService.discardTokens(userId);
     auditApplicationService.log(
         AuditLogEntry.builder()
             .eventType("PASSWORD_CHANGE")
@@ -190,8 +214,8 @@ public class UserApplicationService {
         row++;
         processCsvLine(line, row, errors, counters);
       }
-    } catch (Exception e) {
-      throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage());
+    } catch (IOException | CsvValidationException | RuntimeException e) {
+      throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage(), e);
     }
 
     return BulkImportResult.builder()
@@ -210,6 +234,7 @@ public class UserApplicationService {
             "Formato inválido: se requieren al menos número de empleado y email");
       }
       String empNum = line[0].trim();
+      requireValidEmployeeNumber(empNum);
       String email = line[1].trim();
       String firstName = line.length > 2 ? line[2].trim() : null;
       String lastName = line.length > 3 ? line[3].trim() : null;
@@ -229,16 +254,23 @@ public class UserApplicationService {
         userRepository.save(u);
         counters.created++;
       }
-    } catch (Exception e) {
+    } catch (RuntimeException e) {
       errors.add("Fila " + row + ": " + e.getMessage());
       counters.failed++;
+    }
+  }
+
+  private void requireValidEmployeeNumber(String employeeNumber) {
+    if (employeeNumber == null || !employeeNumber.matches("^\\d{6}$")) {
+      throw new IllegalArgumentException(
+          "El numero de empleado debe tener exactamente 6 digitos: " + employeeNumber);
     }
   }
 
   private SystemRole parseRole(String role) {
     if (role == null || role.isBlank()) return SystemRole.USER;
     try {
-      return SystemRole.valueOf(role.toUpperCase());
+      return SystemRole.valueOf(role.toUpperCase(Locale.ROOT));
     } catch (IllegalArgumentException e) {
       return SystemRole.USER;
     }

@@ -11,7 +11,7 @@ import tseslint from 'typescript-eslint'
 import {defineConfig, globalIgnores} from 'eslint/config'
 
 export default defineConfig([
-    globalIgnores(['dist']),
+    globalIgnores(['dist', 'coverage', 'playwright-report', 'test-results', 'blob-report', 'e2e/.auth/**']),
     {
         files: ['**/*.{ts,tsx}'],
         extends: [
@@ -23,6 +23,13 @@ export default defineConfig([
         languageOptions: {
             ecmaVersion: 2020,
             globals: globals.browser,
+        },
+    },
+    {
+        files: ['e2e/**/*.ts', 'playwright.config.ts', 'vitest.config.ts'],
+        languageOptions: {
+            ecmaVersion: 2020,
+            globals: {...globals.browser, ...globals.node},
         },
     },
 ])

@@ -32,17 +32,19 @@ public class EmailApplicationService {
   @Value("${app.smtp.corporate-domain:}")
   private String corporateDomain;
 
+  @Value("${app.password-reset.expiration-hours:24}")
+  private int resetTokenExpirationHours = 24;
+
+  @Value("${app.activation.expiration-hours:72}")
+  private int activationTokenExpirationHours = 72;
+
   @Async
   public void sendPasswordResetEmail(String toEmail, String token, String employeeName) {
-    if (restrictToCorporateDomain
-        && corporateDomain != null
-        && !corporateDomain.isBlank()
-        && !toEmail.endsWith("@" + corporateDomain)) {
-      log.warn("Email {} no está permitido por la política de dominio corporativo", toEmail);
+    if (!isAllowedRecipient(toEmail)) {
       return;
     }
     try {
-      String resetUrl = frontendUrl + "/reset-password?token=" + token;
+      String resetUrl = frontendUrl + "/?view=reset&token=" + token;
       SimpleMailMessage message = new SimpleMailMessage();
       message.setFrom(fromEmail);
       message.setTo(toEmail);
@@ -50,19 +52,14 @@ public class EmailApplicationService {
       message.setText(buildResetEmailBody(employeeName, resetUrl));
       mailSender.send(message);
       log.info("Email de reset enviado a {}", toEmail);
-    } catch (Exception e) {
-      log.error("Error al enviar email a {}: {}", toEmail, e.getMessage());
+    } catch (RuntimeException e) {
+      log.error("Error al enviar email a {}", toEmail, e);
     }
   }
 
   @Async
-  public void sendWelcomeEmail(
-      String toEmail, String employeeName, String employeeNumber, String activationToken) {
-    if (restrictToCorporateDomain
-        && corporateDomain != null
-        && !corporateDomain.isBlank()
-        && !toEmail.endsWith("@" + corporateDomain)) {
-      log.warn("Email {} no está permitido por la política de dominio corporativo", toEmail);
+  public void sendWelcomeEmail(String toEmail, String employeeName, String employeeNumber) {
+    if (!isAllowedRecipient(toEmail)) {
       return;
     }
     try {
@@ -70,46 +67,93 @@ public class EmailApplicationService {
       message.setFrom(fromEmail);
       message.setTo(toEmail);
       message.setSubject("Bienvenido al Sistema de Imputación de Horas");
-      message.setText(buildWelcomeEmailBody(employeeName, employeeNumber, activationToken));
+      message.setText(buildWelcomeEmailBody(employeeName, employeeNumber));
       mailSender.send(message);
-    } catch (Exception e) {
-      log.error("Error al enviar email de bienvenida a {}: {}", toEmail, e.getMessage());
+    } catch (RuntimeException e) {
+      log.error("Error al enviar email de bienvenida a {}", toEmail, e);
     }
+  }
+
+  @Async
+  public void sendActivationEmail(String toEmail, String employeeName, String token) {
+    if (!isAllowedRecipient(toEmail)) {
+      return;
+    }
+    try {
+      String activationUrl = frontendUrl + "/?view=activate&token=" + token;
+      SimpleMailMessage message = new SimpleMailMessage();
+      message.setFrom(fromEmail);
+      message.setTo(toEmail);
+      message.setSubject("Activación de tu cuenta - Sistema de Imputación de Horas");
+      message.setText(buildActivationEmailBody(employeeName, activationUrl));
+      mailSender.send(message);
+    } catch (RuntimeException e) {
+      log.error("Error al enviar email de activación a {}", toEmail, e);
+    }
+  }
+
+  private boolean isAllowedRecipient(String toEmail) {
+    if (restrictToCorporateDomain
+        && corporateDomain != null
+        && !corporateDomain.isBlank()
+        && !toEmail.endsWith("@" + corporateDomain)) {
+      log.warn("Email {} no está permitido por la política de dominio corporativo", toEmail);
+      return false;
+    }
+    return true;
   }
 
   private String buildResetEmailBody(String name, String resetUrl) {
     return String.format(
         """
-                Hola %s,
+        Hola %s,
 
-                Has solicitado restablecer tu contraseña en el Sistema de Imputación de Horas.
+        Has solicitado restablecer tu contraseña en el Sistema de Imputación de Horas.
 
-                Haz clic en el siguiente enlace para continuar:
-                %s
+        Haz clic en el siguiente enlace para continuar:
+        %s
 
-                Este enlace expirará en 24 horas.
+        Este enlace expirará en %d horas.
 
-                Si no solicitaste este cambio, ignora este mensaje.
+        Si no solicitaste este cambio, ignora este mensaje.
 
-                Sistema de Imputación de Horas
-                """,
-        name, resetUrl);
+        Sistema de Imputación de Horas
+        """,
+        name, resetUrl, resetTokenExpirationHours);
   }
 
-  private String buildWelcomeEmailBody(String name, String employeeNumber, String activationToken) {
+  private String buildWelcomeEmailBody(String name, String employeeNumber) {
     return String.format(
         """
-                Hola %s,
+        Hola %s,
 
-                Tu cuenta en el Sistema de Imputación de Horas ha sido creada.
+        Tu cuenta en el Sistema de Imputación de Horas ha sido creada.
 
-                - Número de empleado: %s
-                - Enlace de activación: %s
+        - Número de empleado: %s
 
-                Accede al sistema en: %s
+        Accede al sistema en: %s
+        En tu primer inicio de sesión recibirás un email para definir tu contraseña.
 
-                Sistema de Imputación de Horas
-                """,
-        name, employeeNumber, activationToken, frontendUrl);
+        Sistema de Imputación de Horas
+        """,
+        name, employeeNumber, frontendUrl);
+  }
+
+  private String buildActivationEmailBody(String name, String activationUrl) {
+    return String.format(
+        """
+        Hola %s,
+
+        Accede al siguiente enlace para definir la contraseña de tu cuenta:
+
+        %s
+
+        Este enlace expirará en %d horas.
+
+        Si no has solicitado esta activación, ignora este mensaje.
+
+        Sistema de Imputación de Horas
+        """,
+        name, activationUrl, activationTokenExpirationHours);
   }
 }

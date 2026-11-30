@@ -1,15 +1,18 @@
 ﻿spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
   datasource:
     url: ${DB_URL:jdbc:postgresql://${LOCALHOST:localhost}:5432/imputar?currentSchema=public}
-    username: ${DB_USERNAME:imputar}
-    password: ${DB_PASSWORD:imputar_password}
+    username: ${DB_USERNAME:000000}
+    password: ${DB_PASSWORD:password}
   jpa:
     hibernate:
       ddl-auto: validate
     show-sql: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
   flyway:
     enabled: true
@@ -33,6 +36,9 @@ app:
     expiration: ${JWT_EXPIRATION:86400000}
   password-reset:
     expiration-hours: ${RESET_TOKEN_HOURS:24}
+  activation:
+    expiration-hours: ${ACTIVATION_TOKEN_HOURS:72}
+    log-token: ${ACTIVATION_LOG_TOKEN:false}
   smtp:
     from-email: ${SMTP_FROM:noreply@imputar.com}
     restrict-to-corporate-domain: ${SMTP_RESTRICT_DOMAIN:false}
@@ -43,6 +49,17 @@ server:
   port: ${SERVER_PORT:8080}
   servlet:
     context-path: /
+management:
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
 logging:
   level:
     com.imputar: INFO

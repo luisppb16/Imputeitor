@@ -1,60 +1,103 @@
 services:
   postgres:
-    image: postgres:16-alpine
-    container_name: imputar-postgres
+    image: postgres:18
+    container_name: ${CONTAINER_PREFIX}-postgres
     environment:
-      POSTGRES_DB: imputar
-      POSTGRES_USER: imputar
-      POSTGRES_PASSWORD: imputar_password
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U imputar -d imputar" ]
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}" ]
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
 
   maildev:
     image: maildev/maildev:2.1.0
-    container_name: imputar-maildev
+    container_name: ${CONTAINER_PREFIX}-maildev
     ports:
-      - "1025:1025"
-      - "1080:1080"
+      - "${MAILDEV_SMTP_PORT}:1025"
+      - "${MAILDEV_HTTP_PORT}:1080"
+    restart: unless-stopped
 
   backend:
     build:
       context: ..
       dockerfile: backend/Dockerfile
-    container_name: imputar-backend
+    container_name: ${CONTAINER_PREFIX}-backend
     environment:
-      DB_URL: ${DB_URL_DOCKER:-jdbc:postgresql://postgres:5432/imputar?currentSchema=public}
-      DB_USERNAME: ${DB_USERNAME:-imputar}
-      DB_PASSWORD: ${DB_PASSWORD:-imputar_password}
-      JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-en-produccion-minimo-256-bits-123456}
-      FRONTEND_URL: ${FRONTEND_URL:-http://${LOCALHOST:-localhost}:3000}
-      SMTP_HOST: ${SMTP_HOST:-maildev}
-      SMTP_PORT: ${SMTP_PORT:-1025}
-      SMTP_FROM: ${SMTP_FROM:-noreply@imputar.local}
+      TZ: ${TZ}
+      DB_URL: ${DB_URL_DOCKER}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION}
+      FRONTEND_URL: ${FRONTEND_URL}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_AUTH: ${SMTP_AUTH}
+      SMTP_TLS: ${SMTP_TLS}
+      SMTP_FROM: ${SMTP_FROM}
+      SMTP_RESTRICT_DOMAIN: ${SMTP_RESTRICT_DOMAIN}
+      SMTP_CORPORATE_DOMAIN: ${SMTP_CORPORATE_DOMAIN}
+      RESET_TOKEN_HOURS: ${RESET_TOKEN_HOURS}
+      ACTIVATION_TOKEN_HOURS: ${ACTIVATION_TOKEN_HOURS}
+      ACTIVATION_LOG_TOKEN: ${ACTIVATION_LOG_TOKEN}
     depends_on:
       postgres:
         condition: service_healthy
-      maildev:
-        condition: service_started
     ports:
-      - "8080:8080"
+      - "${BACKEND_PORT}:8080"
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health || exit 1" ]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    restart: unless-stopped
 
   frontend:
     build:
       context: ..
       dockerfile: frontend/Dockerfile
-    container_name: imputar-frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+    container_name: ${CONTAINER_PREFIX}-frontend
     ports:
-      - "3000:80"
+      - "${FRONTEND_PORT}:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -q --spider http://localhost/ || exit 1" ]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+  seed:
+    image: postgres:18
+    container_name: ${CONTAINER_PREFIX}-seed
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${DB_NAME}
+      PGUSER: ${DB_USERNAME}
+      PGPASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./seed.sql:/seed.sql:ro
+    command: [ "psql", "-v", "ON_ERROR_STOP=1", "-f", "/seed.sql" ]
+    restart: "no"
 
 volumes:
   postgres_data:
-

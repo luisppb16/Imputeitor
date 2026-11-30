@@ -17,15 +17,19 @@ import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.reporting.domain.model.AuditEvent;
 import com.imputar.reporting.domain.repository.AuditEventRepository;
 import com.imputar.timetracking.domain.model.TimeEntry;
+import com.imputar.timetracking.domain.model.TimeEntryStatus;
 import com.imputar.timetracking.domain.repository.TimeEntryRepository;
 import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -77,12 +81,25 @@ class ReportApplicationServiceTest {
 
   private TimeEntry timeEntry(
       UUID userId, UUID projectId, LocalDate date, String hours, String notes) {
+    return timeEntry(userId, projectId, date, hours, notes, TimeEntryStatus.PENDING, null);
+  }
+
+  private TimeEntry timeEntry(
+      UUID userId,
+      UUID projectId,
+      LocalDate date,
+      String hours,
+      String notes,
+      TimeEntryStatus status,
+      String rejectionReason) {
     return TimeEntry.builder()
         .userId(userId)
         .projectId(projectId)
         .entryDate(date)
         .hours(new BigDecimal(hours))
         .notes(notes)
+        .status(status)
+        .rejectionReason(rejectionReason)
         .build();
   }
 
@@ -90,6 +107,12 @@ class ReportApplicationServiceTest {
     AuditEvent event =
         new AuditEvent("LOGIN", userId, "EMP-1", "target", "User", "old", "new", null, null);
     event.setCreatedAt(OffsetDateTime.of(2026, 3, 15, 10, 30, 0, 0, ZoneOffset.UTC));
+    return event;
+  }
+
+  private AuditEvent auditEventWithNulls() {
+    AuditEvent event = new AuditEvent("LOGIN", null, null, null, null, null, null, null, null);
+    event.setCreatedAt(OffsetDateTime.of(2026, 3, 16, 10, 30, 0, 0, ZoneOffset.UTC));
     return event;
   }
 
@@ -152,6 +175,65 @@ class ReportApplicationServiceTest {
     }
 
     @Test
+    void shouldTreatNullSectionsAsDefaultsAndRenderEntryDetails() throws Exception {
+      UUID userId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      LocalDate from = LocalDate.of(2026, 3, 1);
+      LocalDate to = LocalDate.of(2026, 3, 31);
+      when(userRepository.findAll()).thenReturn(List.of());
+      when(projectRepository.findAll()).thenReturn(List.of());
+      when(timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to))
+          .thenReturn(
+              List.of(
+                  timeEntry(
+                      userId,
+                      projectId,
+                      LocalDate.of(2026, 3, 10),
+                      "7.5",
+                      "note",
+                      TimeEntryStatus.REJECTED,
+                      "incorrect hours")));
+
+      byte[] bytes = service.generateXlsxReport(from, to, null, UUID.randomUUID(), "127.0.0.1");
+
+      try (XSSFWorkbook workbook = new XSSFWorkbook(new ByteArrayInputStream(bytes))) {
+        assertThat(workbook.getSheet("Imputaciones")).isNotNull();
+        assertThat(workbook.getSheet("Usuarios")).isNotNull();
+        assertThat(workbook.getSheet("Proyectos")).isNotNull();
+        assertThat(workbook.getSheet("Auditoria")).isNull();
+        org.apache.poi.ss.usermodel.Row row = workbook.getSheet("Imputaciones").getRow(1);
+        assertThat(row.getCell(0).getStringCellValue()).isEqualTo(userId.toString());
+        assertThat(row.getCell(1).getStringCellValue()).isEmpty();
+        assertThat(row.getCell(2).getStringCellValue()).isEqualTo(projectId.toString());
+        assertThat(row.getCell(5).getStringCellValue()).isEqualTo("note");
+        assertThat(row.getCell(6).getStringCellValue()).isEqualTo("REJECTED");
+        assertThat(row.getCell(7).getStringCellValue()).isEqualTo("incorrect hours");
+      }
+    }
+
+    @Test
+    void shouldHonorExplicitNullSectionValues() throws Exception {
+      LocalDate from = LocalDate.of(2026, 3, 1);
+      LocalDate to = LocalDate.of(2026, 3, 31);
+      when(userRepository.findAll()).thenReturn(List.of());
+      when(projectRepository.findAll()).thenReturn(List.of());
+      when(timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to))
+          .thenReturn(List.of());
+      Map<String, Boolean> sections = new HashMap<>();
+      sections.put("usuarios", null);
+      sections.put("proyectos", false);
+
+      byte[] bytes = service.generateXlsxReport(from, to, sections, UUID.randomUUID(), "127.0.0.1");
+
+      try (XSSFWorkbook workbook = new XSSFWorkbook(new ByteArrayInputStream(bytes))) {
+        assertThat(workbook.getSheet("Imputaciones")).isNotNull();
+        assertThat(workbook.getSheet("Usuarios")).isNotNull();
+        assertThat(workbook.getSheet("Proyectos")).isNull();
+        assertThat(workbook.getSheet("Auditoria")).isNull();
+      }
+    }
+
+    @Test
     void shouldUseDefaultSectionsAndExcludeAuditByDefault() throws Exception {
       LocalDate from = LocalDate.of(2026, 3, 1);
       LocalDate to = LocalDate.of(2026, 3, 31);
@@ -190,9 +272,72 @@ class ReportApplicationServiceTest {
               UUID.randomUUID(),
               "127.0.0.1");
 
-      try (PDDocument document = PDDocument.load(bytes)) {
+      try (PDDocument document = Loader.loadPDF(bytes)) {
         String text = new PDFTextStripper().getText(document);
         assertThat(text).contains("No hay secciones seleccionadas para exportar");
+      }
+    }
+
+    @Test
+    void shouldGenerateMultipagePdfWithEverySection() throws Exception {
+      UUID requesterId = UUID.randomUUID();
+      UUID userId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      LocalDate from = LocalDate.of(2026, 3, 1);
+      LocalDate to = LocalDate.of(2026, 3, 31);
+      Project activeProject = project(projectId, "PR-1", "Project One", new BigDecimal("35"), true);
+      List<TimeEntry> entries = new ArrayList<>();
+      for (int index = 0; index < 80; index++) {
+        entries.add(
+            timeEntry(
+                userId,
+                projectId,
+                LocalDate.of(2026, 3, 1).plusDays(index % 20),
+                "2.0",
+                index % 2 == 0 ? "word ".repeat(30) + "–" : null,
+                TimeEntryStatus.PENDING,
+                null));
+      }
+      when(userRepository.findAll())
+          .thenReturn(List.of(user(userId, "EMP-1", "Ana", "López", true)));
+      when(projectRepository.findAll()).thenReturn(List.of(activeProject));
+      when(timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to))
+          .thenReturn(entries);
+      when(auditEventRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(
+              from.atStartOfDay().atOffset(ZoneOffset.UTC),
+              to.plusDays(1).atStartOfDay().atOffset(ZoneOffset.UTC)))
+          .thenReturn(List.of(auditEvent(userId), auditEventWithNulls()));
+
+      byte[] bytes =
+          service.generatePdfReport(
+              from,
+              to,
+              Map.of("imputaciones", true, "usuarios", true, "proyectos", true, "auditoria", true),
+              requesterId,
+              "127.0.0.1");
+
+      try (PDDocument document = Loader.loadPDF(bytes)) {
+        assertThat(document.getNumberOfPages()).isGreaterThan(1);
+        String text = new PDFTextStripper().getText(document);
+        assertThat(text).contains("Imputaciones", "Usuarios", "Proyectos", "Auditoria");
+      }
+    }
+
+    @Test
+    void shouldUseDefaultSectionsForPdfWhenSectionsAreNull() throws Exception {
+      LocalDate from = LocalDate.of(2026, 3, 1);
+      LocalDate to = LocalDate.of(2026, 3, 31);
+      when(userRepository.findAll()).thenReturn(List.of());
+      when(projectRepository.findAll()).thenReturn(List.of());
+      when(timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to))
+          .thenReturn(List.of());
+
+      byte[] bytes = service.generatePdfReport(from, to, null, UUID.randomUUID(), "127.0.0.1");
+
+      try (PDDocument document = Loader.loadPDF(bytes)) {
+        String text = new PDFTextStripper().getText(document);
+        assertThat(text).contains("Imputaciones", "Usuarios", "Proyectos");
+        assertThat(text).doesNotContain("Auditoria");
       }
     }
 
@@ -219,7 +364,7 @@ class ReportApplicationServiceTest {
           service.generatePdfReport(
               from, to, Map.of("imputaciones", true), requesterId, "127.0.0.1");
 
-      try (PDDocument document = PDDocument.load(bytes)) {
+      try (PDDocument document = Loader.loadPDF(bytes)) {
         String text = new PDFTextStripper().getText(document);
         String compact = text.replaceAll("\\s+", "");
         assertThat(text).contains("Imputaciones");

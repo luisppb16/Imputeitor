@@ -7,6 +7,7 @@ package com.imputar.shared.infrastructure.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.UUID;
@@ -24,6 +25,13 @@ public class JwtTokenProvider {
 
   @Value("${app.jwt.expiration}")
   private long jwtExpiration;
+
+  @PostConstruct
+  void validateSecret() {
+    if (jwtSecret == null || jwtSecret.getBytes(StandardCharsets.UTF_8).length < 32) {
+      throw new IllegalStateException("app.jwt.secret debe tener al menos 32 caracteres");
+    }
+  }
 
   private SecretKey getSigningKey() {
     byte[] keyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
@@ -61,7 +69,7 @@ public class JwtTokenProvider {
       getClaims(token);
       return true;
     } catch (JwtException | IllegalArgumentException e) {
-      log.warn("Token JWT inválido: {}", e.getMessage());
+      log.warn("Token JWT inválido", e);
       return false;
     }
   }

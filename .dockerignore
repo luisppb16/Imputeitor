@@ -1,0 +1,16 @@
+.git
+.gradle
+build
+.idea
+*.iml
+.env
+.env.*
+docker/.env
+frontend/node_modules
+frontend/dist
+frontend/playwright-report
+frontend/test-results
+frontend/blob-report
+frontend/e2e/.auth
+frontend/coverage
+docker/postgres-data

@@ -5,24 +5,33 @@
 
 package com.imputar.reporting.infrastructure.web;
 
-import com.imputar.identity.domain.service.HierarchyVisibilityService;
 import com.imputar.reporting.application.ReportApplicationService;
 import com.imputar.shared.infrastructure.security.AppUserDetails;
 import jakarta.servlet.http.HttpServletRequest;
+import java.io.IOException;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.Locale;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.*;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/reports")
 @RequiredArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 public class ReportController {
   private final ReportApplicationService reportService;
-  private final HierarchyVisibilityService visibilityService;
 
   @PostMapping("/export")
   public ResponseEntity<byte[]> exportReport(
@@ -32,12 +41,7 @@ public class ReportController {
       @RequestBody Map<String, Boolean> sections,
       @AuthenticationPrincipal AppUserDetails user,
       HttpServletRequest http)
-      throws Exception {
-    boolean isAdmin = user.getRole().equals("ADMIN");
-    boolean hasSubordinates = visibilityService.hasSubordinates(user.getUserId());
-    if (!isAdmin && !hasSubordinates) {
-      return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-    }
+      throws IOException {
     String normalizedFormat = format == null ? "xlsx" : format.trim().toLowerCase(Locale.ROOT);
     boolean asPdf = normalizedFormat.equals("pdf");
     byte[] data =

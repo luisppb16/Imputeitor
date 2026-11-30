@@ -11,6 +11,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,6 +27,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Slf4j
 public class JwtAuthFilter extends OncePerRequestFilter {
 
+  private static final List<String> PENDING_ACTIVATION_PATHS =
+      List.of(
+          "/api/auth/activate", "/api/auth/activation/resend", "/api/auth/me", "/api/auth/logout");
+
   private final JwtTokenProvider jwtTokenProvider;
   private final UserDetailsServiceImpl userDetailsService;
   private final UserPresenceService userPresenceService;
@@ -39,6 +44,16 @@ public class JwtAuthFilter extends OncePerRequestFilter {
       if (StringUtils.hasText(jwt) && jwtTokenProvider.validateToken(jwt)) {
         String employeeNumber = jwtTokenProvider.getEmployeeNumber(jwt);
         UserDetails userDetails = userDetailsService.loadUserByUsername(employeeNumber);
+        if (userDetails instanceof AppUserDetails appUser
+            && appUser.isFirstLogin()
+            && !PENDING_ACTIVATION_PATHS.contains(request.getRequestURI())) {
+          response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+          response.setContentType("application/json;charset=UTF-8");
+          response
+              .getWriter()
+              .write("{\"success\":false,\"message\":\"Debes activar tu cuenta para continuar\"}");
+          return;
+        }
         UsernamePasswordAuthenticationToken auth =
             new UsernamePasswordAuthenticationToken(
                 userDetails, null, userDetails.getAuthorities());
@@ -50,8 +65,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
       } else {
         SecurityContextHolder.clearContext();
       }
-    } catch (Exception e) {
-      log.error("Error al procesar autenticación JWT: {}", e.getMessage());
+    } catch (RuntimeException e) {
+      log.error("Error al procesar autenticación JWT", e);
       SecurityContextHolder.clearContext();
     }
     filterChain.doFilter(request, response);

@@ -75,4 +75,9 @@ public class User extends BaseEntity {
   public void changePassword(String newPasswordHash) {
     this.passwordHash = newPasswordHash;
   }
+
+  public void completeActivation(String newPasswordHash) {
+    this.passwordHash = newPasswordHash;
+    this.firstLogin = false;
+  }
 }

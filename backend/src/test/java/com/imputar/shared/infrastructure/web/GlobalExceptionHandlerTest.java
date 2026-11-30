@@ -12,12 +12,18 @@ import java.lang.reflect.Method;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.MethodParameter;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpInputMessage;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 class GlobalExceptionHandlerTest {
 
@@ -89,6 +95,49 @@ class GlobalExceptionHandlerTest {
 
       assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
       assertThat(response.getBody().getMessage()).isEqualTo("bad state");
+    }
+
+    @Test
+    void shouldReturnBadRequestForUnreadableBodies() {
+      var response =
+          handler.handleNotReadable(
+              new HttpMessageNotReadableException("bad", (HttpInputMessage) null));
+
+      assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+      assertThat(response.getBody().getMessage()).isEqualTo("Cuerpo de la peticion invalido");
+    }
+
+    @Test
+    void shouldReturnBadRequestForInvalidParameters() {
+      var response =
+          handler.handleInvalidParameter(
+              new MissingServletRequestParameterException("from", "LocalDate"));
+
+      assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+      assertThat(response.getBody().getMessage()).isEqualTo("Parametro invalido");
+    }
+
+    @Test
+    void shouldReturnMethodNotAllowedForUnsupportedMethods() {
+      var response =
+          handler.handleMethodNotSupported(new HttpRequestMethodNotSupportedException("POST"));
+
+      assertThat(response.getStatusCode()).isEqualTo(HttpStatus.METHOD_NOT_ALLOWED);
+      assertThat(response.getBody().getMessage()).isEqualTo("Metodo no permitido");
+    }
+
+    @Test
+    void shouldReturnConflictForDataIntegrityViolations() {
+      var response = handler.handleDataIntegrity(new DataIntegrityViolationException("conflict"));
+
+      assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
+    }
+
+    @Test
+    void shouldReturnPayloadTooLargeForUploadsAboveTheLimit() {
+      var response = handler.handleMaxUpload(new MaxUploadSizeExceededException(1024));
+
+      assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CONTENT_TOO_LARGE);
     }
 
     @Test

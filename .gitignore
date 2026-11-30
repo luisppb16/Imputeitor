@@ -40,3 +40,13 @@ out/
 ### Environment files ###
 .env
 .env.*
+!.env.example
+.DS_Store
+
+### QA artifacts ###
+backups/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+frontend/e2e/.auth/

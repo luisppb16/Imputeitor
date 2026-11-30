@@ -5,6 +5,8 @@
 
 export type SystemRole = 'ADMIN' | 'USER';
 
+export type TimeEntryStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'CLOSED';
+
 export type ApiResponse<T> = {
     success: boolean;
     message?: string;
@@ -40,9 +42,10 @@ export type UserStatsDto = {
 export type ReportFormat = 'xlsx' | 'pdf';
 
 export type LoginResponse = {
-    token: string;
+    token?: string;
     user: UserDto;
     firstLogin: boolean;
+    activationRequired: boolean;
 };
 
 export type ProjectDto = {
@@ -75,14 +78,64 @@ export type TimeEntryDto = {
     userId: string;
     projectId: string;
     entryDate: string;
-    endDate?: string;
     hours: number;
     notes?: string;
+    status: TimeEntryStatus;
+    rejectionReason?: string;
+    reviewedBy?: string;
+    reviewedAt?: string;
+    createdAt: string;
+    updatedAt: string;
+    lastModifiedBy?: string;
 };
 
 export type SaveEntriesResponse = {
     saved: TimeEntryDto[];
     warnings: ValidationWarning[];
+};
+
+export type BulkImportResult = {
+    created: number;
+    updated: number;
+    failed: number;
+    errors: string[];
+};
+
+export type UpdateTimeEntryRequest = {
+    projectId?: string;
+    entryDate?: string;
+    hours?: number;
+    notes?: string;
+    reason?: string;
+};
+
+export type BulkApprovalRequest = {
+    entryIds: string[];
+    status: Exclude<TimeEntryStatus, 'PENDING'>;
+    reason?: string;
+};
+
+export type ActivateAccountRequest = {
+    token: string;
+    newPassword: string;
+};
+
+export type ResetPasswordRequest = {
+    token: string;
+    newPassword: string;
+};
+
+export type ForgotPasswordRequest = {
+    employeeNumber: string;
+};
+
+export type ResendActivationRequest = {
+    employeeNumber: string;
+};
+
+export type ChangePasswordRequest = {
+    currentPassword: string;
+    newPassword: string;
 };
 
 export type WeeklyTargetConfigDto = {
@@ -124,4 +177,3 @@ export type AuditEvent = {
     description?: string;
     createdAt: string;
 };
-

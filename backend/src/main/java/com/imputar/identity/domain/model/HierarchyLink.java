@@ -6,6 +6,7 @@
 package com.imputar.identity.domain.model;
 
 import jakarta.persistence.*;
+import java.io.Serializable;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import lombok.Getter;
@@ -18,7 +19,9 @@ import org.hibernate.annotations.CreationTimestamp;
 @Getter
 @Setter
 @NoArgsConstructor
-public class HierarchyLink {
+public class HierarchyLink implements Serializable {
+
+  private static final long serialVersionUID = 1L;
 
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)

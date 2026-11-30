@@ -36,12 +36,12 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
   @Modifying
   @Query(
       """
-            update User u
-               set u.lastSeenAt = :now
-             where u.id = :userId
-               and u.active = true
-               and (u.lastSeenAt is null or u.lastSeenAt < :staleBefore)
-            """)
+      update User u
+         set u.lastSeenAt = :now
+       where u.id = :userId
+         and u.active = true
+         and (u.lastSeenAt is null or u.lastSeenAt < :staleBefore)
+      """)
   int touchLastSeenAt(
       @Param("userId") UUID userId,
       @Param("now") OffsetDateTime now,

@@ -5,6 +5,7 @@
 
 package com.imputar.shared.infrastructure.security;
 
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -45,18 +46,27 @@ public class SecurityConfig {
     http.cors(cors -> cors.configurationSource(corsConfigurationSource()))
         .csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(
-            auth ->
-                auth.requestMatchers(HttpMethod.POST, "/api/auth/login")
-                    .permitAll()
-                    .requestMatchers(HttpMethod.POST, "/api/auth/forgot-password")
-                    .permitAll()
-                    .requestMatchers(HttpMethod.POST, "/api/auth/reset-password")
-                    .permitAll()
-                    .requestMatchers(HttpMethod.GET, "/actuator/health")
-                    .permitAll()
-                    .anyRequest()
-                    .authenticated())
+        .authorizeHttpRequests(auth ->
+            auth.requestMatchers(HttpMethod.POST, "/api/auth/login")
+                .permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/activate")
+                .permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/activation/resend")
+                .permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/forgot-password")
+                .permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/reset-password")
+                .permitAll()
+                .requestMatchers(HttpMethod.GET, "/actuator/health")
+                .permitAll()
+                .anyRequest()
+                .authenticated())
+        .exceptionHandling(ex ->
+            ex.authenticationEntryPoint((request, response, authException) -> {
+              response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+              response.setContentType("application/json;charset=UTF-8");
+              response.getWriter().write("{\"success\":false,\"message\":\"No autenticado\"}");
+            }))
         .authenticationProvider(authenticationProvider())
         .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 

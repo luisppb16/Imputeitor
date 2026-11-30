@@ -16,6 +16,7 @@ import com.imputar.reporting.domain.model.AuditConfig;
 import com.imputar.reporting.domain.repository.AuditConfigRepository;
 import com.imputar.reporting.domain.repository.AuditEventRepository;
 import java.time.OffsetDateTime;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -110,6 +111,18 @@ class AuditApplicationServiceTest {
     }
 
     @Test
+    void shouldDelegateUnpagedEventSearchForExport() {
+      OffsetDateTime from = OffsetDateTime.now().minusDays(1);
+      OffsetDateTime to = OffsetDateTime.now();
+      when(auditEventRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(from, to))
+          .thenReturn(List.of());
+
+      var result = service.getEventsForExport(from, to);
+
+      assertThat(result).isEmpty();
+    }
+
+    @Test
     void shouldUpdateOnlyExistingConfigs() {
       AuditConfig login = new AuditConfig();
       login.setEventType("LOGIN");
@@ -123,6 +136,18 @@ class AuditApplicationServiceTest {
       assertThat(login.isEnabled()).isFalse();
       assertThat(result).containsExactly(login);
       verify(auditConfigRepository).save(login);
+    }
+
+    @Test
+    void shouldIgnoreNullUpdates() {
+      Map<String, Boolean> updates = new HashMap<>();
+      updates.put("LOGIN", null);
+      when(auditConfigRepository.findAll()).thenReturn(List.of());
+
+      List<AuditConfig> result = service.updateConfigs(updates);
+
+      assertThat(result).isEmpty();
+      verify(auditConfigRepository, never()).findByEventType("LOGIN");
     }
   }
 }

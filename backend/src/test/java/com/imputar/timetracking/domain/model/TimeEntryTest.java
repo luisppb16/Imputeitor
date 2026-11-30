@@ -60,4 +60,29 @@ class TimeEntryTest {
 
     assertThat(entry.getEntryDate()).isEqualTo(newDate);
   }
+
+  @Test
+  void shouldApplyApprovalTransitions() {
+    UUID reviewerId = UUID.randomUUID();
+    TimeEntry entry = TimeEntry.builder().hours(new BigDecimal("3.0")).build();
+
+    entry.approve(reviewerId);
+    assertThat(entry.getStatus()).isEqualTo(TimeEntryStatus.APPROVED);
+    assertThat(entry.getReviewedBy()).isEqualTo(reviewerId);
+    assertThat(entry.getReviewedAt()).isNotNull();
+
+    entry.reject(reviewerId, "incorrect hours");
+    assertThat(entry.getStatus()).isEqualTo(TimeEntryStatus.REJECTED);
+    assertThat(entry.getRejectionReason()).isEqualTo("incorrect hours");
+
+    entry.approve(reviewerId);
+    entry.close(reviewerId);
+    assertThat(entry.getStatus()).isEqualTo(TimeEntryStatus.CLOSED);
+
+    entry.resetToPending();
+    assertThat(entry.getStatus()).isEqualTo(TimeEntryStatus.PENDING);
+    assertThat(entry.getRejectionReason()).isNull();
+    assertThat(entry.getReviewedBy()).isNull();
+    assertThat(entry.isEditableByOwner()).isTrue();
+  }
 }

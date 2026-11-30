@@ -1,33 +1,34 @@
-/*
- * Copyright (c) 2026 Luis Paolo Pepe Barra (@LuisPPB16).
- * All rights reserved.
- */
+import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
     id 'java'
-    id 'war'
-    id 'org.springframework.boot' version '3.5.11'
-    id 'io.spring.dependency-management' version '1.1.7'
+    id 'maven-publish'
+    id 'org.springframework.boot' version '4.2.0'
     id 'jacoco'
 }
 
 group = 'com.luisppb16'
 version = '0.0.1-SNAPSHOT'
 description = 'Imputeitor'
-ext['jackson-bom.version'] = '2.20.0'
+
+ext {
+    jjwtVersion = '0.13.0'
+    opencsvVersion = '5.12.0'
+    poiVersion = '6.0.0'
+    pdfboxVersion = '3.0.8'
+    mapstructVersion = '1.6.3'
+    lombokMapstructBindingVersion = '0.2.0'
+}
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
 configurations {
     compileOnly {
         extendsFrom annotationProcessor
-    }
-    all {
-        exclude group: 'commons-logging', module: 'commons-logging'
     }
 }
 
@@ -58,35 +59,59 @@ springBoot {
     mainClass = 'com.imputar.ImputeitorApplication'
 }
 
+tasks.named('bootJar') {
+    archiveFileName = 'app.jar'
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
+
+tasks.register('install') {
+    group = 'publishing'
+    description = 'Installs the artifacts to the local Maven repository.'
+    dependsOn tasks.named('publishToMavenLocal')
+}
+
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation platform(SpringBootPlugin.BOM_COORDINATES)
+
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
     implementation 'org.flywaydb:flyway-database-postgresql'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-mail'
-    implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
-    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
-    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
-    implementation 'com.opencsv:opencsv:5.9'
-    implementation 'org.apache.poi:poi-ooxml:5.4.1'
-    implementation 'org.apache.pdfbox:pdfbox:2.0.33'
-    implementation 'org.apache.commons:commons-lang3:3.18.0'
-    implementation 'org.mapstruct:mapstruct:1.6.3'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation "io.jsonwebtoken:jjwt-api:${jjwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-jackson:${jjwtVersion}"
+    implementation "com.opencsv:opencsv:${opencsvVersion}"
+    implementation "org.apache.poi:poi-ooxml:${poiVersion}"
+    implementation "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
+    implementation 'org.apache.commons:commons-lang3'
+    implementation "org.mapstruct:mapstruct:${mapstructVersion}"
     compileOnly 'org.projectlombok:lombok'
+    developmentOnly platform(SpringBootPlugin.BOM_COORDINATES)
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    annotationProcessor platform(SpringBootPlugin.BOM_COORDINATES)
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
-    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
-    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+    annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+    annotationProcessor "org.projectlombok:lombok-mapstruct-binding:${lombokMapstructBindingVersion}"
     annotationProcessor 'org.projectlombok:lombok'
     runtimeOnly 'org.postgresql:postgresql'
-    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
-    testImplementation 'org.testcontainers:junit-jupiter'
-    testImplementation 'org.testcontainers:postgresql'
+    testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+    testImplementation 'org.testcontainers:testcontainers-postgresql'
+    testImplementation 'org.instancio:instancio-junit:5.4.1'
 }
 
 def jacocoExclusions = [
@@ -99,6 +124,11 @@ def jacocoExclusions = [
         'com/imputar/shared/domain/BaseEntity*',
         'com/imputar/shared/infrastructure/web/ApiResponse*'
 ]
+
+def jacocoExecutionData = layout.files(
+        layout.buildDirectory.file('jacoco/jacocoTest.exec'),
+        layout.buildDirectory.file('jacoco/integrationTest.exec')
+).filter { it.exists() }
 
 tasks.named('test') {
     useJUnitPlatform()
@@ -115,8 +145,14 @@ tasks.named('test') {
 tasks.register('integrationTest', Test) {
     description = 'Runs integration tests.'
     group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
     useJUnitPlatform {
         includeTags 'integration'
+    }
+    systemProperty 'user.timezone', 'UTC'
+    jacoco {
+        destinationFile = layout.buildDirectory.file('jacoco/integrationTest.exec').get().asFile
     }
     shouldRunAfter test
 }
@@ -133,15 +169,18 @@ def jacocoTestTask = tasks.register('jacocoTest', Test) {
     description = 'Runs tests with JaCoCo instrumentation enabled.'
     testClassesDirs = sourceSets.test.output.classesDirs
     classpath = sourceSets.test.runtimeClasspath
-    useJUnitPlatform()
+    useJUnitPlatform {
+        excludeTags 'integration'
+    }
     jacoco {
-        destinationFile = file("$buildDir/jacoco/jacocoTest.exec")
+        destinationFile = layout.buildDirectory.file('jacoco/jacocoTest.exec').get().asFile
     }
 }
 
 tasks.named('jacocoTestReport') {
     dependsOn jacocoTestTask
-    executionData(layout.buildDirectory.file('jacoco/jacocoTest.exec'))
+    mustRunAfter tasks.named('integrationTest')
+    executionData(jacocoExecutionData)
     reports {
         xml.required = true
         html.required = true
@@ -156,7 +195,8 @@ tasks.named('jacocoTestReport') {
 
 tasks.named('jacocoTestCoverageVerification') {
     dependsOn jacocoTestTask
-    executionData(layout.buildDirectory.file('jacoco/jacocoTest.exec'))
+    mustRunAfter tasks.named('integrationTest')
+    executionData(jacocoExecutionData)
     classDirectories.setFrom(
             sourceSets.main.output.asFileTree.matching {
                 exclude jacocoExclusions
@@ -165,10 +205,127 @@ tasks.named('jacocoTestCoverageVerification') {
     violationRules {
         rule {
             limit {
-                minimum = 0.80
+                counter = 'LINE'
+                minimum = 0.98
+            }
+        }
+        rule {
+            limit {
+                counter = 'BRANCH'
+                minimum = 0.89
+            }
+        }
+        rule {
+            element = 'PACKAGE'
+            includes = ['com/imputar/identity/application']
+            limit {
+                counter = 'BRANCH'
+                minimum = 0.93
+            }
+        }
+        rule {
+            element = 'PACKAGE'
+            includes = ['com/imputar/timetracking/application']
+            limit {
+                counter = 'BRANCH'
+                minimum = 0.87
+            }
+        }
+        rule {
+            element = 'PACKAGE'
+            includes = ['com/imputar/projects/application']
+            limit {
+                counter = 'BRANCH'
+                minimum = 0.90
+            }
+        }
+        rule {
+            element = 'PACKAGE'
+            includes = ['com/imputar/reporting/application']
+            limit {
+                counter = 'BRANCH'
+                minimum = 0.87
+            }
+        }
+        rule {
+            element = 'PACKAGE'
+            includes = ['com/imputar/shared/infrastructure/security']
+            limit {
+                counter = 'BRANCH'
+                minimum = 0.88
             }
         }
     }
+}
+
+def coverageRatchetFile = layout.projectDirectory.file('.coverage-ratchet.json')
+def jacocoReportXml = layout.buildDirectory.file('reports/jacoco/test/jacocoTestReport.xml')
+
+def readCoverage = {
+    def xmlFile = jacocoReportXml.get().asFile
+    if (!xmlFile.exists()) {
+        throw new GradleException("Coverage report not found at ${xmlFile}")
+    }
+    def xml = xmlFile.getText('UTF-8').replaceFirst(/<!DOCTYPE[^>]*>\s*/, '')
+    def root = new groovy.xml.XmlSlurper().parseText(xml)
+    def current = [lines: 0.0d, branches: 0.0d]
+    root.counter.each { counter ->
+        def type = counter.@type.text()
+        if (type == 'LINE' || type == 'BRANCH') {
+            def missed = counter.@missed.text().toInteger()
+            def covered = counter.@covered.text().toInteger()
+            def total = missed + covered
+            if (total > 0) {
+                current[type == 'LINE' ? 'lines' : 'branches'] = covered * 100.0d / total
+            }
+        }
+    }
+    current
+}
+
+tasks.register('coverageRatchet') {
+    group = 'verification'
+    description = 'Fails when line or branch coverage drops below the committed baseline.'
+    dependsOn tasks.named('jacocoTestReport')
+    doLast {
+        def ratchetFile = coverageRatchetFile.asFile
+        if (!ratchetFile.exists()) {
+            throw new GradleException(
+                    "Missing ${ratchetFile}. Run ./gradlew coverageRatchetUpdate to create it.")
+        }
+        def current = readCoverage()
+        def ratchet = new groovy.json.JsonSlurper().parse(ratchetFile)
+        def failures = []
+        ['lines', 'branches'].each { key ->
+            def baseline = (ratchet[key] as Number).doubleValue()
+            if (current[key] + 0.01d < baseline) {
+                failures << "${key}: ${String.format('%.2f', current[key])}% < ${baseline}%".toString()
+            }
+        }
+        if (failures) {
+            throw new GradleException("Coverage ratchet failed: ${failures.join(', ')}")
+        }
+        println "Coverage ratchet OK (lines ${String.format('%.2f', current.lines)}%, branches ${String.format('%.2f', current.branches)}%)"
+    }
+}
+
+tasks.register('coverageRatchetUpdate') {
+    group = 'verification'
+    description = 'Updates the coverage ratchet with the current line and branch coverage.'
+    dependsOn tasks.named('jacocoTestReport')
+    doLast {
+        def current = readCoverage()
+        def updated = [
+                lines   : Math.round(current.lines * 100) / 100.0d,
+                branches: Math.round(current.branches * 100) / 100.0d
+        ]
+        coverageRatchetFile.asFile.text = groovy.json.JsonOutput.toJson(updated) + '\n'
+        println "Coverage ratchet updated (lines ${updated.lines}%, branches ${updated.branches}%)"
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('jacocoTestCoverageVerification')
 }
 
 tasks.withType(JavaCompile).configureEach {

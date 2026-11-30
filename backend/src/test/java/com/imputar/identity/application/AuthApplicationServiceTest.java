@@ -64,6 +64,8 @@ class AuthApplicationServiceTest {
 
   @Mock private Authentication authentication;
 
+  @Mock private AccountActivationService accountActivationService;
+
   @InjectMocks private AuthApplicationService service;
 
   private User user(UUID id, String employeeNumber, SystemRole role) {
@@ -83,7 +85,7 @@ class AuthApplicationServiceTest {
   class Login {
 
     @Test
-    void shouldAuthenticateGenerateTokenAndUpdateLastSeen() {
+    void shouldRequireActivationInsteadOfTokenOnFirstLogin() {
       UUID userId = UUID.randomUUID();
       LoginRequest request = new LoginRequest();
       request.setEmployeeNumber("EMP-1");
@@ -100,15 +102,17 @@ class AuthApplicationServiceTest {
       when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
           .thenReturn(authentication);
       when(authentication.getPrincipal()).thenReturn(userDetails);
-      when(jwtTokenProvider.generateToken(userId, "EMP-1", "ADMIN")).thenReturn("jwt-token");
       when(userRepository.findById(userId)).thenReturn(Optional.of(user));
 
       var result = service.login(request, "127.0.0.1");
 
-      assertThat(result.getToken()).isEqualTo("jwt-token");
+      assertThat(result.getToken()).isNull();
       assertThat(result.isFirstLogin()).isTrue();
+      assertThat(result.isActivationRequired()).isTrue();
       assertThat(result.getUser().getEmployeeNumber()).isEqualTo("EMP-1");
       assertThat(user.getLastSeenAt()).isNotNull();
+      verify(accountActivationService).issueToken(user, "127.0.0.1");
+      verify(jwtTokenProvider, never()).generateToken(any(), any(), any());
       verify(userRepository).save(user);
       verify(auditApplicationService)
           .log(
@@ -119,6 +123,55 @@ class AuthApplicationServiceTest {
                   .ipAddress("127.0.0.1")
                   .description("Login exitoso")
                   .build());
+    }
+
+    @Test
+    void shouldAuthenticateGenerateTokenAndUpdateLastSeenWhenActivated() {
+      UUID userId = UUID.randomUUID();
+      LoginRequest request = new LoginRequest();
+      request.setEmployeeNumber("EMP-1");
+      request.setPassword("secret");
+      AppUserDetails userDetails =
+          new AppUserDetails(
+              userId,
+              "EMP-1",
+              "hash",
+              "ADMIN",
+              false,
+              List.of(new SimpleGrantedAuthority("ROLE_ADMIN")));
+      User user = user(userId, "EMP-1", SystemRole.ADMIN);
+      user.setFirstLogin(false);
+      when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
+          .thenReturn(authentication);
+      when(authentication.getPrincipal()).thenReturn(userDetails);
+      when(jwtTokenProvider.generateToken(userId, "EMP-1", "ADMIN")).thenReturn("jwt-token");
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+
+      var result = service.login(request, "127.0.0.1");
+
+      assertThat(result.getToken()).isEqualTo("jwt-token");
+      assertThat(result.isFirstLogin()).isFalse();
+      assertThat(result.isActivationRequired()).isFalse();
+      assertThat(user.getLastSeenAt()).isNotNull();
+      verify(accountActivationService, never()).issueToken(any(), any());
+      verify(userRepository).save(user);
+    }
+
+    @Test
+    void shouldRejectUnsupportedPrincipals() {
+      LoginRequest request = new LoginRequest();
+      request.setEmployeeNumber("000001");
+      request.setPassword("secret");
+      when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
+          .thenReturn(authentication);
+      when(authentication.getPrincipal())
+          .thenReturn(
+              new org.springframework.security.core.userdetails.User("000001", "hash", List.of()));
+
+      assertThatThrownBy(() -> service.login(request, "127.0.0.1"))
+          .isInstanceOf(
+              org.springframework.security.authentication.AuthenticationServiceException.class)
+          .hasMessage("Tipo de usuario no soportado");
     }
 
     @Test
@@ -138,7 +191,6 @@ class AuthApplicationServiceTest {
       when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
           .thenReturn(authentication);
       when(authentication.getPrincipal()).thenReturn(userDetails);
-      when(jwtTokenProvider.generateToken(userId, "EMP-1", "USER")).thenReturn("jwt-token");
       when(userRepository.findById(userId)).thenReturn(Optional.empty());
 
       assertThatThrownBy(() -> service.login(request, "127.0.0.1"))
@@ -169,7 +221,7 @@ class AuthApplicationServiceTest {
     }
 
     @Test
-    void shouldChangePasswordWithoutCheckingCurrentPasswordOnFirstLogin() {
+    void shouldRequireCurrentPasswordEvenOnFirstLogin() {
       UUID userId = UUID.randomUUID();
       User user = user(userId, "EMP-1", SystemRole.USER);
       user.setFirstLogin(true);
@@ -177,6 +229,24 @@ class AuthApplicationServiceTest {
       request.setCurrentPassword(null);
       request.setNewPassword("new-password");
       when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+
+      assertThatThrownBy(() -> service.changePassword(userId, request, "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("La contraseña actual es incorrecta");
+
+      verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    void shouldChangePasswordWhenCurrentPasswordIsCorrect() {
+      UUID userId = UUID.randomUUID();
+      User user = user(userId, "EMP-1", SystemRole.USER);
+      user.setFirstLogin(false);
+      ChangePasswordRequest request = new ChangePasswordRequest();
+      request.setCurrentPassword("old-password");
+      request.setNewPassword("new-password");
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+      when(passwordEncoder.matches("old-password", "hash")).thenReturn(true);
       when(passwordEncoder.encode("new-password")).thenReturn("encoded-new-password");
 
       service.changePassword(userId, request, "127.0.0.1");
@@ -184,6 +254,7 @@ class AuthApplicationServiceTest {
       assertThat(user.getPasswordHash()).isEqualTo("encoded-new-password");
       assertThat(user.isFirstLogin()).isFalse();
       verify(userRepository).save(user);
+      verify(accountActivationService).discardTokens(userId);
       verify(auditApplicationService)
           .log(
               AuditLogEntry.builder()
@@ -193,7 +264,6 @@ class AuthApplicationServiceTest {
                   .ipAddress("127.0.0.1")
                   .description("Contraseña cambiada")
                   .build());
-      verify(passwordEncoder, never()).matches(any(), any());
     }
   }
 
@@ -303,6 +373,7 @@ class AuthApplicationServiceTest {
       assertThat(token.isUsed()).isTrue();
       verify(userRepository).save(user);
       verify(passwordResetTokenRepository).save(token);
+      verify(accountActivationService).discardTokens(userId);
       verify(auditApplicationService)
           .log(
               AuditLogEntry.builder()
@@ -311,6 +382,29 @@ class AuthApplicationServiceTest {
                   .employeeNumber("EMP-1")
                   .ipAddress("127.0.0.1")
                   .description("Reset de contraseña completado")
+                  .build());
+    }
+  }
+
+  @Nested
+  class Logout {
+
+    @Test
+    void shouldAuditTheLogout() {
+      UUID userId = UUID.randomUUID();
+      User user = user(userId, "000001", SystemRole.USER);
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+
+      service.logout(userId, "127.0.0.1");
+
+      verify(auditApplicationService)
+          .log(
+              AuditLogEntry.builder()
+                  .eventType("LOGOUT")
+                  .userId(userId)
+                  .employeeNumber("000001")
+                  .ipAddress("127.0.0.1")
+                  .description("Cierre de sesion")
                   .build());
     }
   }

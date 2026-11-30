@@ -6,7 +6,6 @@
 package com.imputar.timetracking.application.dto;
 
 import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -21,5 +20,5 @@ public class UpdateTimeEntryRequest {
   private BigDecimal hours;
 
   private String notes;
-  @NotNull private String adminReason;
+  private String reason;
 }

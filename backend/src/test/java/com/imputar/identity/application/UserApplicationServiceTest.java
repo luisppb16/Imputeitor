@@ -8,7 +8,6 @@ package com.imputar.identity.application;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -54,11 +53,13 @@ class UserApplicationServiceTest {
 
   @Mock private AuditApplicationService auditApplicationService;
 
+  @Mock private AccountActivationService accountActivationService;
+
   @InjectMocks private UserApplicationService service;
 
   private CreateUserRequest createUserRequest() {
     CreateUserRequest request = new CreateUserRequest();
-    request.setEmployeeNumber("EMP-1");
+    request.setEmployeeNumber("000001");
     request.setEmail("user@example.com");
     request.setFirstName("Ana");
     request.setLastName("López");
@@ -88,18 +89,17 @@ class UserApplicationServiceTest {
 
     @Test
     void shouldMapPagedUsersToDtos() {
-      User user = user("EMP-1", SystemRole.ADMIN, true);
+      User user = user("000001", SystemRole.ADMIN, true);
       when(userRepository.findAll(PageRequest.of(0, 10))).thenReturn(new PageImpl<>(List.of(user)));
 
       var result = service.listUsers(PageRequest.of(0, 10));
 
       assertThat(result.getContent())
           .singleElement()
-          .satisfies(
-              dto -> {
-                assertThat(dto.getEmployeeNumber()).isEqualTo("EMP-1");
-                assertThat(dto.getSystemRole()).isEqualTo("ADMIN");
-              });
+          .satisfies(dto -> {
+            assertThat(dto.getEmployeeNumber()).isEqualTo("000001");
+            assertThat(dto.getSystemRole()).isEqualTo("ADMIN");
+          });
     }
   }
 
@@ -109,11 +109,11 @@ class UserApplicationServiceTest {
     @Test
     void shouldReturnOnlyActiveUsers() {
       when(userRepository.findByActiveTrue())
-          .thenReturn(List.of(user("EMP-1", SystemRole.USER, true)));
+          .thenReturn(List.of(user("000001", SystemRole.USER, true)));
 
       var result = service.listAllActiveUsers();
 
-      assertThat(result).extracting(dto -> dto.getEmployeeNumber()).containsExactly("EMP-1");
+      assertThat(result).extracting(dto -> dto.getEmployeeNumber()).containsExactly("000001");
     }
   }
 
@@ -140,11 +140,11 @@ class UserApplicationServiceTest {
     @Test
     void shouldThrowWhenEmployeeNumberAlreadyExists() {
       CreateUserRequest request = createUserRequest();
-      when(userRepository.existsByEmployeeNumber("EMP-1")).thenReturn(true);
+      when(userRepository.existsByEmployeeNumber("000001")).thenReturn(true);
 
       assertThatThrownBy(() -> service.createUser(request, UUID.randomUUID(), "127.0.0.1"))
           .isInstanceOf(IllegalArgumentException.class)
-          .hasMessage("Ya existe un usuario con el número de empleado: EMP-1");
+          .hasMessage("Ya existe un usuario con el número de empleado: 000001");
 
       verify(userRepository, never()).existsByEmail(any());
       verifyNoInteractions(passwordEncoder, emailApplicationService, auditApplicationService);
@@ -153,7 +153,7 @@ class UserApplicationServiceTest {
     @Test
     void shouldThrowWhenEmailAlreadyExists() {
       CreateUserRequest request = createUserRequest();
-      when(userRepository.existsByEmployeeNumber("EMP-1")).thenReturn(false);
+      when(userRepository.existsByEmployeeNumber("000001")).thenReturn(false);
       when(userRepository.existsByEmail("user@example.com")).thenReturn(true);
 
       assertThatThrownBy(() -> service.createUser(request, UUID.randomUUID(), "127.0.0.1"))
@@ -167,33 +167,62 @@ class UserApplicationServiceTest {
     void shouldCreateUserAndSendWelcomeEmail() {
       UUID createdBy = UUID.randomUUID();
       CreateUserRequest request = createUserRequest();
-      when(userRepository.existsByEmployeeNumber("EMP-1")).thenReturn(false);
+      when(userRepository.existsByEmployeeNumber("000001")).thenReturn(false);
       when(userRepository.existsByEmail("user@example.com")).thenReturn(false);
-      when(passwordEncoder.encode("EMP-1")).thenReturn("encoded-password");
+      when(passwordEncoder.encode("000001")).thenReturn("encoded-password");
       when(userRepository.save(any(User.class)))
-          .thenAnswer(
-              invocation -> {
-                User saved = invocation.getArgument(0);
-                ReflectionTestUtils.setField(saved, "id", UUID.randomUUID());
-                return saved;
-              });
+          .thenAnswer(invocation -> {
+            User saved = invocation.getArgument(0);
+            ReflectionTestUtils.setField(saved, "id", UUID.randomUUID());
+            return saved;
+          });
 
       var result = service.createUser(request, createdBy, "127.0.0.1");
 
-      assertThat(result.getEmployeeNumber()).isEqualTo("EMP-1");
+      assertThat(result.getEmployeeNumber()).isEqualTo("000001");
       assertThat(result.getEmail()).isEqualTo("user@example.com");
       assertThat(result.getSystemRole()).isEqualTo("ADMIN");
       verify(emailApplicationService)
-          .sendWelcomeEmail(eq("user@example.com"), eq("Ana López"), eq("EMP-1"), anyString());
+          .sendWelcomeEmail(eq("user@example.com"), eq("Ana López"), eq("000001"));
       ArgumentCaptor<AuditLogEntry> captor = ArgumentCaptor.forClass(AuditLogEntry.class);
       verify(auditApplicationService).log(captor.capture());
       AuditLogEntry entry = captor.getValue();
       assertThat(entry.eventType()).isEqualTo("CREATE_USER");
       assertThat(entry.userId()).isEqualTo(createdBy);
       assertThat(entry.targetType()).isEqualTo("User");
-      assertThat(entry.newValue()).isEqualTo("EMP-1");
+      assertThat(entry.newValue()).isEqualTo("000001");
       assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
       assertThat(entry.description()).isEqualTo("Usuario creado");
+    }
+
+    @Test
+    void shouldRejectInvalidEmployeeNumbers() {
+      CreateUserRequest request = createUserRequest();
+      request.setEmployeeNumber("ABC123");
+
+      assertThatThrownBy(() -> service.createUser(request, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessageContaining("6 digitos");
+    }
+
+    @Test
+    void shouldDefaultNullRoleToUser() {
+      UUID createdBy = UUID.randomUUID();
+      CreateUserRequest request = createUserRequest();
+      request.setSystemRole(null);
+      when(userRepository.existsByEmployeeNumber("000001")).thenReturn(false);
+      when(userRepository.existsByEmail("user@example.com")).thenReturn(false);
+      when(passwordEncoder.encode("000001")).thenReturn("encoded-password");
+      when(userRepository.save(any(User.class)))
+          .thenAnswer(invocation -> {
+            User saved = invocation.getArgument(0);
+            ReflectionTestUtils.setField(saved, "id", UUID.randomUUID());
+            return saved;
+          });
+
+      var result = service.createUser(request, createdBy, "127.0.0.1");
+
+      assertThat(result.getSystemRole()).isEqualTo("USER");
     }
   }
 
@@ -205,10 +234,8 @@ class UserApplicationServiceTest {
       UUID userId = UUID.randomUUID();
       when(userRepository.findById(userId)).thenReturn(Optional.empty());
 
-      assertThatThrownBy(
-              () ->
-                  service.updateUser(
-                      userId, new UpdateUserRequest(), UUID.randomUUID(), "127.0.0.1"))
+      assertThatThrownBy(() ->
+              service.updateUser(userId, new UpdateUserRequest(), UUID.randomUUID(), "127.0.0.1"))
           .isInstanceOf(EntityNotFoundException.class)
           .hasMessage("Usuario no encontrado: " + userId);
     }
@@ -216,7 +243,7 @@ class UserApplicationServiceTest {
     @Test
     void shouldUpdateOnlyProvidedFieldsAndFallbackToUserRoleWhenRoleIsInvalid() {
       UUID userId = UUID.randomUUID();
-      User user = user("EMP-1", SystemRole.ADMIN, true);
+      User user = user("000001", SystemRole.ADMIN, true);
       ReflectionTestUtils.setField(user, "id", userId);
       UpdateUserRequest request = new UpdateUserRequest();
       request.setEmail("updated@example.com");
@@ -238,8 +265,8 @@ class UserApplicationServiceTest {
       assertThat(entry.eventType()).isEqualTo("UPDATE_USER");
       assertThat(entry.targetId()).isEqualTo(userId.toString());
       assertThat(entry.targetType()).isEqualTo("User");
-      assertThat(entry.oldValue()).isEqualTo("EMP-1/ADMIN");
-      assertThat(entry.newValue()).isEqualTo("invalid-role");
+      assertThat(entry.oldValue()).isEqualTo("000001/ADMIN/000001@example.com");
+      assertThat(entry.newValue()).isEqualTo("USER/updated@example.com");
       assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
       assertThat(entry.description()).isEqualTo("Usuario actualizado");
     }
@@ -247,7 +274,7 @@ class UserApplicationServiceTest {
     @Test
     void shouldNotUpdateFieldsWhenNullProvided() {
       UUID userId = UUID.randomUUID();
-      User user = user("EMP-1", SystemRole.ADMIN, true);
+      User user = user("000001", SystemRole.ADMIN, true);
       ReflectionTestUtils.setField(user, "id", userId);
       UpdateUserRequest request = new UpdateUserRequest();
       // all fields null
@@ -256,11 +283,73 @@ class UserApplicationServiceTest {
 
       var result = service.updateUser(userId, request, UUID.randomUUID(), "127.0.0.1");
 
-      assertThat(result.getEmail()).isEqualTo("emp-1@example.com");
+      assertThat(result.getEmail()).isEqualTo("000001@example.com");
       assertThat(result.getFirstName()).isEqualTo("Ana");
       assertThat(result.getLastName()).isEqualTo("López");
       assertThat(result.getSystemRole()).isEqualTo("ADMIN");
       assertThat(result.isActive()).isTrue();
+      verify(accountActivationService, never()).issueToken(any(), any());
+    }
+
+    @Test
+    void shouldRejectBlankEmail() {
+      UUID userId = UUID.randomUUID();
+      User user = user("000001", SystemRole.ADMIN, true);
+      ReflectionTestUtils.setField(user, "id", userId);
+      UpdateUserRequest request = new UpdateUserRequest();
+      request.setEmail("   ");
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+
+      assertThatThrownBy(() -> service.updateUser(userId, request, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("El email no puede estar vacio");
+    }
+
+    @Test
+    void shouldReissueActivationWhenEmailChangesForPendingUser() {
+      UUID userId = UUID.randomUUID();
+      User user = user("000001", SystemRole.ADMIN, true);
+      ReflectionTestUtils.setField(user, "id", userId);
+      UpdateUserRequest request = new UpdateUserRequest();
+      request.setEmail("nuevo@example.com");
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+      when(userRepository.save(user)).thenReturn(user);
+
+      service.updateUser(userId, request, UUID.randomUUID(), "127.0.0.1");
+
+      assertThat(user.getEmail()).isEqualTo("nuevo@example.com");
+      verify(accountActivationService).issueToken(user, "127.0.0.1");
+    }
+
+    @Test
+    void shouldNotReissueActivationForActiveUserWhenEmailChanges() {
+      UUID userId = UUID.randomUUID();
+      User user = user("000001", SystemRole.ADMIN, true);
+      user.completeActivation("hash");
+      ReflectionTestUtils.setField(user, "id", userId);
+      UpdateUserRequest request = new UpdateUserRequest();
+      request.setEmail("nuevo@example.com");
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+      when(userRepository.save(user)).thenReturn(user);
+
+      service.updateUser(userId, request, UUID.randomUUID(), "127.0.0.1");
+
+      verify(accountActivationService, never()).issueToken(any(), any());
+    }
+
+    @Test
+    void shouldRejectEmailsAlreadyInUse() {
+      UUID userId = UUID.randomUUID();
+      User user = user("000001", SystemRole.ADMIN, true);
+      ReflectionTestUtils.setField(user, "id", userId);
+      UpdateUserRequest request = new UpdateUserRequest();
+      request.setEmail("used@example.com");
+      when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+      when(userRepository.existsByEmail("used@example.com")).thenReturn(true);
+
+      assertThatThrownBy(() -> service.updateUser(userId, request, UUID.randomUUID(), "127.0.0.1"))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("El email ya está en uso");
     }
   }
 
@@ -270,9 +359,9 @@ class UserApplicationServiceTest {
     @Test
     void shouldResetPasswordAndMarkFirstLogin() {
       UUID userId = UUID.randomUUID();
-      User user = user("EMP-1", SystemRole.USER, true);
+      User user = user("000001", SystemRole.USER, true);
       when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-      when(passwordEncoder.encode("EMP-1")).thenReturn("reset-hash");
+      when(passwordEncoder.encode("000001")).thenReturn("reset-hash");
 
       service.resetUserPassword(userId, UUID.randomUUID(), "127.0.0.1");
 
@@ -297,10 +386,10 @@ class UserApplicationServiceTest {
     @Test
     void shouldCreateUpdateAndTrackFailuresDuringImport() {
       UUID importedBy = UUID.randomUUID();
-      User existing = user("EMP-1", SystemRole.USER, true);
-      when(userRepository.findByEmployeeNumber("EMP-1")).thenReturn(Optional.of(existing));
-      when(userRepository.findByEmployeeNumber("EMP-2")).thenReturn(Optional.empty());
-      when(passwordEncoder.encode("EMP-2")).thenReturn("hash-2");
+      User existing = user("000001", SystemRole.USER, true);
+      when(userRepository.findByEmployeeNumber("000001")).thenReturn(Optional.of(existing));
+      when(userRepository.findByEmployeeNumber("000002")).thenReturn(Optional.empty());
+      when(passwordEncoder.encode("000002")).thenReturn("hash-2");
       when(userRepository.save(any(User.class)))
           .thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -308,8 +397,8 @@ class UserApplicationServiceTest {
           String.join(
               "\n",
               "employeeNumber,email,firstName,lastName,role",
-              "EMP-1,updated@example.com,Ana,López,ADMIN",
-              "EMP-2,new@example.com,Carlos,Pérez,invalid-role",
+              "000001,updated@example.com,Ana,López,ADMIN",
+              "000002,new@example.com,Carlos,Pérez,invalid-role",
               "BROKEN");
 
       BulkImportResult result = service.bulkImportUsers(inputStream(csv), importedBy, "127.0.0.1");
@@ -348,13 +437,13 @@ class UserApplicationServiceTest {
     @Test
     void shouldUpdateUserIgnoringNullOrBlankColumns() {
       UUID importedBy = UUID.randomUUID();
-      User existing = user("EMP-1", SystemRole.ADMIN, true);
-      when(userRepository.findByEmployeeNumber("EMP-1")).thenReturn(Optional.of(existing));
+      User existing = user("000001", SystemRole.ADMIN, true);
+      when(userRepository.findByEmployeeNumber("000001")).thenReturn(Optional.of(existing));
       when(userRepository.save(any(User.class)))
           .thenAnswer(invocation -> invocation.getArgument(0));
 
       // Leave name un-changed
-      String csv = String.join("\n", "employeeNumber,email", "EMP-1,new@example.com");
+      String csv = String.join("\n", "employeeNumber,email", "000001,new@example.com");
 
       var result = service.bulkImportUsers(inputStream(csv), importedBy, "127.0.0.1");
 

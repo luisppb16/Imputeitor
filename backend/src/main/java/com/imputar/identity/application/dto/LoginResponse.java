@@ -18,4 +18,5 @@ public class LoginResponse {
   private String token;
   private UserDto user;
   private boolean firstLogin;
+  private boolean activationRequired;
 }

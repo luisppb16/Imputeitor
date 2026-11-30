@@ -28,7 +28,15 @@ import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import org.apache.poi.ss.usermodel.*;
+import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
 
@@ -67,12 +75,21 @@ public class ReportApplicationService {
                       p -> p.getId().toString(), p -> p.getName() + " (" + p.getCode() + ")"));
 
       // Sheet 1: Imputaciones
-      if (sections.getOrDefault("imputaciones", true)) {
+      if (isSectionEnabled(sections, "imputaciones")) {
         Sheet sheet = workbook.createSheet("Imputaciones");
         List<TimeEntry> entries =
             timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to);
 
-        String[] headers = {"Empleado", "N° Empleado", "Proyecto", "Fecha", "Horas", "Notas"};
+        String[] headers = {
+          "Empleado",
+          "N° Empleado",
+          "Proyecto",
+          "Fecha",
+          "Horas",
+          "Notas",
+          "Estado",
+          "Motivo rechazo"
+        };
         createHeaderRow(sheet, headers, headerStyle);
         int rowIdx = 1;
         for (TimeEntry e : entries) {
@@ -89,12 +106,15 @@ public class ReportApplicationService {
           row.createCell(3).setCellValue(e.getEntryDate().format(dateFmt));
           row.createCell(4).setCellValue(e.getHours().doubleValue());
           row.createCell(5).setCellValue(e.getNotes() != null ? e.getNotes() : "");
+          row.createCell(6).setCellValue(e.getStatus().name());
+          row.createCell(7)
+              .setCellValue(e.getRejectionReason() != null ? e.getRejectionReason() : "");
         }
         autoSizeColumns(sheet, headers.length);
       }
 
       // Sheet 2: Usuarios
-      if (sections.getOrDefault("usuarios", true)) {
+      if (isSectionEnabled(sections, "usuarios")) {
         Sheet sheet = workbook.createSheet("Usuarios");
         String[] headers = {"N° Empleado", "Nombre", "Email", "Rol", "Estado"};
         createHeaderRow(sheet, headers, headerStyle);
@@ -111,7 +131,7 @@ public class ReportApplicationService {
       }
 
       // Sheet 3: Proyectos
-      if (sections.getOrDefault("proyectos", true)) {
+      if (isSectionEnabled(sections, "proyectos")) {
         Sheet sheet = workbook.createSheet("Proyectos");
         String[] headers = {"Codigo", "Nombre", "Descripcion", "Horas Sem. Override", "Estado"};
         createHeaderRow(sheet, headers, headerStyle);
@@ -132,7 +152,7 @@ public class ReportApplicationService {
       }
 
       // Sheet 4: Auditoria
-      if (sections.getOrDefault("auditoria", false)) {
+      if (isSectionEnabled(sections, "auditoria")) {
         Sheet sheet = workbook.createSheet("Auditoria");
         List<AuditEvent> events =
             auditEventRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(
@@ -200,7 +220,7 @@ public class ReportApplicationService {
 
     List<PdfTableSection> tableSections = new ArrayList<>();
 
-    if (sections.getOrDefault("imputaciones", true)) {
+    if (isSectionEnabled(sections, "imputaciones")) {
       List<String[]> rows = new ArrayList<>();
       for (TimeEntry e : timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to)) {
         String userInfo = userMap.getOrDefault(e.getUserId().toString(), e.getUserId().toString());
@@ -212,29 +232,39 @@ public class ReportApplicationService {
               projectMap.getOrDefault(e.getProjectId().toString(), e.getProjectId().toString()),
               e.getEntryDate().format(dateFmt),
               String.valueOf(e.getHours()),
-              e.getNotes() != null ? e.getNotes() : ""
+              e.getNotes() != null ? e.getNotes() : "",
+              e.getStatus().name(),
+              e.getRejectionReason() != null ? e.getRejectionReason() : ""
             });
       }
       tableSections.add(
           new PdfTableSection(
               "Imputaciones",
-              new String[] {"Empleado", "Nro empleado", "Proyecto", "Fecha", "Horas", "Notas"},
-              new float[] {0.18f, 0.12f, 0.24f, 0.12f, 0.08f, 0.26f},
+              new String[] {
+                "Empleado",
+                "Nro empleado",
+                "Proyecto",
+                "Fecha",
+                "Horas",
+                "Notas",
+                "Estado",
+                "Motivo"
+              },
+              new float[] {0.16f, 0.10f, 0.20f, 0.10f, 0.07f, 0.17f, 0.10f, 0.10f},
               rows));
     }
 
-    if (sections.getOrDefault("usuarios", true)) {
+    if (isSectionEnabled(sections, "usuarios")) {
       List<String[]> rows =
           userRepository.findAll().stream()
-              .map(
-                  user ->
-                      new String[] {
-                        user.getEmployeeNumber(),
-                        user.getFullName(),
-                        user.getEmail(),
-                        user.getSystemRole().name(),
-                        user.isActive() ? "Activo" : "Inactivo"
-                      })
+              .map(user ->
+                  new String[] {
+                    user.getEmployeeNumber(),
+                    user.getFullName(),
+                    user.getEmail(),
+                    user.getSystemRole().name(),
+                    user.isActive() ? "Activo" : "Inactivo"
+                  })
               .toList();
       tableSections.add(
           new PdfTableSection(
@@ -244,20 +274,19 @@ public class ReportApplicationService {
               rows));
     }
 
-    if (sections.getOrDefault("proyectos", true)) {
+    if (isSectionEnabled(sections, "proyectos")) {
       List<String[]> rows =
           projectRepository.findAll().stream()
-              .map(
-                  p ->
-                      new String[] {
-                        p.getCode(),
-                        p.getName(),
-                        p.getDescription() != null ? p.getDescription() : "",
-                        p.getWeeklyTargetHoursOverride() != null
-                            ? String.valueOf(p.getWeeklyTargetHoursOverride())
-                            : "0.0",
-                        p.isActive() ? "Activo" : "Inactivo"
-                      })
+              .map(p ->
+                  new String[] {
+                    p.getCode(),
+                    p.getName(),
+                    p.getDescription() != null ? p.getDescription() : "",
+                    p.getWeeklyTargetHoursOverride() != null
+                        ? String.valueOf(p.getWeeklyTargetHoursOverride())
+                        : "0.0",
+                    p.isActive() ? "Activo" : "Inactivo"
+                  })
               .toList();
       tableSections.add(
           new PdfTableSection(
@@ -267,7 +296,7 @@ public class ReportApplicationService {
               rows));
     }
 
-    if (sections.getOrDefault("auditoria", false)) {
+    if (isSectionEnabled(sections, "auditoria")) {
       List<AuditEvent> events =
           auditEventRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(
               from.atStartOfDay().atOffset(java.time.ZoneOffset.UTC),
@@ -307,20 +336,19 @@ public class ReportApplicationService {
 
     try (PDDocument document = new PDDocument();
         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-      PdfPainter painter = new PdfPainter(document, from, to);
-      painter.openFirstPage();
+      try (PdfPainter painter = new PdfPainter(document, from, to)) {
+        painter.openFirstPage();
 
-      for (PdfTableSection section : tableSections) {
-        painter.drawSectionTitle(section.title());
-        painter.drawTable(section);
-        painter.addSpace(12f);
+        for (PdfTableSection section : tableSections) {
+          painter.drawSectionTitle(section.title());
+          painter.drawTable(section);
+          painter.addSpace(12f);
+        }
+
+        if (tableSections.isEmpty()) {
+          painter.drawMutedText("No hay secciones seleccionadas para exportar.");
+        }
       }
-
-      if (tableSections.isEmpty()) {
-        painter.drawMutedText("No hay secciones seleccionadas para exportar.");
-      }
-
-      painter.close();
       document.save(out);
       logExport(from, to, "pdf", requesterId, ipAddress);
       return out.toByteArray();
@@ -358,6 +386,15 @@ public class ReportApplicationService {
     }
   }
 
+  private boolean isSectionEnabled(Map<String, Boolean> sections, String key) {
+    boolean defaultEnabled = !"auditoria".equals(key);
+    if (sections == null) {
+      return defaultEnabled;
+    }
+    Boolean enabled = sections.get(key);
+    return enabled != null ? enabled : defaultEnabled;
+  }
+
   private void autoSizeColumns(Sheet sheet, int count) {
     for (int i = 0; i < count; i++) sheet.autoSizeColumn(i);
   }
@@ -365,7 +402,7 @@ public class ReportApplicationService {
   private record PdfTableSection(
       String title, String[] headers, float[] widthRatios, List<String[]> rows) {}
 
-  private static final class PdfPainter {
+  private static final class PdfPainter implements AutoCloseable {
     private static final PDRectangle PAGE_SIZE = PDRectangle.A4;
     private static final float MARGIN = 36f;
     private static final float BOTTOM = 30f;
@@ -386,6 +423,10 @@ public class ReportApplicationService {
     private final LocalDate from;
     private final LocalDate to;
     private final DateTimeFormatter dateFmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private final PDType1Font regularFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
+    private final PDType1Font boldFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
+    private final PDType1Font italicFont =
+        new PDType1Font(Standard14Fonts.FontName.HELVETICA_OBLIQUE);
     private PDPage page;
     private PDPageContentStream stream;
     private float y;
@@ -402,9 +443,14 @@ public class ReportApplicationService {
       drawTitleBlock();
     }
 
-    private void close() throws IOException {
+    @Override
+    public void close() {
       if (stream != null) {
-        stream.close();
+        try {
+          stream.close();
+        } catch (IOException e) {
+          log.warn("No se pudo cerrar el flujo del PDF", e);
+        }
       }
     }
 
@@ -429,23 +475,17 @@ public class ReportApplicationService {
     private void drawTitleBlock() throws IOException {
       fillRect(MARGIN, y - 18f, contentWidth(), 1.7f, BRAND);
       y -= 32f;
-      drawText("Informe de plataforma", MARGIN, y, PDType1Font.HELVETICA_BOLD, TITLE_FONT, BRAND);
+      drawText("Informe de plataforma", MARGIN, y, boldFont, TITLE_FONT, BRAND);
       y -= 17f;
       drawText(
           "Periodo: " + from.format(dateFmt) + " - " + to.format(dateFmt),
           MARGIN,
           y,
-          PDType1Font.HELVETICA,
+          regularFont,
           SUBTITLE_FONT,
           Color.DARK_GRAY);
       y -= 13f;
-      drawText(
-          "Generado automáticamente desde Imputeitor.",
-          MARGIN,
-          y,
-          PDType1Font.HELVETICA_OBLIQUE,
-          8.5f,
-          MUTED);
+      drawText("Generado automáticamente desde Imputeitor.", MARGIN, y, italicFont, 8.5f, MUTED);
       y -= 16f;
       fillRect(MARGIN, y - 2f, contentWidth(), 0.8f, BORDER);
       y -= 12f;
@@ -456,7 +496,7 @@ public class ReportApplicationService {
           "Pagina " + pageNumber,
           page.getMediaBox().getWidth() - MARGIN - 45f,
           18f,
-          PDType1Font.HELVETICA,
+          regularFont,
           8f,
           MUTED);
     }
@@ -464,13 +504,13 @@ public class ReportApplicationService {
     private void drawSectionTitle(String title) throws IOException {
       ensureSpace(26f);
       fillRect(MARGIN, y - 14f, contentWidth(), 14f, HEADER_BG);
-      drawText(title, MARGIN + 6f, y - 10f, PDType1Font.HELVETICA_BOLD, HEADER_FONT, BRAND);
+      drawText(title, MARGIN + 6f, y - 10f, boldFont, HEADER_FONT, BRAND);
       y -= 20f;
     }
 
     private void drawMutedText(String text) throws IOException {
       ensureSpace(16f);
-      drawText(text, MARGIN, y, PDType1Font.HELVETICA_OBLIQUE, 9f, MUTED);
+      drawText(text, MARGIN, y, italicFont, 9f, MUTED);
       y -= 13f;
     }
 
@@ -522,13 +562,7 @@ public class ReportApplicationService {
       float x = MARGIN;
       for (int i = 0; i < headers.length; i++) {
         drawCellBorder(x, y, widths[i], rowHeight);
-        drawText(
-            headers[i],
-            x + CELL_PADDING,
-            y - 10f,
-            PDType1Font.HELVETICA_BOLD,
-            8.4f,
-            Color.DARK_GRAY);
+        drawText(headers[i], x + CELL_PADDING, y - 10f, boldFont, 8.4f, Color.DARK_GRAY);
         x += widths[i];
       }
       y -= rowHeight;
@@ -549,7 +583,7 @@ public class ReportApplicationService {
       List<List<String>> wrapped = new ArrayList<>();
       for (int i = 0; i < widths.length; i++) {
         float maxWidth = Math.max(10f, widths[i] - (CELL_PADDING * 2));
-        wrapped.add(wrapText(row[i], maxWidth, PDType1Font.HELVETICA, FONT_SIZE));
+        wrapped.add(wrapText(row[i], maxWidth, regularFont, FONT_SIZE));
       }
       return wrapped;
     }
@@ -563,7 +597,7 @@ public class ReportApplicationService {
         throws IOException {
       float textY = rowTopY - CELL_PADDING - FONT_SIZE;
       for (String line : lines) {
-        drawText(line, x + CELL_PADDING, textY, PDType1Font.HELVETICA, FONT_SIZE, Color.BLACK);
+        drawText(line, x + CELL_PADDING, textY, regularFont, FONT_SIZE, Color.BLACK);
         textY -= LEADING;
         if (textY < BOTTOM) {
           break;

@@ -4,20 +4,30 @@
  */
 
 import type {ReactNode} from 'react';
-import {useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import './App.css';
-import {apiRequest} from './api';
-import {API_BASE_URL} from './config';
+import {apiDownload, apiRequest, apiUpload} from './api';
+import {AccountActivationScreen} from './components/AccountActivationScreen';
+import {ApprovalsPanel} from './components/ApprovalsPanel';
+import {ChangePasswordDialog} from './components/ChangePasswordDialog';
+import {EntryEditorDialog} from './components/EntryEditorDialog';
+import {EntryStatusBadge} from './components/EntryStatusBadge';
+import {PasswordRecoveryScreen} from './components/PasswordRecoveryScreen';
+import {TeamPanel} from './components/TeamPanel';
+import {buildProjectLabels, errorMessage} from './utils';
 import type {
     AuditConfig,
     AuditEvent,
+    BulkImportResult,
     EntryLine,
     HierarchyLinkDto,
     LoginResponse,
     PageResponse,
     ProjectDto,
     ReportFormat,
+    ResendActivationRequest,
     SaveEntriesResponse,
+    SystemRole,
     TimeEntryDto,
     UserDto,
     UserStatsDto,
@@ -34,6 +44,8 @@ type ExportSections = {
 type TabKey =
     | 'overview'
     | 'time'
+    | 'team'
+    | 'approvals'
     | 'users'
     | 'projects'
     | 'hierarchy'
@@ -43,12 +55,22 @@ type TabKey =
 
 type ThemeMode = 'light' | 'dark';
 
+type AuthView =
+    | 'login'
+    | 'forgot'
+    | 'activate'
+    | 'reset'
+    | 'activate-request'
+    | 'activation-sent';
+
+type EditableEntryLine = EntryLine & { id: string };
+
 type NewUserForm = {
     employeeNumber: string;
     email: string;
     firstName: string;
     lastName: string;
-    systemRole: 'ADMIN' | 'USER';
+    systemRole: SystemRole;
 };
 
 type NewProjectForm = {
@@ -101,10 +123,37 @@ const emptyNewProject: NewProjectForm = {
     weeklyTargetHoursOverride: '',
 };
 
-const emptyLine = (): EntryLine => ({
+const localIsoDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+};
+
+const todayIso = () => localIsoDate(new Date());
+
+const startOfWeekIso = () => {
+    const date = new Date();
+    const day = date.getDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    date.setDate(date.getDate() + diff);
+    return localIsoDate(date);
+};
+
+const endOfWeekIso = () => {
+    const date = new Date(`${startOfWeekIso()}T00:00:00`);
+    date.setDate(date.getDate() + 6);
+    return localIsoDate(date);
+};
+
+const newLineId = () =>
+    globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+const emptyLine = (): EditableEntryLine => ({
+    id: newLineId(),
     projectId: '',
-    entryDate: new Date().toISOString().slice(0, 10),
-    endDate: '', // por defecto vaco o el mismo da
+    entryDate: todayIso(),
+    endDate: '',
     hours: 8,
     notes: '',
 });
@@ -123,10 +172,25 @@ const tabs: TabDefinition[] = [
         icon: '⏱',
     },
     {
+        key: 'team',
+        label: 'Equipo',
+        description: 'Consulta y ajusta las horas imputadas por el equipo.',
+        icon: '👥',
+        adminOnly: true,
+    },
+    {
+        key: 'approvals',
+        label: 'Aprobaciones',
+        description: 'Aprueba, rechaza o cierra las imputaciones del periodo.',
+        icon: '✔',
+        adminOnly: true,
+    },
+    {
         key: 'reports',
         label: 'Reportes',
         description: 'Exporta evidencias en Excel o PDF con el formato que necesites.',
         icon: '⬇',
+        adminOnly: true,
     },
     {
         key: 'users',
@@ -188,19 +252,15 @@ const exportSectionMeta: Record<keyof ExportSections, { label: string; descripti
     },
 };
 
-const getSessionScopeDescription = (isAdmin: boolean, hasSubordinates: boolean) => {
+const getSessionScopeDescription = (isAdmin: boolean) => {
     if (isAdmin) {
-        return 'Acceso completo a operación, personas y cumplimiento.';
-    }
-
-    if (hasSubordinates) {
-        return 'Acceso de gestión con visibilidad para reportes.';
+        return 'Acceso completo a operación, personas, aprobaciones y cumplimiento.';
     }
 
     return 'Espacio personal para imputar y consultar tus horas.';
 };
 
-const getRelationshipSummary = (isAdmin: boolean, hasSubordinates: boolean, hierarchyLinksCount: number) => {
+const getRelationshipSummary = (isAdmin: boolean, hierarchyLinksCount: number) => {
     if (isAdmin) {
         return {
             value: hierarchyLinksCount,
@@ -210,24 +270,17 @@ const getRelationshipSummary = (isAdmin: boolean, hasSubordinates: boolean, hier
     }
 
     return {
-        value: hasSubordinates ? 'Sí' : 'No',
-        label: 'Equipo a cargo',
-        hint: 'Permiso ampliado para reportes',
+        value: '—',
+        label: 'Relaciones jerárquicas',
+        hint: 'Gestionadas por administración',
     };
 };
 
-const getSupervisionSummary = (isAdmin: boolean, hasSubordinates: boolean, enabledAuditRules: number) => {
+const getSupervisionSummary = (isAdmin: boolean, enabledAuditRules: number) => {
     if (isAdmin) {
         return {
             title: enabledAuditRules,
             description: `${enabledAuditRules} reglas de auditoría activas ahora mismo.`,
-        };
-    }
-
-    if (hasSubordinates) {
-        return {
-            title: 'Reportes habilitados',
-            description: 'Tienes visibilidad ampliada para exportar reportes de gestión.',
         };
     }
 
@@ -289,7 +342,22 @@ function App() {
     const [user, setUser] = useState<UserDto | null>(null);
     const [activeTab, setActiveTab] = useState<TabKey>('overview');
     const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-    const [hasSubordinates, setHasSubordinates] = useState(false);
+    const [authView, setAuthView] = useState<AuthView>(() => {
+        const view = new URLSearchParams(globalThis.location.search).get('view');
+        if (
+            view === 'activate' ||
+            view === 'reset' ||
+            view === 'forgot' ||
+            view === 'activate-request'
+        ) {
+            return view;
+        }
+        return 'login';
+    });
+    const activationToken = new URLSearchParams(globalThis.location.search).get('token') ?? '';
+    const [resendingActivation, setResendingActivation] = useState(false);
+    const [changingPassword, setChangingPassword] = useState(false);
+    const [editingMyEntry, setEditingMyEntry] = useState<TimeEntryDto | null>(null);
 
     const [employeeNumber, setEmployeeNumber] = useState('');
     const [password, setPassword] = useState('');
@@ -314,13 +382,13 @@ function App() {
     const [selectedSuperiorId, setSelectedSuperiorId] = useState('');
     const [selectedSubordinateId, setSelectedSubordinateId] = useState('');
 
-    const [lines, setLines] = useState<EntryLine[]>([emptyLine()]);
+    const [lines, setLines] = useState<EditableEntryLine[]>([emptyLine()]);
     const [warnings, setWarnings] = useState<string[]>([]);
 
-    const [fromDate, setFromDate] = useState(new Date().toISOString().slice(0, 10));
-    const [toDate, setToDate] = useState(new Date().toISOString().slice(0, 10));
-    const [auditFromDate, setAuditFromDate] = useState(new Date().toISOString().slice(0, 10));
-    const [auditToDate, setAuditToDate] = useState(new Date().toISOString().slice(0, 10));
+    const [fromDate, setFromDate] = useState(todayIso());
+    const [toDate, setToDate] = useState(todayIso());
+    const [auditFromDate, setAuditFromDate] = useState(todayIso());
+    const [auditToDate, setAuditToDate] = useState(todayIso());
     const [sections, setSections] = useState<ExportSections>({
         imputaciones: true,
         usuarios: true,
@@ -333,38 +401,139 @@ function App() {
     const [info, setInfo] = useState('');
     const [loading, setLoading] = useState(false);
 
-    const isManagerOrAdmin = useMemo(
-        () => user?.systemRole === 'ADMIN' || hasSubordinates,
-        [hasSubordinates, user],
-    );
     const isAdmin = user?.systemRole === 'ADMIN';
 
-    function doLogout() {
+    const clearSession = useCallback(() => {
         localStorage.removeItem('imputeitor_token');
         setToken('');
         setUser(null);
+        setActiveTab('overview');
+        setAuthView('login');
+        setEmployeeNumber('');
+        setPassword('');
         setLines([emptyLine()]);
         setWarnings([]);
+        setMyEntries([]);
+        setUsers([]);
+        setAllUsers([]);
+        setProjects([]);
+        setAllProjects([]);
+        setHierarchyLinks([]);
+        setAuditConfigs([]);
+        setAuditEvents([]);
+        setWeeklyConfig(null);
+        setUserStats({activeNow: 0, totalRegistered: 0, windowMinutes: 5});
+        setChangingPassword(false);
+        setEditingMyEntry(null);
+        setResendingActivation(false);
         setError('');
         setInfo('');
+    }, []);
+
+    const doLogout = useCallback(() => {
+        const currentToken = token;
+        clearSession();
+        if (currentToken) {
+            void apiRequest<void>('/api/auth/logout', 'POST', currentToken).catch(() => undefined);
+        }
+    }, [clearSession, token]);
+
+    function returnToLogin(message?: string) {
+        globalThis.history.replaceState({}, '', globalThis.location.pathname);
+        setAuthView('login');
+        if (message) {
+            setInfo(message);
+        }
     }
 
+    const loadAdminData = useCallback(async (currentToken: string) => {
+        const [userPage, usersAllData, projectsAdmin, links, cfg, auditCfg] = await Promise.all([
+            apiRequest<PageResponse<UserDto>>('/api/users?size=200&sort=employeeNumber,asc', 'GET', currentToken),
+            apiRequest<UserDto[]>('/api/users/all', 'GET', currentToken),
+            apiRequest<ProjectDto[]>('/api/projects/all', 'GET', currentToken),
+            apiRequest<HierarchyLinkDto[]>('/api/hierarchy', 'GET', currentToken),
+            apiRequest<WeeklyTargetConfigDto>('/api/projects/config', 'GET', currentToken),
+            apiRequest<AuditConfig[]>('/api/audit/config', 'GET', currentToken),
+        ]);
+
+        setUsers(userPage.content);
+        setAllUsers(usersAllData);
+        setAllProjects(projectsAdmin);
+        setProjects(projectsAdmin.filter((project) => project.active));
+        setHierarchyLinks(links);
+        setWeeklyConfig(cfg);
+        setAuditConfigs(auditCfg);
+    }, []);
+
+    const loadInitialData = useCallback(async (currentToken: string) => {
+        try {
+            const isAdminUser = user?.systemRole === 'ADMIN';
+            const [projectData, entriesData, statsData] = await Promise.all([
+                isAdminUser
+                    ? Promise.resolve<ProjectDto[]>([])
+                    : apiRequest<ProjectDto[]>('/api/projects', 'GET', currentToken),
+                apiRequest<TimeEntryDto[]>(
+                    `/api/time-entries/my?from=${fromDate}&to=${toDate}`,
+                    'GET',
+                    currentToken,
+                ),
+                apiRequest<UserStatsDto>('/api/users/stats?windowMinutes=5', 'GET', currentToken),
+            ]);
+
+            if (!isAdminUser) {
+                setProjects(projectData);
+            }
+            setMyEntries(entriesData);
+            setUserStats(statsData);
+
+            if (isAdminUser) {
+                await loadAdminData(currentToken);
+            }
+        } catch (err) {
+            setError(errorMessage(err, 'Error cargando datos iniciales'));
+        }
+    }, [fromDate, loadAdminData, toDate, user?.systemRole]);
+
+    const hydrateSession = useCallback(async (currentToken: string) => {
+        try {
+            const me = await apiRequest<UserDto>('/api/auth/me', 'GET', currentToken);
+            if (me.firstLogin) {
+                clearSession();
+                setInfo('Tu cuenta requiere activación. Inicia sesión para recibir el enlace.');
+                return;
+            }
+            setUser(me);
+        } catch {
+            clearSession();
+        }
+    }, [clearSession]);
+
     useEffect(() => {
+        if (
+            authView === 'activate' ||
+            authView === 'reset' ||
+            authView === 'forgot' ||
+            authView === 'activate-request'
+        ) {
+            localStorage.removeItem('imputeitor_token');
+            return;
+        }
         const savedToken = localStorage.getItem('imputeitor_token');
         if (!savedToken) return;
         setToken(savedToken);
         void hydrateSession(savedToken);
-    }, []);
+    }, [authView, hydrateSession]);
 
     useEffect(() => {
-        const handleUnauthorized = () => {
-            doLogout();
-            setError('Sesión expirada. Por favor, inicia sesión de nuevo.');
+        const handleUnauthorized = (event: Event) => {
+            const detail = (event as CustomEvent<string | undefined>).detail;
+            clearSession();
+            setError(detail ?? 'Sesión expirada. Por favor, inicia sesión de nuevo.');
         };
 
         window.addEventListener('unauthorized', handleUnauthorized);
         return () => window.removeEventListener('unauthorized', handleUnauthorized);
-    }, []);
+    }, [clearSession]);
 
     useEffect(() => {
         document.documentElement.dataset.theme = theme;
@@ -374,60 +543,7 @@ function App() {
     useEffect(() => {
         if (!token) return;
         void loadInitialData(token);
-    }, [token, fromDate, toDate, user?.systemRole]);
-
-    async function hydrateSession(currentToken: string) {
-        try {
-            const me = await apiRequest<UserDto>('/api/auth/me', 'GET', currentToken);
-            setUser(me);
-        } catch {
-            doLogout();
-        }
-    }
-
-    async function loadInitialData(currentToken: string) {
-        try {
-            const [projectData, entriesData, subordinateFlag, usersAllData, statsData] = await Promise.all([
-                apiRequest<ProjectDto[]>('/api/projects', 'GET', currentToken),
-                apiRequest<TimeEntryDto[]>(
-                    `/api/time-entries/my?from=${fromDate}&to=${toDate}`,
-                    'GET',
-                    currentToken,
-                ),
-                apiRequest<boolean>('/api/users/has-subordinates', 'GET', currentToken),
-                apiRequest<UserDto[]>('/api/users/all', 'GET', currentToken),
-                apiRequest<UserStatsDto>('/api/users/stats?windowMinutes=5', 'GET', currentToken),
-            ]);
-
-            setProjects(projectData);
-            setMyEntries(entriesData);
-            setHasSubordinates(subordinateFlag);
-            setAllUsers(usersAllData);
-            setUserStats(statsData);
-
-            if (user?.systemRole === 'ADMIN') {
-                await loadAdminData(currentToken);
-            }
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Error cargando datos iniciales');
-        }
-    }
-
-    async function loadAdminData(currentToken: string) {
-        const [userPage, projectsAdmin, links, cfg, auditCfg] = await Promise.all([
-            apiRequest<PageResponse<UserDto>>('/api/users?size=200&sort=employeeNumber,asc', 'GET', currentToken),
-            apiRequest<ProjectDto[]>('/api/projects/all', 'GET', currentToken),
-            apiRequest<HierarchyLinkDto[]>('/api/hierarchy', 'GET', currentToken),
-            apiRequest<WeeklyTargetConfigDto>('/api/projects/config', 'GET', currentToken),
-            apiRequest<AuditConfig[]>('/api/audit/config', 'GET', currentToken),
-        ]);
-
-        setUsers(userPage.content ?? []);
-        setAllProjects(projectsAdmin);
-        setHierarchyLinks(links);
-        setWeeklyConfig(cfg);
-        setAuditConfigs(auditCfg);
-    }
+    }, [token, loadInitialData]);
 
     async function handleLogin(e: SubmitLikeEvent) {
         e.preventDefault();
@@ -441,13 +557,20 @@ function App() {
                 password,
             });
 
+            if (login.activationRequired || !login.token) {
+                setPassword('');
+                setAuthView('activation-sent');
+                setInfo('Te hemos enviado un email para definir tu contraseña');
+                return;
+            }
+
             localStorage.setItem('imputeitor_token', login.token);
             setToken(login.token);
             setUser(login.user);
             setActiveTab('overview');
             setInfo('Sesión iniciada correctamente');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo iniciar sesión');
+            setError(errorMessage(err, 'No se pudo iniciar sesión'));
         } finally {
             setLoading(false);
         }
@@ -455,25 +578,32 @@ function App() {
 
     async function refreshMyEntries() {
         if (!token) return;
-        const data = await apiRequest<TimeEntryDto[]>(
-            `/api/time-entries/my?from=${fromDate}&to=${toDate}`,
-            'GET',
-            token,
-        );
-        setMyEntries(data);
+        try {
+            const data = await apiRequest<TimeEntryDto[]>(
+                `/api/time-entries/my?from=${fromDate}&to=${toDate}`,
+                'GET',
+                token,
+            );
+            setMyEntries(data);
+        } catch (err) {
+            setError(errorMessage(err, 'No se pudieron cargar las imputaciones'));
+        }
     }
 
     async function refreshAuditEvents() {
         if (!token || !isAdmin) return;
-
-        const fromIso = new Date(`${auditFromDate}T00:00:00`).toISOString();
-        const toIso = new Date(`${auditToDate}T23:59:59`).toISOString();
-        const page = await apiRequest<PageResponse<AuditEvent>>(
-            `/api/audit/events?from=${encodeURIComponent(fromIso)}&to=${encodeURIComponent(toIso)}&size=50&sort=createdAt,desc`,
-            'GET',
-            token,
-        );
-        setAuditEvents(page.content ?? []);
+        try {
+            const fromIso = new Date(`${auditFromDate}T00:00:00`).toISOString();
+            const toIso = new Date(`${auditToDate}T23:59:59`).toISOString();
+            const page = await apiRequest<PageResponse<AuditEvent>>(
+                `/api/audit/events?from=${encodeURIComponent(fromIso)}&to=${encodeURIComponent(toIso)}&size=50&sort=createdAt,desc`,
+                'GET',
+                token,
+            );
+            setAuditEvents(page.content);
+        } catch (err) {
+            setError(errorMessage(err, 'No se pudieron cargar los eventos'));
+        }
     }
 
     async function submitEntries(e: SubmitLikeEvent) {
@@ -513,17 +643,22 @@ function App() {
                 }
             }
 
+            if (finalLines.length === 0) {
+                setWarnings(['El rango seleccionado no incluye días laborables.']);
+                return;
+            }
+
             const payload = {
                 entries: finalLines,
             };
 
             const result = await apiRequest<SaveEntriesResponse>('/api/time-entries', 'POST', token, payload);
-            setWarnings(result.warnings.map((warning) => warning.message));
+            setWarnings([...new Set(result.warnings.map((warning) => warning.message))]);
             setLines([emptyLine()]);
             await refreshMyEntries();
             setInfo(`Se guardaron ${result.saved.length} imputaciones`);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudieron guardar las imputaciones');
+            setError(errorMessage(err, 'No se pudieron guardar las imputaciones'));
         } finally {
             setLoading(false);
         }
@@ -536,24 +671,11 @@ function App() {
         setInfo('');
 
         try {
-            const response = await fetch(
-                `${API_BASE_URL}/api/reports/export?from=${fromDate}&to=${toDate}&format=${reportFormat}`,
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Authorization: `Bearer ${token}`,
-                    },
-                    body: JSON.stringify(sections),
-                },
+            const blob = await apiDownload(
+                `/api/reports/export?from=${fromDate}&to=${toDate}&format=${reportFormat}`,
+                token,
+                sections,
             );
-
-            if (!response.ok) {
-                setError(`Error exportando reporte (${response.status})`);
-                return;
-            }
-
-            const blob = await response.blob();
             const url = globalThis.URL.createObjectURL(blob);
             const anchor = document.createElement('a');
             anchor.href = url;
@@ -562,7 +684,7 @@ function App() {
             globalThis.URL.revokeObjectURL(url);
             setInfo('Reporte exportado correctamente');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo exportar el reporte');
+            setError(errorMessage(err, 'No se pudo exportar el reporte'));
         }
     }
 
@@ -578,7 +700,7 @@ function App() {
             await loadAdminData(token);
             setInfo('Usuario creado');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo crear el usuario');
+            setError(errorMessage(err, 'No se pudo crear el usuario'));
         }
     }
 
@@ -598,7 +720,7 @@ function App() {
             await loadAdminData(token);
             setInfo(`Usuario ${currentUser.employeeNumber} actualizado`);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo actualizar el usuario');
+            setError(errorMessage(err, 'No se pudo actualizar el usuario'));
         }
     }
 
@@ -611,7 +733,7 @@ function App() {
             await apiRequest<void>(`/api/users/${userId}/reset-password`, 'POST', token);
             setInfo('Contraseña del usuario reseteada');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo resetear la contraseña');
+            setError(errorMessage(err, 'No se pudo resetear la contraseña'));
         }
     }
 
@@ -634,7 +756,7 @@ function App() {
             await loadAdminData(token);
             setInfo('Proyecto creado');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo crear el proyecto');
+            setError(errorMessage(err, 'No se pudo crear el proyecto'));
         }
     }
 
@@ -656,7 +778,7 @@ function App() {
             await loadAdminData(token);
             setInfo(`Proyecto ${project.code} actualizado`);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo actualizar el proyecto');
+            setError(errorMessage(err, 'No se pudo actualizar el proyecto'));
         }
     }
 
@@ -676,7 +798,7 @@ function App() {
             await loadAdminData(token);
             setInfo('Relación de jerarquía creada');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo crear el enlace de jerarquía');
+            setError(errorMessage(err, 'No se pudo crear el enlace de jerarquía'));
         }
     }
 
@@ -690,7 +812,7 @@ function App() {
             await loadAdminData(token);
             setInfo('Relación eliminada');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo eliminar la relación');
+            setError(errorMessage(err, 'No se pudo eliminar la relación'));
         }
     }
 
@@ -705,7 +827,7 @@ function App() {
             setWeeklyConfig(updated);
             setInfo('Configuración semanal actualizada');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo actualizar la configuración');
+            setError(errorMessage(err, 'No se pudo actualizar la configuración'));
         }
     }
 
@@ -721,38 +843,67 @@ function App() {
             setAuditConfigs(updated);
             setInfo('Configuración de auditoría actualizada');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'No se pudo actualizar la auditoría');
+            setError(errorMessage(err, 'No se pudo actualizar la auditoría'));
         }
     }
 
-    async function uploadCsv(endpoint: '/api/users/bulk-import' | '/api/projects/bulk-import', file: File) {
-        if (!token || !isAdmin) return;
+    async function importUsersCsv(file?: File) {
+        if (!file || !token || !isAdmin) return;
+        setError('');
+        setInfo('');
 
         const formData = new FormData();
         formData.append('file', file);
 
-        const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-            body: formData,
-        });
+        try {
+            const result = await apiUpload<BulkImportResult>('/api/users/bulk-import', token, formData);
+            await loadAdminData(token);
+            const summary = `${result.created} creados, ${result.updated} actualizados, ${result.failed} fallidos`;
+            if (result.failed > 0) {
+                setError(`Importación de usuarios: ${summary}. ${result.errors.join(' ')}`);
+            } else {
+                setInfo(`Importación de usuarios: ${summary}`);
+            }
+        } catch (err) {
+            setError(errorMessage(err, 'Error importando usuarios'));
+        }
+    }
 
-        if (!response.ok) {
-            const text = await response.text();
-            throw new Error(text || `Error importando archivo (${response.status})`);
+    async function importProjectsCsv(file?: File) {
+        if (!file || !token || !isAdmin) return;
+        setError('');
+        setInfo('');
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const imported = await apiUpload<number>('/api/projects/bulk-import', token, formData);
+            await loadAdminData(token);
+            setInfo(`Proyectos importados: ${imported}`);
+        } catch (err) {
+            setError(errorMessage(err, 'Error importando proyectos'));
+        }
+    }
+
+    async function resendActivation() {
+        setError('');
+        setResendingActivation(true);
+        const payload: ResendActivationRequest = {employeeNumber};
+        try {
+            await apiRequest<void>('/api/auth/activation/resend', 'POST', undefined, payload);
+            setInfo('Si la cuenta requiere activación, se enviará un nuevo email');
+        } catch (err) {
+            setError(errorMessage(err, 'No se pudo reenviar la activación'));
+        } finally {
+            setResendingActivation(false);
         }
     }
 
 
     const visibleTabs = useMemo(
-        () =>
-            tabs.filter((tab) => {
-                if (tab.key === 'reports' && !isManagerOrAdmin) return false;
-                return !tab.adminOnly || isAdmin;
-            }),
-        [isAdmin, isManagerOrAdmin],
+        () => tabs.filter((tab) => !tab.adminOnly || isAdmin),
+        [isAdmin],
     );
 
     useEffect(() => {
@@ -762,16 +913,10 @@ function App() {
     }, [activeTab, visibleTabs]);
 
     const currentTab = visibleTabs.find((tab) => tab.key === activeTab) ?? visibleTabs[0];
-    const totalTrackedHours = useMemo(() => myEntries.reduce((sum, entry) => sum + entry.hours, 0), [myEntries]);
-    const activeProjectsCount = useMemo(() => projects.filter((project) => project.active).length, [projects]);
-    const enabledAuditRules = useMemo(
-        () => auditConfigs.filter((config) => config.enabled).length,
-        [auditConfigs],
-    );
-    const selectedSectionsCount = useMemo(
-        () => Object.values(sections).filter(Boolean).length,
-        [sections],
-    );
+    const totalTrackedHours = myEntries.reduce((sum, entry) => sum + entry.hours, 0);
+    const activeProjectsCount = projects.filter((project) => project.active).length;
+    const enabledAuditRules = auditConfigs.filter((config) => config.enabled).length;
+    const selectedSectionsCount = Object.values(sections).filter(Boolean).length;
     const displayName = user
         ? buildFullName(user.firstName, user.lastName, user.fullName || user.employeeNumber)
         : 'Invitado';
@@ -784,13 +929,10 @@ function App() {
         .join('') || 'IM';
     const dateRangeLabel = `${fromDate} → ${toDate}`;
     const auditDateRangeLabel = `${auditFromDate} → ${auditToDate}`;
-    const projectById = useMemo(
-        () => new Map(projects.map((project) => [project.id, `${project.name} (${project.code})`])),
-        [projects],
-    );
-    const sessionScopeDescription = getSessionScopeDescription(isAdmin, hasSubordinates);
-    const relationshipSummary = getRelationshipSummary(isAdmin, hasSubordinates, hierarchyLinks.length);
-    const supervisionSummary = getSupervisionSummary(isAdmin, hasSubordinates, enabledAuditRules);
+    const projectById = useMemo(() => buildProjectLabels(projects), [projects]);
+    const sessionScopeDescription = getSessionScopeDescription(isAdmin);
+    const relationshipSummary = getRelationshipSummary(isAdmin, hierarchyLinks.length);
+    const supervisionSummary = getSupervisionSummary(isAdmin, enabledAuditRules);
 
     const toggleTheme = () => {
         setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
@@ -823,32 +965,100 @@ function App() {
         setAuditConfigs((prev) => prev.map((item) => (item.id === id ? {...item, enabled} : item)));
     };
 
-    const importCsvFile = async (
-        endpoint: '/api/users/bulk-import' | '/api/projects/bulk-import',
-        successMessage: string,
-        errorMessage: string,
-        file?: File,
-    ) => {
-        if (!file || !token) return;
+    const authScreen =
+        authView === 'activate' ? (
+            <AccountActivationScreen
+                activationToken={activationToken}
+                onCancel={() => returnToLogin()}
+                onDone={(message) => returnToLogin(message)}
+                onError={setError}
+            />
+        ) : authView === 'reset' ? (
+            <PasswordRecoveryScreen
+                mode="reset"
+                resetToken={activationToken}
+                onCancel={() => returnToLogin()}
+                onDone={(message) => returnToLogin(message)}
+                onError={setError}
+            />
+        ) : authView === 'forgot' ? (
+            <PasswordRecoveryScreen
+                mode="forgot"
+                onCancel={() => returnToLogin()}
+                onDone={(message) => returnToLogin(message)}
+                onError={setError}
+            />
+        ) : authView === 'activate-request' ? (
+            <PasswordRecoveryScreen
+                mode="activate-request"
+                onCancel={() => returnToLogin()}
+                onDone={(message) => returnToLogin(message)}
+                onError={setError}
+            />
+        ) : null;
 
-        try {
-            await uploadCsv(endpoint, file);
-            await loadAdminData(token);
-            setInfo(successMessage);
-        } catch (err) {
-            setError(err instanceof Error ? err.message : errorMessage);
-        }
-    };
-
-    const handleUsersCsvSelection = async (file?: File) => {
-        await importCsvFile('/api/users/bulk-import', 'Usuarios importados', 'Error importando usuarios', file);
-    };
-
-    const handleProjectsCsvSelection = async (file?: File) => {
-        await importCsvFile('/api/projects/bulk-import', 'Proyectos importados', 'Error importando proyectos', file);
-    };
+    if (authScreen) {
+        return (
+            <main className="auth-shell">
+                <div className="ambient ambient-a"/>
+                <div className="ambient ambient-b"/>
+                <section className="auth-single">
+                    {authScreen}
+                    {error ? (
+                        <div className="toast error-tone" role="alert" data-testid="toast-error">
+                            {error}
+                        </div>
+                    ) : null}
+                    {info ? (
+                        <div className="toast info-tone" role="status" data-testid="toast-info">
+                            {info}
+                        </div>
+                    ) : null}
+                </section>
+            </main>
+        );
+    }
 
     if (!token || !user) {
+        if (authView === 'activation-sent') {
+            return (
+                <main className="auth-shell">
+                    <div className="ambient ambient-a"/>
+                    <div className="ambient ambient-b"/>
+                    <section className="auth-single">
+                        <section className="panel auth-card">
+                            <div className="auth-card-head">
+                                <div>
+                                    <span className="eyebrow">Activación</span>
+                                    <h2 className="panel-title">Revisa tu correo</h2>
+                                    <p className="panel-description">
+                                        Hemos enviado un enlace de activación a la cuenta del empleado{' '}
+                                        <strong>{employeeNumber}</strong>. Define tu contraseña para
+                                        poder acceder.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="inline-actions">
+                                <button
+                                    type="button"
+                                    onClick={() => void resendActivation()}
+                                    disabled={resendingActivation}
+                                >
+                                    {resendingActivation ? 'Enviando...' : 'Reenviar email'}
+                                </button>
+                                <button type="button" className="ghost" onClick={() => setAuthView('login')}>
+                                    Volver al acceso
+                                </button>
+                            </div>
+                        </section>
+                        {error ? <div className="toast error-tone">{error}</div> : null}
+                        {info ? <div className="toast info-tone">{info}</div> : null}
+                    </section>
+                </main>
+            );
+        }
+
         return (
             <main className="auth-shell">
                 <div className="ambient ambient-a"/>
@@ -883,7 +1093,8 @@ function App() {
                             <div>
                                 <span className="eyebrow">Acceso</span>
                                 <h2 className="panel-title">Bienvenido de vuelta</h2>
-                                <p className="panel-description">Entra con tu número de empleado para abrir tu workspace.</p>
+                                <p className="panel-description">Entra con tu número de empleado para abrir tu
+                                    workspace.</p>
                             </div>
 
                             <button
@@ -899,9 +1110,12 @@ function App() {
                             <label className="field">
                                 <span>Número de empleado</span>
                                 <input
+                                    data-testid="login-employee-number"
                                     value={employeeNumber}
                                     onChange={(e) => setEmployeeNumber(e.target.value)}
                                     placeholder="Ej: 000123"
+                                    pattern="[0-9]{6}"
+                                    maxLength={6}
                                     required
                                 />
                             </label>
@@ -909,6 +1123,7 @@ function App() {
                             <label className="field">
                                 <span>Contraseña</span>
                                 <input
+                                    data-testid="login-password"
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
@@ -917,12 +1132,51 @@ function App() {
                                 />
                             </label>
 
-                            <button type="submit" disabled={loading}>
+                            <button type="submit" data-testid="login-submit" disabled={loading}>
                                 {loading ? 'Entrando...' : 'Entrar al workspace'}
+                            </button>
+                            <button
+                                type="button"
+                                className="ghost"
+                                data-testid="login-forgot-password"
+                                onClick={() => {
+                                    setError('');
+                                    setAuthView('forgot');
+                                }}
+                            >
+                                ¿Olvidaste tu contraseña?
+                            </button>
+                            <button
+                                type="button"
+                                className="ghost"
+                                data-testid="login-activate-request"
+                                onClick={() => {
+                                    setError('');
+                                    setAuthView('activate-request');
+                                }}
+                            >
+                                Primer acceso / Activar cuenta
                             </button>
                         </form>
 
-                        {error ? <div className="inline-message error-tone">{error}</div> : null}
+                        {error ? (
+                            <div
+                                className="inline-message error-tone"
+                                role="alert"
+                                data-testid="login-error"
+                            >
+                                {error}
+                            </div>
+                        ) : null}
+                        {info ? (
+                            <div
+                                className="inline-message info-tone"
+                                role="status"
+                                data-testid="login-info"
+                            >
+                                {info}
+                            </div>
+                        ) : null}
                     </section>
                 </section>
             </main>
@@ -975,7 +1229,20 @@ function App() {
                         >
                             {theme === 'dark' ? '☀ Cambiar a claro' : '🌙 Cambiar a oscuro'}
                         </button>
-                        <button type="button" className="ghost" onClick={doLogout}>
+                        <button
+                            type="button"
+                            className="secondary"
+                            data-testid="change-password"
+                            onClick={() => setChangingPassword(true)}
+                        >
+                            Cambiar contraseña
+                        </button>
+                        <button
+                            type="button"
+                            className="ghost"
+                            data-testid="logout"
+                            onClick={doLogout}
+                        >
                             Cerrar sesión
                         </button>
                     </div>
@@ -1003,6 +1270,7 @@ function App() {
                             <button
                                 key={tab.key}
                                 type="button"
+                                data-testid={`nav-${tab.key}`}
                                 className={`nav-item ${activeTab === tab.key ? 'active' : ''}`}
                                 onClick={() => setActiveTab(tab.key)}
                             >
@@ -1059,11 +1327,13 @@ function App() {
                                 description="Todo lo importante del periodo actual, sin ruido innecesario."
                                 actions={
                                     <div className="inline-actions">
-                                        <button type="button" className="secondary" onClick={() => setActiveTab('time')}>
+                                        <button type="button" className="secondary"
+                                                onClick={() => setActiveTab('time')}>
                                             Imputar horas
                                         </button>
-                                        {isManagerOrAdmin ? (
-                                            <button type="button" className="ghost" onClick={() => setActiveTab('reports')}>
+                                        {isAdmin ? (
+                                            <button type="button" className="ghost"
+                                                    onClick={() => setActiveTab('reports')}>
                                                 Exportar reporte
                                             </button>
                                         ) : null}
@@ -1121,7 +1391,8 @@ function App() {
                                             <span className="tiny-label">Actividad actual</span>
                                             <strong>{userStats.activeNow} personas activas</strong>
                                             <p>
-                                                Se consideran activas si han tenido presencia en los últimos {userStats.windowMinutes}{' '}
+                                                Se consideran activas si han tenido presencia en los
+                                                últimos {userStats.windowMinutes}{' '}
                                                 minutos.
                                             </p>
                                         </article>
@@ -1144,15 +1415,17 @@ function App() {
                                     description="Atajos limpios para los flujos más repetidos del día a día."
                                 >
                                     <div className="quick-actions-grid">
-                                        <button type="button" className="quick-action" onClick={() => setActiveTab('time')}>
+                                        <button type="button" className="quick-action"
+                                                onClick={() => setActiveTab('time')}>
                                             <span>⏱</span>
                                             <div>
                                                 <strong>Registrar horas</strong>
                                                 <small>Abre el editor de líneas e imputa sin salirte del ritmo.</small>
                                             </div>
                                         </button>
-                                        {isManagerOrAdmin ? (
-                                            <button type="button" className="quick-action" onClick={() => setActiveTab('reports')}>
+                                        {isAdmin ? (
+                                            <button type="button" className="quick-action"
+                                                    onClick={() => setActiveTab('reports')}>
                                                 <span>⬇</span>
                                                 <div>
                                                     <strong>Descargar reporte</strong>
@@ -1161,7 +1434,8 @@ function App() {
                                             </button>
                                         ) : null}
                                         {isAdmin ? (
-                                            <button type="button" className="quick-action" onClick={() => setActiveTab('users')}>
+                                            <button type="button" className="quick-action"
+                                                    onClick={() => setActiveTab('users')}>
                                                 <span>👥</span>
                                                 <div>
                                                     <strong>Gestionar usuarios</strong>
@@ -1170,7 +1444,8 @@ function App() {
                                             </button>
                                         ) : null}
                                         {isAdmin ? (
-                                            <button type="button" className="quick-action" onClick={() => setActiveTab('projects')}>
+                                            <button type="button" className="quick-action"
+                                                    onClick={() => setActiveTab('projects')}>
                                                 <span>📁</span>
                                                 <div>
                                                     <strong>Revisar proyectos</strong>
@@ -1194,16 +1469,22 @@ function App() {
                                 <form onSubmit={submitEntries} className="form-grid">
                                     <div className="line-editor">
                                         {lines.map((line, index) => (
-                                            <article key={`${line.entryDate}-${index}`} className="line-card">
+                                            <article key={line.id} className="line-card"
+                                                     data-testid={`entry-line-${index}`}>
                                                 <label className="field compact-field">
                                                     <span>Proyecto</span>
                                                     <select
+                                                        data-testid={`entry-project-${index}`}
                                                         value={line.projectId}
-                                                        onChange={(e) => {
-                                                            const clone = [...lines];
-                                                            clone[index].projectId = e.target.value;
-                                                            setLines(clone);
-                                                        }}
+                                                        onChange={(e) =>
+                                                            setLines((prev) =>
+                                                                prev.map((item, currentIndex) =>
+                                                                    currentIndex === index
+                                                                        ? {...item, projectId: e.target.value}
+                                                                        : item,
+                                                                ),
+                                                            )
+                                                        }
                                                         required
                                                     >
                                                         <option value="">Selecciona proyecto</option>
@@ -1218,13 +1499,18 @@ function App() {
                                                 <label className="field compact-field">
                                                     <span>Fecha Desde</span>
                                                     <input
+                                                        data-testid={`entry-date-${index}`}
                                                         type="date"
                                                         value={line.entryDate}
-                                                        onChange={(e) => {
-                                                            const clone = [...lines];
-                                                            clone[index].entryDate = e.target.value;
-                                                            setLines(clone);
-                                                        }}
+                                                        onChange={(e) =>
+                                                            setLines((prev) =>
+                                                                prev.map((item, currentIndex) =>
+                                                                    currentIndex === index
+                                                                        ? {...item, entryDate: e.target.value}
+                                                                        : item,
+                                                                ),
+                                                            )
+                                                        }
                                                         required
                                                     />
                                                 </label>
@@ -1232,30 +1518,40 @@ function App() {
                                                 <label className="field compact-field">
                                                     <span>Fecha Hasta</span>
                                                     <input
+                                                        data-testid={`entry-end-date-${index}`}
                                                         type="date"
                                                         value={line.endDate ?? ''}
                                                         min={line.entryDate}
-                                                        onChange={(e) => {
-                                                            const clone = [...lines];
-                                                            clone[index].endDate = e.target.value;
-                                                            setLines(clone);
-                                                        }}
+                                                        onChange={(e) =>
+                                                            setLines((prev) =>
+                                                                prev.map((item, currentIndex) =>
+                                                                    currentIndex === index
+                                                                        ? {...item, endDate: e.target.value}
+                                                                        : item,
+                                                                ),
+                                                            )
+                                                        }
                                                     />
                                                 </label>
 
                                                 <label className="field compact-field">
                                                     <span>Horas</span>
                                                     <input
+                                                        data-testid={`entry-hours-${index}`}
                                                         type="number"
                                                         min="0"
                                                         max="24"
                                                         step="0.5"
                                                         value={line.hours}
-                                                        onChange={(e) => {
-                                                            const clone = [...lines];
-                                                            clone[index].hours = Number(e.target.value);
-                                                            setLines(clone);
-                                                        }}
+                                                        onChange={(e) =>
+                                                            setLines((prev) =>
+                                                                prev.map((item, currentIndex) =>
+                                                                    currentIndex === index
+                                                                        ? {...item, hours: Number(e.target.value)}
+                                                                        : item,
+                                                                ),
+                                                            )
+                                                        }
                                                         required
                                                     />
                                                 </label>
@@ -1263,20 +1559,30 @@ function App() {
                                                 <label className="field compact-field">
                                                     <span>Notas</span>
                                                     <input
+                                                        data-testid={`entry-notes-${index}`}
                                                         placeholder="Añade contexto si hace falta"
                                                         value={line.notes ?? ''}
-                                                        onChange={(e) => {
-                                                            const clone = [...lines];
-                                                            clone[index].notes = e.target.value;
-                                                            setLines(clone);
-                                                        }}
+                                                        onChange={(e) =>
+                                                            setLines((prev) =>
+                                                                prev.map((item, currentIndex) =>
+                                                                    currentIndex === index
+                                                                        ? {...item, notes: e.target.value}
+                                                                        : item,
+                                                                ),
+                                                            )
+                                                        }
                                                     />
                                                 </label>
 
                                                 <button
                                                     type="button"
                                                     className="ghost icon-button"
-                                                    onClick={() => setLines(lines.filter((_, currentIndex) => currentIndex !== index))}
+                                                    data-testid={`entry-remove-${index}`}
+                                                    onClick={() =>
+                                                        setLines((prev) =>
+                                                            prev.filter((_, currentIndex) => currentIndex !== index),
+                                                        )
+                                                    }
                                                     disabled={lines.length === 1}
                                                 >
                                                     Eliminar
@@ -1286,10 +1592,12 @@ function App() {
                                     </div>
 
                                     <div className="inline-actions">
-                                        <button type="button" className="secondary" onClick={() => setLines([...lines, emptyLine()])}>
+                                        <button type="button" className="secondary"
+                                                data-testid="entry-add-line"
+                                                onClick={() => setLines((prev) => [...prev, emptyLine()])}>
                                             + Añadir fila
                                         </button>
-                                        <button type="submit" disabled={loading}>
+                                        <button type="submit" data-testid="entry-save" disabled={loading}>
                                             {loading ? 'Guardando...' : 'Guardar imputaciones'}
                                         </button>
                                     </div>
@@ -1304,13 +1612,17 @@ function App() {
                                     <div className="filter-bar">
                                         <label className="field compact-field">
                                             <span>Desde</span>
-                                            <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)}/>
+                                            <input type="date" value={fromDate}
+                                                   onChange={(e) => setFromDate(e.target.value)}/>
                                         </label>
                                         <label className="field compact-field">
                                             <span>Hasta</span>
-                                            <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)}/>
+                                            <input type="date" value={toDate}
+                                                   onChange={(e) => setToDate(e.target.value)}/>
                                         </label>
-                                        <button type="button" className="secondary" onClick={() => void refreshMyEntries()}>
+                                        <button type="button" className="secondary"
+                                                data-testid="my-entries-refresh"
+                                                onClick={() => void refreshMyEntries()}>
                                             Actualizar
                                         </button>
                                     </div>
@@ -1323,23 +1635,39 @@ function App() {
                                             <th>Fecha</th>
                                             <th>Proyecto</th>
                                             <th>Horas</th>
+                                            <th>Estado</th>
+                                            <th>Motivo</th>
                                             <th>Notas</th>
+                                            <th>Acciones</th>
                                         </tr>
                                         </thead>
                                         <tbody>
                                         {myEntries.length === 0 ? (
                                             <tr>
-                                                <td colSpan={4} className="table-empty">
+                                                <td colSpan={7} className="table-empty">
                                                     No hay imputaciones para el rango seleccionado.
                                                 </td>
                                             </tr>
                                         ) : (
                                             myEntries.map((entry) => (
-                                                <tr key={entry.id}>
+                                                <tr key={entry.id} data-testid={`my-entry-row-${entry.id}`}>
                                                     <td>{entry.entryDate}</td>
                                                     <td>{projectById.get(entry.projectId) ?? entry.projectId}</td>
                                                     <td>{entry.hours}</td>
+                                                    <td><EntryStatusBadge status={entry.status}/></td>
+                                                    <td>{entry.rejectionReason ?? '—'}</td>
                                                     <td>{entry.notes?.trim() ? entry.notes : '—'}</td>
+                                                    <td>
+                                                        {isAdmin || entry.status === 'PENDING' || entry.status === 'REJECTED' ? (
+                                                            <button type="button" className="secondary"
+                                                                    data-testid={`my-entry-edit-${entry.id}`}
+                                                                    onClick={() => setEditingMyEntry(entry)}>
+                                                                Editar
+                                                            </button>
+                                                        ) : (
+                                                            <span className="tiny-label">Solo administración</span>
+                                                        )}
+                                                    </td>
                                                 </tr>
                                             ))
                                         )}
@@ -1347,7 +1675,47 @@ function App() {
                                     </table>
                                 </div>
                             </Panel>
+
+                            {editingMyEntry ? (
+                                <EntryEditorDialog
+                                    key={editingMyEntry.id}
+                                    token={token}
+                                    entry={editingMyEntry}
+                                    projects={isAdmin ? allProjects : projects}
+                                    isAdmin={isAdmin}
+                                    onClose={() => setEditingMyEntry(null)}
+                                    onSaved={(message) => {
+                                        setInfo(message);
+                                        void refreshMyEntries();
+                                    }}
+                                    onError={setError}
+                                />
+                            ) : null}
                         </div>
+                    )}
+
+                    {activeTab === 'team' && isAdmin && (
+                        <TeamPanel
+                            token={token}
+                            users={allUsers}
+                            projects={allProjects}
+                            fromDate={startOfWeekIso()}
+                            toDate={endOfWeekIso()}
+                            onError={setError}
+                            onInfo={setInfo}
+                        />
+                    )}
+
+                    {activeTab === 'approvals' && isAdmin && (
+                        <ApprovalsPanel
+                            token={token}
+                            users={allUsers}
+                            projects={allProjects}
+                            fromDate={startOfWeekIso()}
+                            toDate={endOfWeekIso()}
+                            onError={setError}
+                            onInfo={setInfo}
+                        />
                     )}
 
                     {activeTab === 'users' && isAdmin && (
@@ -1362,7 +1730,10 @@ function App() {
                                         <span>Número empleado</span>
                                         <input
                                             value={newUser.employeeNumber}
-                                            onChange={(e) => setNewUser((prev) => ({...prev, employeeNumber: e.target.value}))}
+                                            onChange={(e) => setNewUser((prev) => ({
+                                                ...prev,
+                                                employeeNumber: e.target.value
+                                            }))}
                                             placeholder="Ej: 000127"
                                             required
                                         />
@@ -1381,7 +1752,10 @@ function App() {
                                         <span>Nombre</span>
                                         <input
                                             value={newUser.firstName}
-                                            onChange={(e) => setNewUser((prev) => ({...prev, firstName: e.target.value}))}
+                                            onChange={(e) => setNewUser((prev) => ({
+                                                ...prev,
+                                                firstName: e.target.value
+                                            }))}
                                             placeholder="Nombre"
                                         />
                                     </label>
@@ -1389,7 +1763,10 @@ function App() {
                                         <span>Apellido</span>
                                         <input
                                             value={newUser.lastName}
-                                            onChange={(e) => setNewUser((prev) => ({...prev, lastName: e.target.value}))}
+                                            onChange={(e) => setNewUser((prev) => ({
+                                                ...prev,
+                                                lastName: e.target.value
+                                            }))}
                                             placeholder="Apellido"
                                         />
                                     </label>
@@ -1398,7 +1775,10 @@ function App() {
                                         <select
                                             value={newUser.systemRole}
                                             onChange={(e) =>
-                                                setNewUser((prev) => ({...prev, systemRole: e.target.value as 'ADMIN' | 'USER'}))
+                                                setNewUser((prev) => ({
+                                                    ...prev,
+                                                    systemRole: e.target.value as SystemRole
+                                                }))
                                             }
                                         >
                                             <option value="USER">USER</option>
@@ -1482,7 +1862,7 @@ function App() {
                                                             value={currentUser.systemRole}
                                                             onChange={(e) =>
                                                                 updateManagedUser(currentUser.id, {
-                                                                    systemRole: e.target.value as 'ADMIN' | 'USER',
+                                                                    systemRole: e.target.value as SystemRole,
                                                                 })
                                                             }
                                                         >
@@ -1555,7 +1935,10 @@ function App() {
                                         <span>Descripción</span>
                                         <input
                                             value={newProject.description}
-                                            onChange={(e) => setNewProject((prev) => ({...prev, description: e.target.value}))}
+                                            onChange={(e) => setNewProject((prev) => ({
+                                                ...prev,
+                                                description: e.target.value
+                                            }))}
                                             placeholder="Descripción breve"
                                         />
                                     </label>
@@ -1566,7 +1949,10 @@ function App() {
                                             step="0.5"
                                             value={newProject.weeklyTargetHoursOverride}
                                             onChange={(e) =>
-                                                setNewProject((prev) => ({...prev, weeklyTargetHoursOverride: e.target.value}))
+                                                setNewProject((prev) => ({
+                                                    ...prev,
+                                                    weeklyTargetHoursOverride: e.target.value
+                                                }))
                                             }
                                             placeholder="Opcional"
                                         />
@@ -1636,7 +2022,8 @@ function App() {
                                                                 checked={project.active}
                                                                 onChange={(e) => updateManagedProject(project.id, {active: e.target.checked})}
                                                             />
-                                                            <span className={`status-pill ${project.active ? 'is-success' : 'is-muted'}`}>
+                                                            <span
+                                                                className={`status-pill ${project.active ? 'is-success' : 'is-muted'}`}>
                                   {project.active ? 'Activo' : 'Inactivo'}
                                 </span>
                                                         </label>
@@ -1763,7 +2150,8 @@ function App() {
                             >
                                 <div className="toggle-grid">
                                     {auditConfigs.map((config) => (
-                                        <label key={config.id} className={`toggle-card ${config.enabled ? 'selected' : ''}`}>
+                                        <label key={config.id}
+                                               className={`toggle-card ${config.enabled ? 'selected' : ''}`}>
                                             <input
                                                 type="checkbox"
                                                 checked={config.enabled}
@@ -1786,13 +2174,16 @@ function App() {
                                     <div className="filter-bar">
                                         <label className="field compact-field">
                                             <span>Desde</span>
-                                            <input type="date" value={auditFromDate} onChange={(e) => setAuditFromDate(e.target.value)}/>
+                                            <input type="date" value={auditFromDate}
+                                                   onChange={(e) => setAuditFromDate(e.target.value)}/>
                                         </label>
                                         <label className="field compact-field">
                                             <span>Hasta</span>
-                                            <input type="date" value={auditToDate} onChange={(e) => setAuditToDate(e.target.value)}/>
+                                            <input type="date" value={auditToDate}
+                                                   onChange={(e) => setAuditToDate(e.target.value)}/>
                                         </label>
-                                        <button type="button" className="secondary" onClick={() => void refreshAuditEvents()}>
+                                        <button type="button" className="secondary"
+                                                onClick={() => void refreshAuditEvents()}>
                                             Cargar eventos
                                         </button>
                                     </div>
@@ -1871,7 +2262,7 @@ function App() {
                                     </label>
 
                                     <label className="toggle-summary">
-                                        <span>Advertir al exceder</span>
+                                        <span>Avisar si falta objetivo</span>
                                         <div className="toggle-summary-box">
                                             <input
                                                 type="checkbox"
@@ -1884,8 +2275,8 @@ function App() {
                                             />
                                             <small>
                                                 {weeklyConfig.warnOnExceed
-                                                    ? 'Las horas fuera de umbral mostrarán advertencia.'
-                                                    : 'No se mostrarán alertas al exceder el máximo.'}
+                                                    ? 'Se avisará cuando la semana quede por debajo del objetivo.'
+                                                    : 'No se avisará cuando la semana quede por debajo del objetivo.'}
                                             </small>
                                         </div>
                                     </label>
@@ -1896,14 +2287,15 @@ function App() {
                         </div>
                     )}
 
-                    {activeTab === 'reports' && isManagerOrAdmin && (
+                    {activeTab === 'reports' && isAdmin && (
                         <div className="dashboard-stack">
                             <Panel
                                 eyebrow="Exportación"
                                 title="Descargar reporte"
                                 description="Elige formato, selecciona secciones y genera la salida que necesites."
                                 actions={
-                                    <button type="button" onClick={() => void exportReport()}>
+                                    <button type="button" data-testid="report-download"
+                                            onClick={() => void exportReport()}>
                                         Descargar {reportFormat.toUpperCase()}
                                     </button>
                                 }
@@ -1912,6 +2304,7 @@ function App() {
                                     <div className="format-grid">
                                         <button
                                             type="button"
+                                            data-testid="report-format-xlsx"
                                             className={`format-card ${reportFormat === 'xlsx' ? 'selected' : ''}`}
                                             onClick={() => setReportFormat('xlsx')}
                                         >
@@ -1921,6 +2314,7 @@ function App() {
                                         </button>
                                         <button
                                             type="button"
+                                            data-testid="report-format-pdf"
                                             className={`format-card ${reportFormat === 'pdf' ? 'selected' : ''}`}
                                             onClick={() => setReportFormat('pdf')}
                                         >
@@ -1932,11 +2326,15 @@ function App() {
 
                                     <div className="toggle-grid">
                                         {(Object.keys(sections) as Array<keyof ExportSections>).map((key) => (
-                                            <label key={key} className={`toggle-card ${sections[key] ? 'selected' : ''}`}>
+                                            <label key={key}
+                                                   className={`toggle-card ${sections[key] ? 'selected' : ''}`}>
                                                 <input
                                                     type="checkbox"
                                                     checked={sections[key]}
-                                                    onChange={(e) => setSections((prev) => ({...prev, [key]: e.target.checked}))}
+                                                    onChange={(e) => setSections((prev) => ({
+                                                        ...prev,
+                                                        [key]: e.target.checked
+                                                    }))}
                                                 />
                                                 <span className="toggle-title">
                           {exportSectionMeta[key].icon} {exportSectionMeta[key].label}
@@ -1948,35 +2346,33 @@ function App() {
                                 </div>
                             </Panel>
 
-                            {isAdmin && (
-                                <Panel
-                                    eyebrow="Carga masiva"
-                                    title="Importaciones CSV"
-                                    description="Mantén el catálogo vivo desde archivos sin salir del workspace."
-                                >
-                                    <div className="imports-grid">
-                                        <label className="upload-card">
-                                            <span className="toggle-title">👥 Importar usuarios</span>
-                                            <small>Selecciona un CSV para crear o actualizar usuarios.</small>
-                                            <input
-                                                type="file"
-                                                accept=".csv"
-                                                onChange={(e) => void handleUsersCsvSelection(e.target.files?.[0])}
-                                            />
-                                        </label>
+                            <Panel
+                                eyebrow="Carga masiva"
+                                title="Importaciones CSV"
+                                description="Mantén el catálogo vivo desde archivos sin salir del workspace."
+                            >
+                                <div className="imports-grid">
+                                    <label className="upload-card">
+                                        <span className="toggle-title">👥 Importar usuarios</span>
+                                        <small>Selecciona un CSV para crear o actualizar usuarios.</small>
+                                        <input
+                                            type="file"
+                                            accept=".csv"
+                                            onChange={(e) => void importUsersCsv(e.target.files?.[0])}
+                                        />
+                                    </label>
 
-                                        <label className="upload-card">
-                                            <span className="toggle-title">📁 Importar proyectos</span>
-                                            <small>Sube un CSV con catálogo y ajustes de proyectos.</small>
-                                            <input
-                                                type="file"
-                                                accept=".csv"
-                                                onChange={(e) => void handleProjectsCsvSelection(e.target.files?.[0])}
-                                            />
-                                        </label>
-                                    </div>
-                                </Panel>
-                            )}
+                                    <label className="upload-card">
+                                        <span className="toggle-title">📁 Importar proyectos</span>
+                                        <small>Sube un CSV con catálogo y ajustes de proyectos.</small>
+                                        <input
+                                            type="file"
+                                            accept=".csv"
+                                            onChange={(e) => void importProjectsCsv(e.target.files?.[0])}
+                                        />
+                                    </label>
+                                </div>
+                            </Panel>
                         </div>
                     )}
                 </div>
@@ -1984,7 +2380,7 @@ function App() {
 
             <div className="feedback-stack">
                 {warnings.length > 0 ? (
-                    <section className="toast warning-tone">
+                    <section className="toast warning-tone" role="status" data-testid="toast-warning">
                         <strong>Advertencias</strong>
                         <ul>
                             {warnings.map((warning) => (
@@ -1994,9 +2390,26 @@ function App() {
                     </section>
                 ) : null}
 
-                {error ? <div className="toast error-tone">{error}</div> : null}
-                {info ? <div className="toast info-tone">{info}</div> : null}
+                {error ? (
+                    <div className="toast error-tone" role="alert" data-testid="toast-error">
+                        {error}
+                    </div>
+                ) : null}
+                {info ? (
+                    <div className="toast info-tone" role="status" data-testid="toast-info">
+                        {info}
+                    </div>
+                ) : null}
             </div>
+
+            {changingPassword ? (
+                <ChangePasswordDialog
+                    token={token}
+                    onClose={() => setChangingPassword(false)}
+                    onDone={setInfo}
+                    onError={setError}
+                />
+            ) : null}
         </main>
     );
 }

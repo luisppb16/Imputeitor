@@ -9,14 +9,20 @@ import jakarta.persistence.EntityNotFoundException;
 import java.util.HashMap;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 @Slf4j
@@ -28,14 +34,13 @@ public class GlobalExceptionHandler {
     Map<String, String> errors = new HashMap<>();
     ex.getBindingResult()
         .getAllErrors()
-        .forEach(
-            error -> {
-              if (error instanceof FieldError fieldError) {
-                errors.put(fieldError.getField(), fieldError.getDefaultMessage());
-              } else {
-                errors.put(error.getObjectName(), error.getDefaultMessage());
-              }
-            });
+        .forEach(error -> {
+          if (error instanceof FieldError fieldError) {
+            errors.put(fieldError.getField(), fieldError.getDefaultMessage());
+          } else {
+            errors.put(error.getObjectName(), error.getDefaultMessage());
+          }
+        });
     return ResponseEntity.badRequest()
         .body(
             ApiResponse.<Map<String, String>>builder()
@@ -71,6 +76,39 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(IllegalStateException.class)
   public ResponseEntity<ApiResponse<Void>> handleIllegalState(IllegalStateException ex) {
     return ResponseEntity.badRequest().body(ApiResponse.error(ex.getMessage()));
+  }
+
+  @ExceptionHandler(HttpMessageNotReadableException.class)
+  public ResponseEntity<ApiResponse<Void>> handleNotReadable(HttpMessageNotReadableException _ex) {
+    return ResponseEntity.badRequest().body(ApiResponse.error("Cuerpo de la peticion invalido"));
+  }
+
+  @ExceptionHandler({
+    MissingServletRequestParameterException.class,
+    MethodArgumentTypeMismatchException.class
+  })
+  public ResponseEntity<ApiResponse<Void>> handleInvalidParameter(Exception _ex) {
+    return ResponseEntity.badRequest().body(ApiResponse.error("Parametro invalido"));
+  }
+
+  @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+  public ResponseEntity<ApiResponse<Void>> handleMethodNotSupported(
+      HttpRequestMethodNotSupportedException _ex) {
+    return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
+        .body(ApiResponse.error("Metodo no permitido"));
+  }
+
+  @ExceptionHandler(DataIntegrityViolationException.class)
+  public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(
+      DataIntegrityViolationException _ex) {
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+        .body(ApiResponse.error("La operacion entra en conflicto con datos existentes"));
+  }
+
+  @ExceptionHandler(MaxUploadSizeExceededException.class)
+  public ResponseEntity<ApiResponse<Void>> handleMaxUpload(MaxUploadSizeExceededException _ex) {
+    return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)
+        .body(ApiResponse.error("El archivo supera el tamano maximo permitido"));
   }
 
   @ExceptionHandler(Exception.class)

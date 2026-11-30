@@ -13,6 +13,20 @@ import org.junit.jupiter.api.Test;
 class UserTest {
 
   @Nested
+  class CompleteActivation {
+
+    @Test
+    void shouldSetThePasswordAndFinishTheFirstLogin() {
+      User user = new User("000001", "user@example.com", "hash", "Ana", "López", SystemRole.USER);
+
+      user.completeActivation("new-hash");
+
+      assertThat(user.getPasswordHash()).isEqualTo("new-hash");
+      assertThat(user.isFirstLogin()).isFalse();
+    }
+  }
+
+  @Nested
   class GetFullName {
 
     @Test

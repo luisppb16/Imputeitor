@@ -6,6 +6,7 @@
 package com.imputar.identity.domain.model;
 
 import jakarta.persistence.*;
+import java.io.Serializable;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import lombok.Getter;
@@ -17,7 +18,9 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class HierarchyHistory {
+public class HierarchyHistory implements Serializable {
+
+  private static final long serialVersionUID = 1L;
 
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)

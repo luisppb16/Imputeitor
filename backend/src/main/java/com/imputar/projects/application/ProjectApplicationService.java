@@ -5,7 +5,10 @@
 
 package com.imputar.projects.application;
 
-import com.imputar.projects.application.dto.*;
+import com.imputar.projects.application.dto.CreateProjectRequest;
+import com.imputar.projects.application.dto.ProjectDto;
+import com.imputar.projects.application.dto.UpdateProjectRequest;
+import com.imputar.projects.application.dto.WeeklyTargetConfigDto;
 import com.imputar.projects.domain.model.Project;
 import com.imputar.projects.domain.model.WeeklyTargetConfig;
 import com.imputar.projects.domain.repository.ProjectRepository;
@@ -13,11 +16,15 @@ import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
 import com.imputar.reporting.application.AuditLogEntry;
 import com.opencsv.CSVReader;
+import com.opencsv.exceptions.CsvValidationException;
 import jakarta.persistence.EntityNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -27,6 +34,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Slf4j
 public class ProjectApplicationService {
+
+  private static final String CONFIG_NOT_FOUND = "Configuración no encontrada";
 
   private final ProjectRepository projectRepository;
   private final WeeklyTargetConfigRepository weeklyTargetConfigRepository;
@@ -75,8 +84,7 @@ public class ProjectApplicationService {
     if (request.getName() != null) project.setName(request.getName());
     if (request.getDescription() != null) project.setDescription(request.getDescription());
     if (request.getActive() != null) project.setActive(request.getActive());
-    if (request.getWeeklyTargetHoursOverride() != null)
-      project.setWeeklyTargetHoursOverride(request.getWeeklyTargetHoursOverride());
+    project.setWeeklyTargetHoursOverride(request.getWeeklyTargetHoursOverride());
     project = projectRepository.save(project);
     auditApplicationService.log(
         AuditLogEntry.builder()
@@ -122,13 +130,13 @@ public class ProjectApplicationService {
             projectRepository.save(p);
             created++;
           }
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
           failed++;
-          log.warn("Error importando proyecto: {}", e.getMessage());
+          log.warn("Error importando proyecto", e);
         }
       }
-    } catch (Exception e) {
-      throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage());
+    } catch (IOException | CsvValidationException | RuntimeException e) {
+      throw new IllegalArgumentException("Error al leer el CSV: " + e.getMessage(), e);
     }
     auditApplicationService.log(
         AuditLogEntry.builder()
@@ -152,7 +160,7 @@ public class ProjectApplicationService {
   public WeeklyTargetConfigDto getWeeklyTargetConfig() {
     WeeklyTargetConfig config = weeklyTargetConfigRepository.findTopByOrderByIdAsc();
     if (config == null) {
-      throw new EntityNotFoundException("Configuración no encontrada");
+      throw new EntityNotFoundException(CONFIG_NOT_FOUND);
     }
     return toConfigDto(config);
   }
@@ -162,7 +170,7 @@ public class ProjectApplicationService {
       WeeklyTargetConfigDto dto, UUID updatedBy, String ipAddress) {
     WeeklyTargetConfig config = weeklyTargetConfigRepository.findTopByOrderByIdAsc();
     if (config == null) {
-      throw new EntityNotFoundException("Configuración no encontrada");
+      throw new EntityNotFoundException(CONFIG_NOT_FOUND);
     }
     String oldVal = config.getTargetHours() + "/" + config.getDailyMaxHours();
     if (dto.getTargetHours() != null) config.setTargetHours(dto.getTargetHours());

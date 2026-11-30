@@ -87,11 +87,10 @@ class HierarchyApplicationServiceTest {
 
       assertThat(result)
           .singleElement()
-          .satisfies(
-              dto -> {
-                assertThat(dto.getSuperiorId()).isEqualTo(superiorId);
-                assertThat(dto.getSubordinateId()).isEqualTo(subordinateId);
-              });
+          .satisfies(dto -> {
+            assertThat(dto.getSuperiorId()).isEqualTo(superiorId);
+            assertThat(dto.getSubordinateId()).isEqualTo(subordinateId);
+          });
     }
   }
 
@@ -150,12 +149,11 @@ class HierarchyApplicationServiceTest {
       when(userRepository.findById(subordinateId)).thenReturn(Optional.of(subordinate));
       when(userRepository.findById(adminId)).thenReturn(Optional.of(admin));
       when(hierarchyLinkRepository.save(any(HierarchyLink.class)))
-          .thenAnswer(
-              invocation -> {
-                HierarchyLink link = invocation.getArgument(0);
-                ReflectionTestUtils.setField(link, "id", UUID.randomUUID());
-                return link;
-              });
+          .thenAnswer(invocation -> {
+            HierarchyLink link = invocation.getArgument(0);
+            ReflectionTestUtils.setField(link, "id", UUID.randomUUID());
+            return link;
+          });
 
       var result = service.createLink(request(superiorId, subordinateId), adminId, "127.0.0.1");
 

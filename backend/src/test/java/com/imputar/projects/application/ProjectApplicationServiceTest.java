@@ -76,11 +76,10 @@ class ProjectApplicationServiceTest {
 
       assertThat(result)
           .singleElement()
-          .satisfies(
-              dto -> {
-                assertThat(dto.getCode()).isEqualTo("PR-1");
-                assertThat(dto.getName()).isEqualTo("Project One");
-              });
+          .satisfies(dto -> {
+            assertThat(dto.getCode()).isEqualTo("PR-1");
+            assertThat(dto.getName()).isEqualTo("Project One");
+          });
     }
   }
 
@@ -103,12 +102,11 @@ class ProjectApplicationServiceTest {
       CreateProjectRequest request = createProjectRequest();
       when(projectRepository.existsByCode("PR-1")).thenReturn(false);
       when(projectRepository.save(any(Project.class)))
-          .thenAnswer(
-              invocation -> {
-                Project project = invocation.getArgument(0);
-                ReflectionTestUtils.setField(project, "id", UUID.randomUUID());
-                return project;
-              });
+          .thenAnswer(invocation -> {
+            Project project = invocation.getArgument(0);
+            ReflectionTestUtils.setField(project, "id", UUID.randomUUID());
+            return project;
+          });
 
       var result = service.createProject(request, createdBy, "127.0.0.1");
 
@@ -134,10 +132,9 @@ class ProjectApplicationServiceTest {
       UUID projectId = UUID.randomUUID();
       when(projectRepository.findById(projectId)).thenReturn(Optional.empty());
 
-      assertThatThrownBy(
-              () ->
-                  service.updateProject(
-                      projectId, new UpdateProjectRequest(), UUID.randomUUID(), "127.0.0.1"))
+      assertThatThrownBy(() ->
+              service.updateProject(
+                  projectId, new UpdateProjectRequest(), UUID.randomUUID(), "127.0.0.1"))
           .isInstanceOf(EntityNotFoundException.class)
           .hasMessage("Proyecto no encontrado: " + projectId);
     }

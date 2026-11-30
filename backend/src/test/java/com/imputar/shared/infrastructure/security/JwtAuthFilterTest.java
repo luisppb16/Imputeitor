@@ -84,6 +84,74 @@ class JwtAuthFilterTest {
     }
 
     @Test
+    void shouldBlockRequestsWhenActivationIsPending() throws Exception {
+      UUID userId = UUID.randomUUID();
+      MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/projects");
+      request.addHeader("Authorization", "Bearer valid-token");
+      MockHttpServletResponse response = new MockHttpServletResponse();
+      AppUserDetails userDetails =
+          new AppUserDetails(userId, "000123", "hash", "USER", true, List.of());
+      when(jwtTokenProvider.validateToken("valid-token")).thenReturn(true);
+      when(jwtTokenProvider.getEmployeeNumber("valid-token")).thenReturn("000123");
+      when(userDetailsService.loadUserByUsername("000123")).thenReturn(userDetails);
+
+      filter.doFilterInternal(request, response, filterChain);
+
+      assertThat(response.getStatus()).isEqualTo(403);
+      assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+      verify(filterChain, never()).doFilter(request, response);
+    }
+
+    @Test
+    void shouldAllowAccountEndpointsWhileActivationIsPending() throws Exception {
+      UUID userId = UUID.randomUUID();
+      MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/auth/me");
+      request.addHeader("Authorization", "Bearer valid-token");
+      MockHttpServletResponse response = new MockHttpServletResponse();
+      AppUserDetails userDetails =
+          new AppUserDetails(userId, "000123", "hash", "USER", true, List.of());
+      when(jwtTokenProvider.validateToken("valid-token")).thenReturn(true);
+      when(jwtTokenProvider.getEmployeeNumber("valid-token")).thenReturn("000123");
+      when(userDetailsService.loadUserByUsername("000123")).thenReturn(userDetails);
+
+      filter.doFilterInternal(request, response, filterChain);
+
+      assertThat(SecurityContextHolder.getContext().getAuthentication()).isNotNull();
+      verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void shouldContinueWithoutAuthenticationWhenTheTokenIsInvalid() throws Exception {
+      MockHttpServletRequest request = new MockHttpServletRequest();
+      request.addHeader("Authorization", "Bearer invalid-token");
+      MockHttpServletResponse response = new MockHttpServletResponse();
+      when(jwtTokenProvider.validateToken("invalid-token")).thenReturn(false);
+
+      filter.doFilterInternal(request, response, filterChain);
+
+      assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+      verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void shouldAuthenticatePlainUserDetailsWithoutMarkingPresence() throws Exception {
+      MockHttpServletRequest request = new MockHttpServletRequest();
+      request.addHeader("Authorization", "Bearer valid-token");
+      MockHttpServletResponse response = new MockHttpServletResponse();
+      org.springframework.security.core.userdetails.User plainUser =
+          new org.springframework.security.core.userdetails.User("EMP-1", "hash", List.of());
+      when(jwtTokenProvider.validateToken("valid-token")).thenReturn(true);
+      when(jwtTokenProvider.getEmployeeNumber("valid-token")).thenReturn("EMP-1");
+      when(userDetailsService.loadUserByUsername("EMP-1")).thenReturn(plainUser);
+
+      filter.doFilterInternal(request, response, filterChain);
+
+      assertThat(SecurityContextHolder.getContext().getAuthentication()).isNotNull();
+      verify(userPresenceService, never()).markSeen(anyUuid());
+      verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
     void shouldSwallowAuthenticationExceptionsAndContinueFilterChain() throws Exception {
       MockHttpServletRequest request = new MockHttpServletRequest();
       request.addHeader("Authorization", "Bearer valid-token");
