@@ -5,31 +5,28 @@
 
 package com.imputar.reporting.application;
 
+import com.imputar.identity.domain.model.User;
 import com.imputar.identity.domain.repository.UserRepository;
+import com.imputar.projects.domain.model.Project;
 import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.reporting.domain.model.AuditEvent;
 import com.imputar.reporting.domain.repository.AuditEventRepository;
 import com.imputar.timetracking.domain.model.TimeEntry;
 import com.imputar.timetracking.domain.repository.TimeEntryRepository;
-import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.common.PDRectangle;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
-import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
-import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.Font;
@@ -45,11 +42,44 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class ReportApplicationService {
 
+  private static final String ENTRIES = "imputaciones";
+  private static final String USERS = "usuarios";
+  private static final String PROJECTS = "proyectos";
+  private static final String AUDIT = "auditoria";
+  private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+  private static final DateTimeFormatter DATE_TIME =
+      DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
   private final TimeEntryRepository timeEntryRepository;
   private final UserRepository userRepository;
   private final ProjectRepository projectRepository;
   private final AuditEventRepository auditEventRepository;
   private final AuditApplicationService auditApplicationService;
+
+  private static <T> Map<UUID, T> index(List<T> items, Function<T, UUID> idExtractor) {
+    return items.stream().collect(Collectors.toMap(idExtractor, Function.identity()));
+  }
+
+  private static String[] userCells(User user, UUID userId) {
+    if (user == null) {
+      return new String[] {userId.toString(), ""};
+    }
+    return new String[] {user.getFullName(), user.getEmployeeNumber()};
+  }
+
+  private static String projectLabel(Project project, UUID projectId) {
+    return project != null
+        ? project.getName() + " (" + project.getCode() + ")"
+        : projectId.toString();
+  }
+
+  private static String activeLabel(boolean active) {
+    return active ? "Activo" : "Inactivo";
+  }
+
+  private static String nullToEmpty(Object value) {
+    return value != null ? value.toString() : "";
+  }
 
   public byte[] generateXlsxReport(
       LocalDate from,
@@ -58,135 +88,23 @@ public class ReportApplicationService {
       UUID requesterId,
       String ipAddress)
       throws IOException {
+    ReportLookups lookups = loadLookups();
+    Map<UUID, User> usersById = index(lookups.users(), User::getId);
+    Map<UUID, Project> projectsById = index(lookups.projects(), Project::getId);
+
     try (XSSFWorkbook workbook = new XSSFWorkbook()) {
       CellStyle headerStyle = createHeaderStyle(workbook);
-      DateTimeFormatter dateFmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-      DateTimeFormatter dtFmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-      var userMap =
-          userRepository.findAll().stream()
-              .collect(
-                  Collectors.toMap(
-                      u -> u.getId().toString(),
-                      u -> u.getFullName() + " (" + u.getEmployeeNumber() + ")"));
-      var projectMap =
-          projectRepository.findAll().stream()
-              .collect(
-                  Collectors.toMap(
-                      p -> p.getId().toString(), p -> p.getName() + " (" + p.getCode() + ")"));
-
-      // Sheet 1: Imputaciones
-      if (isSectionEnabled(sections, "imputaciones")) {
-        Sheet sheet = workbook.createSheet("Imputaciones");
-        List<TimeEntry> entries =
-            timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to);
-
-        String[] headers = {
-          "Empleado",
-          "N° Empleado",
-          "Proyecto",
-          "Fecha",
-          "Horas",
-          "Notas",
-          "Estado",
-          "Motivo rechazo"
-        };
-        createHeaderRow(sheet, headers, headerStyle);
-        int rowIdx = 1;
-        for (TimeEntry e : entries) {
-          Row row = sheet.createRow(rowIdx++);
-          String userInfo =
-              userMap.getOrDefault(e.getUserId().toString(), e.getUserId().toString());
-          String[] parts = userInfo.split(" \\(");
-          row.createCell(0).setCellValue(parts[0]);
-          row.createCell(1).setCellValue(parts.length > 1 ? parts[1].replace(")", "") : "");
-          row.createCell(2)
-              .setCellValue(
-                  projectMap.getOrDefault(
-                      e.getProjectId().toString(), e.getProjectId().toString()));
-          row.createCell(3).setCellValue(e.getEntryDate().format(dateFmt));
-          row.createCell(4).setCellValue(e.getHours().doubleValue());
-          row.createCell(5).setCellValue(e.getNotes() != null ? e.getNotes() : "");
-          row.createCell(6).setCellValue(e.getStatus().name());
-          row.createCell(7)
-              .setCellValue(e.getRejectionReason() != null ? e.getRejectionReason() : "");
-        }
-        autoSizeColumns(sheet, headers.length);
+      if (isSectionEnabled(sections, ENTRIES)) {
+        writeEntriesSheet(workbook, headerStyle, usersById, projectsById, from, to);
       }
-
-      // Sheet 2: Usuarios
-      if (isSectionEnabled(sections, "usuarios")) {
-        Sheet sheet = workbook.createSheet("Usuarios");
-        String[] headers = {"N° Empleado", "Nombre", "Email", "Rol", "Estado"};
-        createHeaderRow(sheet, headers, headerStyle);
-        int rowIdx = 1;
-        for (var user : userRepository.findAll()) {
-          Row row = sheet.createRow(rowIdx++);
-          row.createCell(0).setCellValue(user.getEmployeeNumber());
-          row.createCell(1).setCellValue(user.getFullName());
-          row.createCell(2).setCellValue(user.getEmail());
-          row.createCell(3).setCellValue(user.getSystemRole().name());
-          row.createCell(4).setCellValue(user.isActive() ? "Activo" : "Inactivo");
-        }
-        autoSizeColumns(sheet, headers.length);
+      if (isSectionEnabled(sections, USERS)) {
+        writeUsersSheet(workbook, headerStyle, lookups.users());
       }
-
-      // Sheet 3: Proyectos
-      if (isSectionEnabled(sections, "proyectos")) {
-        Sheet sheet = workbook.createSheet("Proyectos");
-        String[] headers = {"Codigo", "Nombre", "Descripcion", "Horas Sem. Override", "Estado"};
-        createHeaderRow(sheet, headers, headerStyle);
-        int rowIdx = 1;
-        for (var p : projectRepository.findAll()) {
-          Row row = sheet.createRow(rowIdx++);
-          row.createCell(0).setCellValue(p.getCode());
-          row.createCell(1).setCellValue(p.getName());
-          row.createCell(2).setCellValue(p.getDescription() != null ? p.getDescription() : "");
-          row.createCell(3)
-              .setCellValue(
-                  p.getWeeklyTargetHoursOverride() != null
-                      ? p.getWeeklyTargetHoursOverride().doubleValue()
-                      : 0.0);
-          row.createCell(4).setCellValue(p.isActive() ? "Activo" : "Inactivo");
-        }
-        autoSizeColumns(sheet, headers.length);
+      if (isSectionEnabled(sections, PROJECTS)) {
+        writeProjectsSheet(workbook, headerStyle, lookups.projects());
       }
-
-      // Sheet 4: Auditoria
-      if (isSectionEnabled(sections, "auditoria")) {
-        Sheet sheet = workbook.createSheet("Auditoria");
-        List<AuditEvent> events =
-            auditEventRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(
-                from.atStartOfDay().atOffset(java.time.ZoneOffset.UTC),
-                to.plusDays(1).atStartOfDay().atOffset(java.time.ZoneOffset.UTC));
-        String[] headers = {
-          "Fecha",
-          "Tipo Evento",
-          "Usuario",
-          "N° Empleado",
-          "Target",
-          "Valor Anterior",
-          "Valor Nuevo",
-          "IP",
-          "Descripcion"
-        };
-        createHeaderRow(sheet, headers, headerStyle);
-        int rowIdx = 1;
-        for (AuditEvent e : events) {
-          Row row = sheet.createRow(rowIdx++);
-          row.createCell(0).setCellValue(e.getCreatedAt().format(dtFmt));
-          row.createCell(1).setCellValue(e.getEventType());
-          row.createCell(2).setCellValue(e.getUserId() != null ? e.getUserId().toString() : "");
-          row.createCell(3)
-              .setCellValue(e.getEmployeeNumber() != null ? e.getEmployeeNumber() : "");
-          row.createCell(4)
-              .setCellValue(
-                  e.getTargetId() != null ? e.getTargetType() + ":" + e.getTargetId() : "");
-          row.createCell(5).setCellValue(e.getOldValue() != null ? e.getOldValue() : "");
-          row.createCell(6).setCellValue(e.getNewValue() != null ? e.getNewValue() : "");
-          row.createCell(7).setCellValue(e.getIpAddress() != null ? e.getIpAddress() : "");
-          row.createCell(8).setCellValue(e.getDescription() != null ? e.getDescription() : "");
-        }
-        autoSizeColumns(sheet, headers.length);
+      if (isSectionEnabled(sections, AUDIT)) {
+        writeAuditSheet(workbook, headerStyle, from, to);
       }
 
       logExport(from, to, "xlsx", requesterId, ipAddress);
@@ -204,134 +122,22 @@ public class ReportApplicationService {
       UUID requesterId,
       String ipAddress)
       throws IOException {
-    DateTimeFormatter dateFmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    DateTimeFormatter dtFmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-    var userMap =
-        userRepository.findAll().stream()
-            .collect(
-                Collectors.toMap(
-                    u -> u.getId().toString(),
-                    u -> u.getFullName() + " (" + u.getEmployeeNumber() + ")"));
-    var projectMap =
-        projectRepository.findAll().stream()
-            .collect(
-                Collectors.toMap(
-                    p -> p.getId().toString(), p -> p.getName() + " (" + p.getCode() + ")"));
+    ReportLookups lookups = loadLookups();
+    Map<UUID, User> usersById = index(lookups.users(), User::getId);
+    Map<UUID, Project> projectsById = index(lookups.projects(), Project::getId);
 
     List<PdfTableSection> tableSections = new ArrayList<>();
-
-    if (isSectionEnabled(sections, "imputaciones")) {
-      List<String[]> rows = new ArrayList<>();
-      for (TimeEntry e : timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to)) {
-        String userInfo = userMap.getOrDefault(e.getUserId().toString(), e.getUserId().toString());
-        String[] parts = userInfo.split(" \\(");
-        rows.add(
-            new String[] {
-              parts[0],
-              parts.length > 1 ? parts[1].replace(")", "") : "",
-              projectMap.getOrDefault(e.getProjectId().toString(), e.getProjectId().toString()),
-              e.getEntryDate().format(dateFmt),
-              String.valueOf(e.getHours()),
-              e.getNotes() != null ? e.getNotes() : "",
-              e.getStatus().name(),
-              e.getRejectionReason() != null ? e.getRejectionReason() : ""
-            });
-      }
-      tableSections.add(
-          new PdfTableSection(
-              "Imputaciones",
-              new String[] {
-                "Empleado",
-                "Nro empleado",
-                "Proyecto",
-                "Fecha",
-                "Horas",
-                "Notas",
-                "Estado",
-                "Motivo"
-              },
-              new float[] {0.16f, 0.10f, 0.20f, 0.10f, 0.07f, 0.17f, 0.10f, 0.10f},
-              rows));
+    if (isSectionEnabled(sections, ENTRIES)) {
+      tableSections.add(entriesSection(usersById, projectsById, from, to));
     }
-
-    if (isSectionEnabled(sections, "usuarios")) {
-      List<String[]> rows =
-          userRepository.findAll().stream()
-              .map(user ->
-                  new String[] {
-                    user.getEmployeeNumber(),
-                    user.getFullName(),
-                    user.getEmail(),
-                    user.getSystemRole().name(),
-                    user.isActive() ? "Activo" : "Inactivo"
-                  })
-              .toList();
-      tableSections.add(
-          new PdfTableSection(
-              "Usuarios",
-              new String[] {"Nro empleado", "Nombre", "Email", "Rol", "Estado"},
-              new float[] {0.14f, 0.24f, 0.32f, 0.12f, 0.18f},
-              rows));
+    if (isSectionEnabled(sections, USERS)) {
+      tableSections.add(usersSection(lookups.users()));
     }
-
-    if (isSectionEnabled(sections, "proyectos")) {
-      List<String[]> rows =
-          projectRepository.findAll().stream()
-              .map(p ->
-                  new String[] {
-                    p.getCode(),
-                    p.getName(),
-                    p.getDescription() != null ? p.getDescription() : "",
-                    p.getWeeklyTargetHoursOverride() != null
-                        ? String.valueOf(p.getWeeklyTargetHoursOverride())
-                        : "0.0",
-                    p.isActive() ? "Activo" : "Inactivo"
-                  })
-              .toList();
-      tableSections.add(
-          new PdfTableSection(
-              "Proyectos",
-              new String[] {"Codigo", "Nombre", "Descripcion", "Horas sem. override", "Estado"},
-              new float[] {0.12f, 0.22f, 0.36f, 0.16f, 0.14f},
-              rows));
+    if (isSectionEnabled(sections, PROJECTS)) {
+      tableSections.add(projectsSection(lookups.projects()));
     }
-
-    if (isSectionEnabled(sections, "auditoria")) {
-      List<AuditEvent> events =
-          auditEventRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(
-              from.atStartOfDay().atOffset(java.time.ZoneOffset.UTC),
-              to.plusDays(1).atStartOfDay().atOffset(java.time.ZoneOffset.UTC));
-      List<String[]> rows = new ArrayList<>();
-      for (AuditEvent e : events) {
-        rows.add(
-            new String[] {
-              e.getCreatedAt().format(dtFmt),
-              e.getEventType(),
-              e.getUserId() != null ? e.getUserId().toString() : "",
-              e.getEmployeeNumber() != null ? e.getEmployeeNumber() : "",
-              e.getTargetId() != null ? e.getTargetType() + ":" + e.getTargetId() : "",
-              e.getOldValue() != null ? e.getOldValue() : "",
-              e.getNewValue() != null ? e.getNewValue() : "",
-              e.getIpAddress() != null ? e.getIpAddress() : "",
-              e.getDescription() != null ? e.getDescription() : ""
-            });
-      }
-      tableSections.add(
-          new PdfTableSection(
-              "Auditoria",
-              new String[] {
-                "Fecha",
-                "Tipo",
-                "Usuario",
-                "Nro empleado",
-                "Target",
-                "Valor anterior",
-                "Valor nuevo",
-                "IP",
-                "Descripcion"
-              },
-              new float[] {0.14f, 0.09f, 0.12f, 0.1f, 0.11f, 0.12f, 0.12f, 0.08f, 0.12f},
-              rows));
+    if (isSectionEnabled(sections, AUDIT)) {
+      tableSections.add(auditSection(from, to));
     }
 
     try (PDDocument document = new PDDocument();
@@ -353,6 +159,218 @@ public class ReportApplicationService {
       logExport(from, to, "pdf", requesterId, ipAddress);
       return out.toByteArray();
     }
+  }
+
+  private ReportLookups loadLookups() {
+    return new ReportLookups(userRepository.findAll(), projectRepository.findAll());
+  }
+
+  private void writeEntriesSheet(
+      Workbook workbook,
+      CellStyle headerStyle,
+      Map<UUID, User> usersById,
+      Map<UUID, Project> projectsById,
+      LocalDate from,
+      LocalDate to) {
+    Sheet sheet = workbook.createSheet("Imputaciones");
+    String[] headers = {
+      "Empleado", "N° Empleado", "Proyecto", "Fecha", "Horas", "Notas", "Estado", "Motivo rechazo"
+    };
+    createHeaderRow(sheet, headers, headerStyle);
+    int rowIdx = 1;
+    for (TimeEntry entry : findEntries(from, to)) {
+      String[] user = userCells(usersById.get(entry.getUserId()), entry.getUserId());
+      Row row = sheet.createRow(rowIdx++);
+      row.createCell(0).setCellValue(user[0]);
+      row.createCell(1).setCellValue(user[1]);
+      row.createCell(2)
+          .setCellValue(projectLabel(projectsById.get(entry.getProjectId()), entry.getProjectId()));
+      row.createCell(3).setCellValue(entry.getEntryDate().format(DATE));
+      row.createCell(4).setCellValue(entry.getHours().doubleValue());
+      row.createCell(5).setCellValue(nullToEmpty(entry.getNotes()));
+      row.createCell(6).setCellValue(entry.getStatus().name());
+      row.createCell(7).setCellValue(nullToEmpty(entry.getRejectionReason()));
+    }
+    autoSizeColumns(sheet, headers.length);
+  }
+
+  private void writeUsersSheet(Workbook workbook, CellStyle headerStyle, List<User> users) {
+    Sheet sheet = workbook.createSheet("Usuarios");
+    String[] headers = {"N° Empleado", "Nombre", "Email", "Rol", "Estado"};
+    createHeaderRow(sheet, headers, headerStyle);
+    int rowIdx = 1;
+    for (User user : users) {
+      Row row = sheet.createRow(rowIdx++);
+      row.createCell(0).setCellValue(user.getEmployeeNumber());
+      row.createCell(1).setCellValue(user.getFullName());
+      row.createCell(2).setCellValue(user.getEmail());
+      row.createCell(3).setCellValue(user.getSystemRole().name());
+      row.createCell(4).setCellValue(activeLabel(user.isActive()));
+    }
+    autoSizeColumns(sheet, headers.length);
+  }
+
+  private void writeProjectsSheet(
+      Workbook workbook, CellStyle headerStyle, List<Project> projects) {
+    Sheet sheet = workbook.createSheet("Proyectos");
+    String[] headers = {"Codigo", "Nombre", "Descripcion", "Horas Sem. Override", "Estado"};
+    createHeaderRow(sheet, headers, headerStyle);
+    int rowIdx = 1;
+    for (Project project : projects) {
+      Row row = sheet.createRow(rowIdx++);
+      row.createCell(0).setCellValue(project.getCode());
+      row.createCell(1).setCellValue(project.getName());
+      row.createCell(2).setCellValue(nullToEmpty(project.getDescription()));
+      row.createCell(3)
+          .setCellValue(
+              project.getWeeklyTargetHoursOverride() != null
+                  ? project.getWeeklyTargetHoursOverride().doubleValue()
+                  : 0.0);
+      row.createCell(4).setCellValue(activeLabel(project.isActive()));
+    }
+    autoSizeColumns(sheet, headers.length);
+  }
+
+  private void writeAuditSheet(
+      Workbook workbook, CellStyle headerStyle, LocalDate from, LocalDate to) {
+    Sheet sheet = workbook.createSheet("Auditoria");
+    String[] headers = {
+      "Fecha",
+      "Tipo Evento",
+      "Usuario",
+      "N° Empleado",
+      "Target",
+      "Valor Anterior",
+      "Valor Nuevo",
+      "IP",
+      "Descripcion"
+    };
+    createHeaderRow(sheet, headers, headerStyle);
+    int rowIdx = 1;
+    for (AuditEvent event : findAuditEvents(from, to)) {
+      Row row = sheet.createRow(rowIdx++);
+      row.createCell(0).setCellValue(event.getCreatedAt().format(DATE_TIME));
+      row.createCell(1).setCellValue(event.getEventType());
+      row.createCell(2).setCellValue(nullToEmpty(event.getUserId()));
+      row.createCell(3).setCellValue(nullToEmpty(event.getEmployeeNumber()));
+      row.createCell(4)
+          .setCellValue(
+              event.getTargetId() != null ? event.getTargetType() + ":" + event.getTargetId() : "");
+      row.createCell(5).setCellValue(nullToEmpty(event.getOldValue()));
+      row.createCell(6).setCellValue(nullToEmpty(event.getNewValue()));
+      row.createCell(7).setCellValue(nullToEmpty(event.getIpAddress()));
+      row.createCell(8).setCellValue(nullToEmpty(event.getDescription()));
+    }
+    autoSizeColumns(sheet, headers.length);
+  }
+
+  private PdfTableSection entriesSection(
+      Map<UUID, User> usersById, Map<UUID, Project> projectsById, LocalDate from, LocalDate to) {
+    List<String[]> rows = new ArrayList<>();
+    for (TimeEntry entry : findEntries(from, to)) {
+      String[] user = userCells(usersById.get(entry.getUserId()), entry.getUserId());
+      rows.add(
+          new String[] {
+            user[0],
+            user[1],
+            projectLabel(projectsById.get(entry.getProjectId()), entry.getProjectId()),
+            entry.getEntryDate().format(DATE),
+            String.valueOf(entry.getHours()),
+            nullToEmpty(entry.getNotes()),
+            entry.getStatus().name(),
+            nullToEmpty(entry.getRejectionReason())
+          });
+    }
+    return new PdfTableSection(
+        "Imputaciones",
+        new String[] {
+          "Empleado", "Nro empleado", "Proyecto", "Fecha", "Horas", "Notas", "Estado", "Motivo"
+        },
+        new float[] {0.16f, 0.10f, 0.20f, 0.10f, 0.07f, 0.17f, 0.10f, 0.10f},
+        rows);
+  }
+
+  private PdfTableSection usersSection(List<User> users) {
+    List<String[]> rows =
+        users.stream()
+            .map(user ->
+                new String[] {
+                  user.getEmployeeNumber(),
+                  user.getFullName(),
+                  user.getEmail(),
+                  user.getSystemRole().name(),
+                  activeLabel(user.isActive())
+                })
+            .toList();
+    return new PdfTableSection(
+        "Usuarios",
+        new String[] {"Nro empleado", "Nombre", "Email", "Rol", "Estado"},
+        new float[] {0.14f, 0.24f, 0.32f, 0.12f, 0.18f},
+        rows);
+  }
+
+  private PdfTableSection projectsSection(List<Project> projects) {
+    List<String[]> rows =
+        projects.stream()
+            .map(project ->
+                new String[] {
+                  project.getCode(),
+                  project.getName(),
+                  nullToEmpty(project.getDescription()),
+                  project.getWeeklyTargetHoursOverride() != null
+                      ? String.valueOf(project.getWeeklyTargetHoursOverride())
+                      : "0.0",
+                  activeLabel(project.isActive())
+                })
+            .toList();
+    return new PdfTableSection(
+        "Proyectos",
+        new String[] {"Codigo", "Nombre", "Descripcion", "Horas sem. override", "Estado"},
+        new float[] {0.12f, 0.22f, 0.36f, 0.16f, 0.14f},
+        rows);
+  }
+
+  private PdfTableSection auditSection(LocalDate from, LocalDate to) {
+    List<String[]> rows = new ArrayList<>();
+    for (AuditEvent event : findAuditEvents(from, to)) {
+      rows.add(
+          new String[] {
+            event.getCreatedAt().format(DATE_TIME),
+            event.getEventType(),
+            nullToEmpty(event.getUserId()),
+            nullToEmpty(event.getEmployeeNumber()),
+            event.getTargetId() != null ? event.getTargetType() + ":" + event.getTargetId() : "",
+            nullToEmpty(event.getOldValue()),
+            nullToEmpty(event.getNewValue()),
+            nullToEmpty(event.getIpAddress()),
+            nullToEmpty(event.getDescription())
+          });
+    }
+    return new PdfTableSection(
+        "Auditoria",
+        new String[] {
+          "Fecha",
+          "Tipo",
+          "Usuario",
+          "Nro empleado",
+          "Target",
+          "Valor anterior",
+          "Valor nuevo",
+          "IP",
+          "Descripcion"
+        },
+        new float[] {0.14f, 0.09f, 0.12f, 0.1f, 0.11f, 0.12f, 0.12f, 0.08f, 0.12f},
+        rows);
+  }
+
+  private List<TimeEntry> findEntries(LocalDate from, LocalDate to) {
+    return timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(from, to);
+  }
+
+  private List<AuditEvent> findAuditEvents(LocalDate from, LocalDate to) {
+    return auditEventRepository.findByCreatedAtBetweenOrderByCreatedAtDesc(
+        from.atStartOfDay().atOffset(ZoneOffset.UTC),
+        to.plusDays(1).atStartOfDay().atOffset(ZoneOffset.UTC));
   }
 
   private void logExport(
@@ -380,14 +398,14 @@ public class ReportApplicationService {
   private void createHeaderRow(Sheet sheet, String[] headers, CellStyle style) {
     Row row = sheet.createRow(0);
     for (int i = 0; i < headers.length; i++) {
-      Cell cell = row.createCell(i);
+      org.apache.poi.ss.usermodel.Cell cell = row.createCell(i);
       cell.setCellValue(headers[i]);
       cell.setCellStyle(style);
     }
   }
 
   private boolean isSectionEnabled(Map<String, Boolean> sections, String key) {
-    boolean defaultEnabled = !"auditoria".equals(key);
+    boolean defaultEnabled = !AUDIT.equals(key);
     if (sections == null) {
       return defaultEnabled;
     }
@@ -396,323 +414,10 @@ public class ReportApplicationService {
   }
 
   private void autoSizeColumns(Sheet sheet, int count) {
-    for (int i = 0; i < count; i++) sheet.autoSizeColumn(i);
-  }
-
-  private record PdfTableSection(
-      String title, String[] headers, float[] widthRatios, List<String[]> rows) {}
-
-  private static final class PdfPainter implements AutoCloseable {
-    private static final PDRectangle PAGE_SIZE = PDRectangle.A4;
-    private static final float MARGIN = 36f;
-    private static final float BOTTOM = 30f;
-    private static final float FONT_SIZE = 8.4f;
-    private static final float HEADER_FONT = 9.1f;
-    private static final float TITLE_FONT = 17f;
-    private static final float SUBTITLE_FONT = 10.5f;
-    private static final float LEADING = 11f;
-    private static final float CELL_PADDING = 3.8f;
-
-    private static final Color BRAND = new Color(11, 88, 151);
-    private static final Color HEADER_BG = new Color(225, 239, 252);
-    private static final Color ROW_ALT_BG = new Color(246, 250, 255);
-    private static final Color BORDER = new Color(190, 206, 227);
-    private static final Color MUTED = new Color(88, 103, 123);
-
-    private final PDDocument document;
-    private final LocalDate from;
-    private final LocalDate to;
-    private final DateTimeFormatter dateFmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private final PDType1Font regularFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
-    private final PDType1Font boldFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
-    private final PDType1Font italicFont =
-        new PDType1Font(Standard14Fonts.FontName.HELVETICA_OBLIQUE);
-    private PDPage page;
-    private PDPageContentStream stream;
-    private float y;
-    private int pageNumber;
-
-    private PdfPainter(PDDocument document, LocalDate from, LocalDate to) {
-      this.document = document;
-      this.from = from;
-      this.to = to;
-    }
-
-    private void openFirstPage() throws IOException {
-      newPage();
-      drawTitleBlock();
-    }
-
-    @Override
-    public void close() {
-      if (stream != null) {
-        try {
-          stream.close();
-        } catch (IOException e) {
-          log.warn("No se pudo cerrar el flujo del PDF", e);
-        }
-      }
-    }
-
-    private void newPage() throws IOException {
-      if (stream != null) {
-        stream.close();
-      }
-      page = new PDPage(PAGE_SIZE);
-      document.addPage(page);
-      stream = new PDPageContentStream(document, page);
-      y = page.getMediaBox().getHeight() - MARGIN;
-      pageNumber++;
-      drawPageFooter();
-    }
-
-    private void ensureSpace(float heightNeeded) throws IOException {
-      if (y - heightNeeded < BOTTOM) {
-        newPage();
-      }
-    }
-
-    private void drawTitleBlock() throws IOException {
-      fillRect(MARGIN, y - 18f, contentWidth(), 1.7f, BRAND);
-      y -= 32f;
-      drawText("Informe de plataforma", MARGIN, y, boldFont, TITLE_FONT, BRAND);
-      y -= 17f;
-      drawText(
-          "Periodo: " + from.format(dateFmt) + " - " + to.format(dateFmt),
-          MARGIN,
-          y,
-          regularFont,
-          SUBTITLE_FONT,
-          Color.DARK_GRAY);
-      y -= 13f;
-      drawText("Generado automáticamente desde Imputeitor.", MARGIN, y, italicFont, 8.5f, MUTED);
-      y -= 16f;
-      fillRect(MARGIN, y - 2f, contentWidth(), 0.8f, BORDER);
-      y -= 12f;
-    }
-
-    private void drawPageFooter() throws IOException {
-      drawText(
-          "Pagina " + pageNumber,
-          page.getMediaBox().getWidth() - MARGIN - 45f,
-          18f,
-          regularFont,
-          8f,
-          MUTED);
-    }
-
-    private void drawSectionTitle(String title) throws IOException {
-      ensureSpace(26f);
-      fillRect(MARGIN, y - 14f, contentWidth(), 14f, HEADER_BG);
-      drawText(title, MARGIN + 6f, y - 10f, boldFont, HEADER_FONT, BRAND);
-      y -= 20f;
-    }
-
-    private void drawMutedText(String text) throws IOException {
-      ensureSpace(16f);
-      drawText(text, MARGIN, y, italicFont, 9f, MUTED);
-      y -= 13f;
-    }
-
-    private void addSpace(float space) {
-      y -= space;
-    }
-
-    private void drawTable(PdfTableSection section) throws IOException {
-      String[] headers = section.headers();
-      float[] widths = computeColumnWidths(section.widthRatios());
-      List<String[]> rows =
-          section.rows().isEmpty()
-              ? List.<String[]>of(new String[] {"Sin datos para el periodo seleccionado"})
-              : section.rows();
-
-      drawHeaderRow(headers, widths);
-
-      boolean striped = false;
-      for (String[] row : rows) {
-        String[] normalized = normalizeRow(row, headers.length);
-        List<List<String>> wrapped = wrapRow(normalized, widths);
-        float rowHeight = rowHeight(wrapped);
-
-        if (y - rowHeight < BOTTOM) {
-          newPage();
-          drawSectionTitle(section.title() + " (cont.)");
-          drawHeaderRow(headers, widths);
-        }
-
-        float x = MARGIN;
-        if (striped) {
-          fillRect(x, y - rowHeight, contentWidth(), rowHeight, ROW_ALT_BG);
-        }
-
-        for (int i = 0; i < headers.length; i++) {
-          drawCellBorder(x, y, widths[i], rowHeight);
-          drawWrappedCellText(wrapped.get(i), x, y, widths[i]);
-          x += widths[i];
-        }
-        y -= rowHeight;
-        striped = !striped;
-      }
-    }
-
-    private void drawHeaderRow(String[] headers, float[] widths) throws IOException {
-      float rowHeight = 15f;
-      ensureSpace(rowHeight + 1f);
-      fillRect(MARGIN, y - rowHeight, contentWidth(), rowHeight, HEADER_BG);
-      float x = MARGIN;
-      for (int i = 0; i < headers.length; i++) {
-        drawCellBorder(x, y, widths[i], rowHeight);
-        drawText(headers[i], x + CELL_PADDING, y - 10f, boldFont, 8.4f, Color.DARK_GRAY);
-        x += widths[i];
-      }
-      y -= rowHeight;
-    }
-
-    private String[] normalizeRow(String[] row, int expectedColumns) {
-      if (row.length == expectedColumns) {
-        return row;
-      }
-      String[] normalized = new String[expectedColumns];
-      for (int i = 0; i < expectedColumns; i++) {
-        normalized[i] = i < row.length ? row[i] : "";
-      }
-      return normalized;
-    }
-
-    private List<List<String>> wrapRow(String[] row, float[] widths) throws IOException {
-      List<List<String>> wrapped = new ArrayList<>();
-      for (int i = 0; i < widths.length; i++) {
-        float maxWidth = Math.max(10f, widths[i] - (CELL_PADDING * 2));
-        wrapped.add(wrapText(row[i], maxWidth, regularFont, FONT_SIZE));
-      }
-      return wrapped;
-    }
-
-    private float rowHeight(List<List<String>> wrappedRow) {
-      int maxLines = wrappedRow.stream().mapToInt(List::size).max().orElse(1);
-      return Math.max(14f, (maxLines * LEADING) + (CELL_PADDING * 2));
-    }
-
-    private void drawWrappedCellText(List<String> lines, float x, float rowTopY, float width)
-        throws IOException {
-      float textY = rowTopY - CELL_PADDING - FONT_SIZE;
-      for (String line : lines) {
-        drawText(line, x + CELL_PADDING, textY, regularFont, FONT_SIZE, Color.BLACK);
-        textY -= LEADING;
-        if (textY < BOTTOM) {
-          break;
-        }
-      }
-    }
-
-    private List<String> wrapText(String value, float maxWidth, PDType1Font font, float fontSize)
-        throws IOException {
-      String safe = value == null ? "" : value.replace("\n", " ").replace("\r", " ").trim();
-      if (safe.isEmpty()) {
-        return List.of("");
-      }
-
-      List<String> lines = new ArrayList<>();
-      StringBuilder current = new StringBuilder();
-      for (String word : safe.split("\\s+")) {
-        String candidate = current.isEmpty() ? word : current + " " + word;
-        if (textWidth(candidate, font, fontSize) <= maxWidth) {
-          current.setLength(0);
-          current.append(candidate);
-        } else {
-          if (!current.isEmpty()) {
-            lines.add(current.toString());
-          }
-          current.setLength(0);
-          if (textWidth(word, font, fontSize) <= maxWidth) {
-            current.append(word);
-          } else {
-            lines.addAll(splitLongWord(word, maxWidth, font, fontSize));
-          }
-        }
-      }
-      if (!current.isEmpty()) {
-        lines.add(current.toString());
-      }
-      return lines;
-    }
-
-    private List<String> splitLongWord(
-        String word, float maxWidth, PDType1Font font, float fontSize) throws IOException {
-      List<String> chunks = new ArrayList<>();
-      StringBuilder chunk = new StringBuilder();
-      for (char ch : word.toCharArray()) {
-        String candidate = chunk.toString() + ch;
-        if (textWidth(candidate, font, fontSize) <= maxWidth) {
-          chunk.append(ch);
-        } else {
-          if (!chunk.isEmpty()) {
-            chunks.add(chunk.toString());
-          }
-          chunk.setLength(0);
-          chunk.append(ch);
-        }
-      }
-      if (!chunk.isEmpty()) {
-        chunks.add(chunk.toString());
-      }
-      return chunks;
-    }
-
-    private float[] computeColumnWidths(float[] ratios) {
-      float width = contentWidth();
-      float total = 0f;
-      for (float ratio : ratios) {
-        total += ratio;
-      }
-      float[] result = new float[ratios.length];
-      for (int i = 0; i < ratios.length; i++) {
-        result[i] = width * (ratios[i] / total);
-      }
-      return result;
-    }
-
-    private float contentWidth() {
-      return page.getMediaBox().getWidth() - (MARGIN * 2);
-    }
-
-    private float textWidth(String text, PDType1Font font, float fontSize) throws IOException {
-      return (font.getStringWidth(text) / 1000f) * fontSize;
-    }
-
-    private void drawCellBorder(float x, float topY, float width, float height) throws IOException {
-      stream.setStrokingColor(BORDER);
-      stream.addRect(x, topY - height, width, height);
-      stream.stroke();
-    }
-
-    private void fillRect(float x, float y, float width, float height, Color color)
-        throws IOException {
-      stream.setNonStrokingColor(color);
-      stream.addRect(x, y, width, height);
-      stream.fill();
-    }
-
-    private void drawText(String text, float x, float y, PDType1Font font, float size, Color color)
-        throws IOException {
-      stream.beginText();
-      stream.setFont(font, size);
-      stream.setNonStrokingColor(color);
-      stream.newLineAtOffset(x, y);
-      stream.showText(sanitize(text));
-      stream.endText();
-    }
-
-    private String sanitize(String text) {
-      if (text == null || text.isBlank()) {
-        return "";
-      }
-      return text.replace('\u2013', '-')
-          .replace('\u2014', '-')
-          .replace("\u2026", "...")
-          .replace('\t', ' ')
-          .replace('\n', ' ')
-          .replace('\r', ' ');
+    for (int i = 0; i < count; i++) {
+      sheet.autoSizeColumn(i);
     }
   }
+
+  private record ReportLookups(List<User> users, List<Project> projects) {}
 }

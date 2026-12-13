@@ -63,6 +63,10 @@ public class TimeTrackingApplicationService {
   private final AuditApplicationService auditApplicationService;
   private final TimeEntryMapper timeEntryMapper;
 
+  private static String snapshot(TimeEntry entry) {
+    return entry.getStatus() + " " + entry.getHours() + "h - " + entry.getEntryDate();
+  }
+
   public List<TimeEntryDto> getMyEntries(UUID userId, LocalDate from, LocalDate to) {
     return timeEntryRepository
         .findByUserIdAndEntryDateBetweenOrderByEntryDateDesc(userId, from, to)
@@ -114,20 +118,11 @@ public class TimeTrackingApplicationService {
         .sorted()
         .forEach(date -> timeEntryRepository.lockDailyTotal(userId + ":" + date));
 
-    dailyTotals.forEach((date, total) -> {
-      BigDecimal existing = timeEntryRepository.sumHoursByUserAndDate(userId, date);
-      BigDecimal totalWithExisting = existing.add(total);
-      if (totalWithExisting.compareTo(config.getDailyMaxHours()) > 0) {
-        throw new IllegalArgumentException(
-            "El "
-                + date
-                + " supera el maximo diario de "
-                + config.getDailyMaxHours()
-                + "h (total: "
-                + totalWithExisting
-                + "h)");
-      }
-    });
+    dailyTotals.forEach((date, total) ->
+        requireWithinDailyLimit(
+            date,
+            timeEntryRepository.sumHoursByUserAndDate(userId, date).add(total),
+            config.getDailyMaxHours()));
 
     List<TimeEntryDto> saved = new ArrayList<>();
     for (EntryLine line : request.entries()) {
@@ -209,16 +204,12 @@ public class TimeTrackingApplicationService {
   @Transactional
   public TimeEntryDto updateEntry(
       UUID entryId, UpdateTimeEntryRequest req, UUID requesterId, boolean isAdmin, String ip) {
-    TimeEntry entry =
-        timeEntryRepository
-            .findByIdForUpdate(entryId)
-            .orElseThrow(() -> new EntityNotFoundException(ENTRY_NOT_FOUND));
+    TimeEntry entry = requireEntry(entryId);
 
     requireCanModify(entry, requesterId, isAdmin);
 
-    if (isAdmin && (req.getReason() == null || req.getReason().isBlank())) {
-      throw new IllegalArgumentException("El motivo es obligatorio para modificar imputaciones");
-    }
+    requireReasonForAdmin(
+        isAdmin, req.getReason(), "El motivo es obligatorio para modificar imputaciones");
 
     WeeklyTargetConfig config = getConfig();
     BigDecimal newHours = req.getHours() != null ? req.getHours() : entry.getHours();
@@ -227,7 +218,7 @@ public class TimeTrackingApplicationService {
 
     validateUpdate(entry, newHours, newDate, newProjectId, config);
 
-    String oldValue = entry.getStatus() + " " + entry.getHours() + "h - " + entry.getEntryDate();
+    String oldValue = snapshot(entry);
     entry.update(newHours, req.getNotes() != null ? req.getNotes() : entry.getNotes(), requesterId);
     entry.updateProject(newProjectId);
     entry.updateDate(newDate);
@@ -245,7 +236,7 @@ public class TimeTrackingApplicationService {
             .targetId(entryId.toString())
             .targetType(ENTITY_NAME)
             .oldValue(oldValue)
-            .newValue(entry.getStatus() + " " + entry.getHours() + "h - " + entry.getEntryDate())
+            .newValue(snapshot(entry))
             .ipAddress(ip)
             .description(
                 isAdmin ? "Editado por admin: " + req.getReason() : "Editado por el empleado")
@@ -257,18 +248,13 @@ public class TimeTrackingApplicationService {
   @Transactional
   public void deleteEntry(
       UUID entryId, UUID requesterId, boolean isAdmin, String reason, String ip) {
-    TimeEntry entry =
-        timeEntryRepository
-            .findByIdForUpdate(entryId)
-            .orElseThrow(() -> new EntityNotFoundException(ENTRY_NOT_FOUND));
+    TimeEntry entry = requireEntry(entryId);
 
     requireCanModify(entry, requesterId, isAdmin);
 
-    if (isAdmin && (reason == null || reason.isBlank())) {
-      throw new IllegalArgumentException("El motivo es obligatorio para eliminar imputaciones");
-    }
+    requireReasonForAdmin(isAdmin, reason, "El motivo es obligatorio para eliminar imputaciones");
 
-    String oldValue = entry.getStatus() + " " + entry.getHours() + "h - " + entry.getEntryDate();
+    String oldValue = snapshot(entry);
     timeEntryRepository.delete(entry);
 
     auditApplicationService.log(
@@ -290,9 +276,7 @@ public class TimeTrackingApplicationService {
       Map<UUID, Project> projects,
       Set<ProjectDateKey> batchKeys) {
     requirePositiveHours(line.getHours());
-    if (line.getHours().compareTo(config.getDailyMaxHours()) > 0) {
-      throw new IllegalArgumentException(DAILY_LIMIT_PREFIX + config.getDailyMaxHours() + "h");
-    }
+    requireDailyMax(line.getHours(), config);
     requireNotFutureDate(line.getEntryDate());
     Project project = loadProject(line.getProjectId(), projects);
     if (!project.isActive()) {
@@ -315,23 +299,12 @@ public class TimeTrackingApplicationService {
       UUID projectId,
       WeeklyTargetConfig config) {
     requirePositiveHours(hours);
-    if (hours.compareTo(config.getDailyMaxHours()) > 0) {
-      throw new IllegalArgumentException(DAILY_LIMIT_PREFIX + config.getDailyMaxHours() + "h");
-    }
+    requireDailyMax(hours, config);
     lockDailyEntry(entry.getUserId(), entry.getEntryDate(), entryDate);
     BigDecimal existing =
         timeEntryRepository.sumHoursByUserAndDateExcluding(
             entry.getUserId(), entryDate, entry.getId());
-    if (existing.add(hours).compareTo(config.getDailyMaxHours()) > 0) {
-      throw new IllegalArgumentException(
-          "El "
-              + entryDate
-              + " supera el maximo diario de "
-              + config.getDailyMaxHours()
-              + "h (total: "
-              + existing.add(hours)
-              + "h)");
-    }
+    requireWithinDailyLimit(entryDate, existing.add(hours), config.getDailyMaxHours());
     requireNotFutureDate(entryDate);
     Project project = loadProject(projectId, new HashMap<>());
     if (!projectId.equals(entry.getProjectId()) && !project.isActive()) {
@@ -361,6 +334,31 @@ public class TimeTrackingApplicationService {
   private void requireNotFutureDate(LocalDate entryDate) {
     if (entryDate == null || entryDate.isAfter(LocalDate.now())) {
       throw new IllegalArgumentException(FUTURE_DATE);
+    }
+  }
+
+  private void requireDailyMax(BigDecimal hours, WeeklyTargetConfig config) {
+    if (hours.compareTo(config.getDailyMaxHours()) > 0) {
+      throw new IllegalArgumentException(DAILY_LIMIT_PREFIX + config.getDailyMaxHours() + "h");
+    }
+  }
+
+  private void requireWithinDailyLimit(LocalDate date, BigDecimal total, BigDecimal max) {
+    if (total.compareTo(max) > 0) {
+      throw new IllegalArgumentException(
+          "El " + date + " supera el maximo diario de " + max + "h (total: " + total + "h)");
+    }
+  }
+
+  private TimeEntry requireEntry(UUID entryId) {
+    return timeEntryRepository
+        .findByIdForUpdate(entryId)
+        .orElseThrow(() -> new EntityNotFoundException(ENTRY_NOT_FOUND));
+  }
+
+  private void requireReasonForAdmin(boolean isAdmin, String reason, String message) {
+    if (isAdmin && (reason == null || reason.isBlank())) {
+      throw new IllegalArgumentException(message);
     }
   }
 
