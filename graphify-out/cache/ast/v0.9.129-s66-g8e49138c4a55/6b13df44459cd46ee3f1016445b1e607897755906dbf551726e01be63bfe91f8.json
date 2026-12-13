@@ -1,0 +1,527 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_java",
+      "label": "UserTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest",
+      "label": "UserTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L13",
+      "metadata": {
+        "type_path": "UserTest"
+      },
+      "_java_type": {
+        "path": "UserTest",
+        "package": "com.imputar.identity.domain.model",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation",
+      "label": "CompleteActivation",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L15",
+      "metadata": {
+        "type_path": "UserTest.CompleteActivation"
+      },
+      "_java_type": {
+        "path": "UserTest.CompleteActivation",
+        "package": "com.imputar.identity.domain.model",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "nested",
+      "label": "Nested",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/domain/model/UserTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "label": ".shouldSetThePasswordAndFinishTheFirstLogin()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L18",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/domain/model/UserTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname",
+      "label": "GetFullName",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L29",
+      "metadata": {
+        "type_path": "UserTest.GetFullName"
+      },
+      "_java_type": {
+        "path": "UserTest.GetFullName",
+        "package": "com.imputar.identity.domain.model",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstandlastnamewhenbotharepresent",
+      "label": ".shouldReturnFirstAndLastNameWhenBothArePresent()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L32",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstnamewhenlastnameismissing",
+      "label": ".shouldReturnFirstNameWhenLastNameIsMissing()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L39",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnemployeenumberwhenfirstnameismissing",
+      "label": ".shouldReturnEmployeeNumberWhenFirstNameIsMissing()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L46",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_java",
+      "target": "nested",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstandlastnamewhenbotharepresent",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstandlastnamewhenbotharepresent",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstnamewhenlastnameismissing",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstnamewhenlastnameismissing",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnemployeenumberwhenfirstnameismissing",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnemployeenumberwhenfirstnameismissing",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L20",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "completeActivation",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L22",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L24",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L24",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "getPasswordHash",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L24",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L25",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L25",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_completeactivation_shouldsetthepasswordandfinishthefirstlogin",
+      "callee": "isFirstLogin",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L25",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstandlastnamewhenbotharepresent",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L34",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstandlastnamewhenbotharepresent",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstandlastnamewhenbotharepresent",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstandlastnamewhenbotharepresent",
+      "callee": "getFullName",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L36",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstnamewhenlastnameismissing",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstnamewhenlastnameismissing",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L43",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstnamewhenlastnameismissing",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L43",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnfirstnamewhenlastnameismissing",
+      "callee": "getFullName",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L43",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnemployeenumberwhenfirstnameismissing",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnemployeenumberwhenfirstnameismissing",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnemployeenumberwhenfirstnameismissing",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_domain_model_usertest_usertest_getfullname_shouldreturnemployeenumberwhenfirstnameismissing",
+      "callee": "getFullName",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java",
+      "source_location": "L50",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    }
+  ]
+}

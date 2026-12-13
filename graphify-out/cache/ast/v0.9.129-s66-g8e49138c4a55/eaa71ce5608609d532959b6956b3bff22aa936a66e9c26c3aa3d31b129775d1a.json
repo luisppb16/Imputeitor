@@ -1,0 +1,1477 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "label": "AuthController.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "label": "AuthController",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L31",
+      "metadata": {
+        "type_path": "AuthController"
+      },
+      "_java_type": {
+        "path": "AuthController",
+        "package": "com.imputar.identity.infrastructure.web",
+        "imports": [
+          "com.imputar.identity.application.AccountActivationService",
+          "com.imputar.identity.application.AuthApplicationService",
+          "com.imputar.identity.application.dto.ActivateAccountRequest",
+          "com.imputar.identity.application.dto.ChangePasswordRequest",
+          "com.imputar.identity.application.dto.ForgotPasswordRequest",
+          "com.imputar.identity.application.dto.LoginRequest",
+          "com.imputar.identity.application.dto.LoginResponse",
+          "com.imputar.identity.application.dto.ResendActivationRequest",
+          "com.imputar.identity.application.dto.ResetPasswordRequest",
+          "com.imputar.identity.application.dto.UserDto",
+          "com.imputar.shared.infrastructure.security.AppUserDetails",
+          "com.imputar.shared.infrastructure.web.ApiResponse",
+          "jakarta.servlet.http.HttpServletRequest",
+          "jakarta.validation.Valid",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.http.ResponseEntity",
+          "org.springframework.security.core.annotation.AuthenticationPrincipal",
+          "org.springframework.web.bind.annotation.GetMapping",
+          "org.springframework.web.bind.annotation.PostMapping",
+          "org.springframework.web.bind.annotation.RequestBody",
+          "org.springframework.web.bind.annotation.RequestMapping",
+          "org.springframework.web.bind.annotation.RestController"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "restcontroller",
+      "label": "RestController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "requestmapping",
+      "label": "RequestMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "authapplicationservice",
+      "label": "AuthApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "accountactivationservice",
+      "label": "AccountActivationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "label": ".getMe()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L38",
+      "metadata": {
+        "arity": 1,
+        "signature": "AppUserDetails"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "appuserdetails",
+      "label": "AppUserDetails",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "responseentity",
+      "label": "ResponseEntity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "apiresponse",
+      "label": "ApiResponse",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "userdto",
+      "label": "UserDto",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "getmapping",
+      "label": "GetMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "label": ".login()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "metadata": {
+        "arity": 2,
+        "signature": "LoginRequest,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "loginrequest",
+      "label": "LoginRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "httpservletrequest",
+      "label": "HttpServletRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "loginresponse",
+      "label": "LoginResponse",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "postmapping",
+      "label": "PostMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "label": ".activate()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L49",
+      "metadata": {
+        "arity": 2,
+        "signature": "ActivateAccountRequest,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "activateaccountrequest",
+      "label": "ActivateAccountRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "label": ".resendActivation()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L56",
+      "metadata": {
+        "arity": 2,
+        "signature": "ResendActivationRequest,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "resendactivationrequest",
+      "label": "ResendActivationRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "label": ".forgotPassword()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L64",
+      "metadata": {
+        "arity": 2,
+        "signature": "ForgotPasswordRequest,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "forgotpasswordrequest",
+      "label": "ForgotPasswordRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "label": ".resetPassword()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L72",
+      "metadata": {
+        "arity": 2,
+        "signature": "ResetPasswordRequest,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "resetpasswordrequest",
+      "label": "ResetPasswordRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "label": ".changePassword()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "metadata": {
+        "arity": 3,
+        "signature": "AppUserDetails,ChangePasswordRequest,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "changepasswordrequest",
+      "label": "ChangePasswordRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "label": ".logout()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L88",
+      "metadata": {
+        "arity": 2,
+        "signature": "AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "accountactivationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "authapplicationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "activateaccountrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "changepasswordrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "forgotpasswordrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "loginrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "loginresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "resendactivationrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "resetpasswordrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "userdto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "appuserdetails",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "apiresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "httpservletrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "valid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "responseentity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "authenticationprincipal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "getmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "postmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "requestbody",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "requestmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "restcontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "restcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "requestmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "authapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "accountactivationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "target": "userdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "target": "loginrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "target": "loginresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "target": "activateaccountrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "target": "resendactivationrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "target": "forgotpasswordrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "target": "resetpasswordrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "target": "changepasswordrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L88",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L40",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L40",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "callee": "getMe",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L40",
+      "receiver": "authService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "authService",
+      "receiver_type": "AuthApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_getme",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L40",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L46",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L46",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "callee": "login",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L46",
+      "receiver": "authService",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "authService",
+      "receiver_type": "AuthApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_login",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L46",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "callee": "activate",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L52",
+      "receiver": "accountActivationService",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "accountActivationService",
+      "receiver_type": "AccountActivationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L52",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L53",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_activate",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L53",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "callee": "resend",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L59",
+      "receiver": "accountActivationService",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "accountActivationService",
+      "receiver_type": "AccountActivationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L59",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L60",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resendactivation",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L61",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "callee": "requestPasswordReset",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L67",
+      "receiver": "authService",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "authService",
+      "receiver_type": "AuthApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L67",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L68",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_forgotpassword",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L69",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "callee": "resetPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L75",
+      "receiver": "authService",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "authService",
+      "receiver_type": "AuthApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L75",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L76",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_resetpassword",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L76",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "callee": "changePassword",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L84",
+      "receiver": "authService",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "authService",
+      "receiver_type": "AuthApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L84",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L84",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L85",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_changepassword",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L85",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "callee": "logout",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L91",
+      "receiver": "authService",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "authService",
+      "receiver_type": "AuthApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L91",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L91",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L92",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_infrastructure_web_authcontroller_authcontroller_logout",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "source_location": "L92",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "AuthController",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java",
+      "fields": {
+        "authService": "AuthApplicationService",
+        "accountActivationService": "AccountActivationService"
+      },
+      "type_path": "AuthController",
+      "namespace": ""
+    }
+  ]
+}

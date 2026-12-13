@@ -1,0 +1,3215 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "label": "ApprovalIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "label": "ApprovalIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L35",
+      "metadata": {
+        "type_path": "ApprovalIT"
+      },
+      "_java_type": {
+        "path": "ApprovalIT",
+        "package": "com.imputar.timetracking.infrastructure.web",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.status",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.projects.domain.model.Project",
+          "com.imputar.projects.domain.repository.ProjectRepository",
+          "com.imputar.shared.infrastructure.test.AbstractIntegrationTest",
+          "com.imputar.timetracking.application.dto.BulkApprovalRequest",
+          "com.imputar.timetracking.application.dto.EntryLine",
+          "com.imputar.timetracking.application.dto.SaveEntriesRequest",
+          "com.imputar.timetracking.application.dto.UpdateTimeEntryRequest",
+          "com.imputar.timetracking.domain.model.TimeEntryStatus",
+          "com.imputar.timetracking.domain.repository.TimeEntryRepository",
+          "java.math.BigDecimal",
+          "java.time.LocalDate",
+          "java.util.List",
+          "java.util.UUID",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.beans.factory.annotation.Autowired",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.http.MediaType"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java"
+    },
+    {
+      "id": "projectrepository",
+      "label": "ProjectRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java"
+    },
+    {
+      "id": "timeentryrepository",
+      "label": "TimeEntryRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java"
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L51",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "label": ".shouldApproveAndCloseAnEntry()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L90",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "label": ".shouldRequireReasonWhenRejecting()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L114",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "label": ".shouldDenyOwnerEditingApprovedEntry()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L137",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "label": ".shouldLetAdminEditApprovedEntryWithReason()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L153",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "label": ".shouldLetOwnerEditPendingEntry()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L182",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "label": ".approvalRequest()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L197",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_java_ret": "BulkApprovalRequest",
+      "_callable": true
+    },
+    {
+      "id": "bulkapprovalrequest",
+      "label": "BulkApprovalRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "label": ".approveEntry()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L205",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "patch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "put",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "jsonpath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "status",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "projectrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "abstractintegrationtest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "bulkapprovalrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "entryline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "saveentriesrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "updatetimeentryrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "timeentrystatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "timeentryrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "bigdecimal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "projectrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "timeentryrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L90",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L90",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L114",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L137",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L137",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L153",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L153",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L182",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L182",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L197",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "target": "bulkapprovalrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L197",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L205",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L97",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L121",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L139",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L155",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L211",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "deleteAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L53",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "timeEntryRepository",
+      "receiver_type": "TimeEntryRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "activateAdmin",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L54",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "isEmpty",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L55",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L56",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "login",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "login",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "orElseGet",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findByCode",
+        [
+          "field_type",
+          "projectRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "findByCode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L62",
+      "receiver": "projectRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "projectRepository",
+      "receiver_type": "ProjectRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L65",
+      "receiver": "projectRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "projectRepository",
+      "receiver_type": "ProjectRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "Project",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "EntryLine",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L67",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "setProjectId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L68",
+      "receiver": "line",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "EntryLine"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L68",
+      "receiver": "project",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "project",
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "setEntryDate",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L69",
+      "receiver": "line",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "EntryLine"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L69",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "setHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L70",
+      "receiver": "line",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "EntryLine"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L70",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "setNotes",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L71",
+      "receiver": "line",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "EntryLine"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "SaveEntriesRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L72",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L72",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "getContentAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getResponse",
+        [
+          "call",
+          "andReturn",
+          [
+            "call",
+            "andExpect",
+            [
+              "call",
+              "perform",
+              [
+                "field_type",
+                "mockMvc"
+              ],
+              1
+            ],
+            1
+          ],
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "getResponse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "andReturn",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "andReturn",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L75",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L80",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L81",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L81",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "asString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "path",
+        [
+          "call",
+          "get",
+          [
+            "call",
+            "path",
+            [
+              "call",
+              "path",
+              [
+                "call",
+                "readTree",
+                [
+                  "field_type",
+                  "objectMapper"
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        [
+          "call",
+          "path",
+          [
+            "call",
+            "path",
+            [
+              "call",
+              "readTree",
+              [
+                "field_type",
+                "objectMapper"
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "get",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "path",
+        [
+          "call",
+          "path",
+          [
+            "call",
+            "readTree",
+            [
+              "field_type",
+              "objectMapper"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "path",
+        [
+          "call",
+          "readTree",
+          [
+            "field_type",
+            "objectMapper"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "readTree",
+        [
+          "field_type",
+          "objectMapper"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_setup",
+      "callee": "readTree",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L87",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L92",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "patch",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "patch",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "patch",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "patch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L97",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L99",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L99",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L101",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L101",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "getStatus",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L101",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "orElseThrow",
+        [
+          "call",
+          "findById",
+          [
+            "field_type",
+            "timeEntryRepository"
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L101",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findById",
+        [
+          "field_type",
+          "timeEntryRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "findById",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L101",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "timeEntryRepository",
+      "receiver_type": "TimeEntryRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "fromString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L101",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L104",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L106",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "patch",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L106",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "patch",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L106",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "patch",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "patch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L106",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L109",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L111",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldapproveandcloseanentry",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L111",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L116",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L116",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L118",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "patch",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L118",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "patch",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L118",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "patch",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "patch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L118",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L121",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L122",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L122",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L124",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L124",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L124",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L124",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L126",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "patch",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L126",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "patch",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L126",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "patch",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "patch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L126",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L130",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L132",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L132",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L134",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldrequirereasonwhenrejecting",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L134",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "UpdateTimeEntryRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L141",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "setHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L142",
+      "receiver": "update",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "UpdateTimeEntryRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L142",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L144",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L144",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "put",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "put",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "put",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "put",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L149",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L150",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shoulddenyownereditingapprovedentry",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L150",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "UpdateTimeEntryRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L157",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "setHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L158",
+      "receiver": "update",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "UpdateTimeEntryRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L158",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "setReason",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L159",
+      "receiver": "update",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "UpdateTimeEntryRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L161",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L161",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L161",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "put",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "put",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "put",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "put",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L166",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L167",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L167",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L168",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L168",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "UpdateTimeEntryRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L170",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "setHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L171",
+      "receiver": "withoutReason",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "UpdateTimeEntryRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L173",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L173",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "put",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "put",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "put",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "put",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L178",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L179",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletadmineditapprovedentrywithreason",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L179",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "UpdateTimeEntryRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L184",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "setHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L185",
+      "receiver": "update",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "UpdateTimeEntryRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L185",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L187",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L187",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L187",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "put",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "put",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "put",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "put",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L192",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L193",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L193",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L194",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_shouldletownereditpendingentry",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L194",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "callee": "BulkApprovalRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L198",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "callee": "setEntryIds",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L199",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "BulkApprovalRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L199",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "callee": "fromString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L199",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "callee": "setStatus",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L200",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "BulkApprovalRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "callee": "valueOf",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L200",
+      "receiver": "TimeEntryStatus",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approvalrequest",
+      "callee": "setReason",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L201",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "BulkApprovalRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L206",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L206",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L208",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "patch",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L208",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "patch",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L208",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "patch",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "patch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L208",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L211",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L212",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_approvalit_approvalit_approveentry",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "source_location": "L212",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "ApprovalIT",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java",
+      "fields": {
+        "projectRepository": "ProjectRepository",
+        "timeEntryRepository": "TimeEntryRepository",
+        "project": "Project"
+      },
+      "type_path": "ApprovalIT",
+      "namespace": ""
+    }
+  ]
+}

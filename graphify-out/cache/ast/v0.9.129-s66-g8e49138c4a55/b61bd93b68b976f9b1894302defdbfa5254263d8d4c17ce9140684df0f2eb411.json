@@ -1,0 +1,474 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "label": "UserRepository.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "label": "UserRepository",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L20",
+      "metadata": {
+        "type_path": "UserRepository"
+      },
+      "_java_type": {
+        "path": "UserRepository",
+        "package": "com.imputar.identity.domain.repository",
+        "imports": [
+          "com.imputar.identity.domain.model.User",
+          "java.time.OffsetDateTime",
+          "java.util.List",
+          "java.util.Optional",
+          "java.util.UUID",
+          "org.springframework.data.jpa.repository.JpaRepository",
+          "org.springframework.data.jpa.repository.JpaSpecificationExecutor",
+          "org.springframework.data.jpa.repository.Modifying",
+          "org.springframework.data.jpa.repository.Query",
+          "org.springframework.data.repository.query.Param",
+          "org.springframework.stereotype.Repository"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "jparepository",
+      "label": "JpaRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java"
+    },
+    {
+      "id": "jpaspecificationexecutor",
+      "label": "JpaSpecificationExecutor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "repository",
+      "label": "Repository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemployeenumber",
+      "label": ".findByEmployeeNumber()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L22",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemployeenumberandactivetrue",
+      "label": ".findByEmployeeNumberAndActiveTrue()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L24",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemail",
+      "label": ".findByEmail()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L26",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_existsbyemployeenumber",
+      "label": ".existsByEmployeeNumber()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L28",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_existsbyemail",
+      "label": ".existsByEmail()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L30",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_countbyactivetrueandlastseenatafter",
+      "label": ".countByActiveTrueAndLastSeenAtAfter()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L32",
+      "metadata": {
+        "arity": 1,
+        "signature": "OffsetDateTime"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyactivetrue",
+      "label": ".findByActiveTrue()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L34",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_touchlastseenat",
+      "label": ".touchLastSeenAt()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L36",
+      "metadata": {
+        "arity": 3,
+        "signature": "UUID,OffsetDateTime,OffsetDateTime"
+      },
+      "_callable": true
+    },
+    {
+      "id": "modifying",
+      "label": "Modifying",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java"
+    },
+    {
+      "id": "query",
+      "label": "Query",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "optional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "jparepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "jpaspecificationexecutor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "modifying",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "query",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "param",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "repository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "jparepository",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "jpaspecificationexecutor",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "repository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemployeenumber",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemployeenumber",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemployeenumberandactivetrue",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemployeenumberandactivetrue",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemail",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyemail",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_existsbyemployeenumber",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_existsbyemail",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_countbyactivetrueandlastseenatafter",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyactivetrue",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_findbyactivetrue",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_touchlastseenat",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_touchlastseenat",
+      "target": "modifying",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_userrepository_userrepository_touchlastseenat",
+      "target": "query",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": []
+}

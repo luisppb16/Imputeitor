@@ -1,0 +1,314 @@
+{
+  "nodes": [
+    {
+      "id": "docs_coverage",
+      "label": "Coverage Documentation",
+      "file_type": "document",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_policy",
+      "label": "Coverage Policy",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_ratchet",
+      "label": "Coverage Ratchet Baseline",
+      "file_type": "rationale",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_jacoco_exclusions",
+      "label": "JaCoCo Exclusions",
+      "file_type": "rationale",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_risk_gaps",
+      "label": "Coverage Risk Gaps",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_pit_mutation_testing",
+      "label": "PIT Mutation Testing Next Step",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_timetrackingservice",
+      "label": "TimeTrackingApplicationService Coverage Gap",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_reportapplicationservice",
+      "label": "ReportApplicationService Coverage Gap",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_projectapplicationservice",
+      "label": "ProjectApplicationService Coverage Gap",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_jwttokenprovider",
+      "label": "JwtTokenProvider Coverage",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "docs_coverage_jwtauthfilter",
+      "label": "JwtAuthFilter Coverage",
+      "file_type": "concept",
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_coverage",
+      "target": "docs_coverage_policy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage",
+      "target": "docs_coverage_ratchet",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage",
+      "target": "docs_coverage_jacoco_exclusions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage",
+      "target": "docs_coverage_risk_gaps",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage",
+      "target": "docs_coverage_pit_mutation_testing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_ratchet",
+      "target": "docs_coverage_policy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_jacoco_exclusions",
+      "target": "docs_coverage_policy",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_risk_gaps",
+      "target": "docs_coverage_timetrackingservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_risk_gaps",
+      "target": "docs_coverage_reportapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_risk_gaps",
+      "target": "docs_coverage_projectapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_risk_gaps",
+      "target": "docs_coverage_jwttokenprovider",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_risk_gaps",
+      "target": "docs_coverage_jwtauthfilter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_timetrackingservice",
+      "target": "readme_time_tracking",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_reportapplicationservice",
+      "target": "readme_report_export",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_jwtauthfilter",
+      "target": "readme_jwt_auth",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_jwttokenprovider",
+      "target": "readme_jwt_auth",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "docs_coverage_pit_mutation_testing",
+      "target": "docs_coverage_risk_gaps",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/coverage.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "coverage_and_quality_gate_system",
+      "label": "Coverage and Quality Gate System",
+      "nodes": [
+        "readme_coverage_gate",
+        "docs_coverage_policy",
+        "docs_coverage_ratchet",
+        "docs_coverage_jacoco_exclusions",
+        "docs_coverage_risk_gaps"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "docs/coverage.md"
+    }
+  ]
+}

@@ -1,0 +1,629 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "label": "HierarchyVisibilityService.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "label": "HierarchyVisibilityService",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L21",
+      "metadata": {
+        "type_path": "HierarchyVisibilityService"
+      },
+      "_java_type": {
+        "path": "HierarchyVisibilityService",
+        "package": "com.imputar.identity.domain.service",
+        "imports": [
+          "com.imputar.identity.domain.model.HierarchyLink",
+          "com.imputar.identity.domain.repository.HierarchyLinkRepository",
+          "java.util.HashMap",
+          "java.util.HashSet",
+          "java.util.LinkedList",
+          "java.util.List",
+          "java.util.Map",
+          "java.util.Queue",
+          "java.util.Set",
+          "java.util.UUID",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.stereotype.Service"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java"
+    },
+    {
+      "id": "hierarchylinkrepository",
+      "label": "HierarchyLinkRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "label": ".getAllSubordinateIds()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L31",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_canviewuser",
+      "label": ".canViewUser()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L65",
+      "metadata": {
+        "arity": 2,
+        "signature": "UUID,UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getvisibleuserids",
+      "label": ".getVisibleUserIds()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L71",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_hassubordinates",
+      "label": ".hasSubordinates()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L78",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "hierarchylink",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "hierarchylinkrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "hashmap",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "hashset",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "linkedlist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "map",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "queue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "set",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "target": "service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "target": "hierarchylinkrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_canviewuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getvisibleuserids",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_hassubordinates",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L78",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_canviewuser",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getvisibleuserids",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L72",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "findAllWithUsers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L32",
+      "receiver": "hierarchyLinkRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "hierarchyLinkRepository",
+      "receiver_type": "HierarchyLinkRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "HashMap",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L34",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "computeIfAbsent",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L36",
+      "receiver": "adjacency",
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "getSuperior",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L37",
+      "receiver": "link",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "HashSet",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "getSubordinate",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L38",
+      "receiver": "link",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "HashSet",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "LinkedList",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L42",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L43",
+      "receiver": "queue",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "isEmpty",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L45",
+      "receiver": "queue",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "poll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L46",
+      "receiver": "queue",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L47",
+      "receiver": "visited",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L48",
+      "receiver": "visited",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "getOrDefault",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L50",
+      "receiver": "adjacency",
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L50",
+      "receiver": "Set",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L52",
+      "receiver": "visited",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L53",
+      "receiver": "queue",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getallsubordinateids",
+      "callee": "remove",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L57",
+      "receiver": "visited",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_canviewuser",
+      "callee": "equals",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L66",
+      "receiver": "viewerId",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_canviewuser",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L67",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "getAllSubordinateIds",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getvisibleuserids",
+      "callee": "HashSet",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L72",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_getvisibleuserids",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L73",
+      "receiver": "ids",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_hassubordinates",
+      "callee": "isEmpty",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L79",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findSubordinatesOf",
+        [
+          "field_type",
+          "hierarchyLinkRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_service_hierarchyvisibilityservice_hierarchyvisibilityservice_hassubordinates",
+      "callee": "findSubordinatesOf",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "source_location": "L79",
+      "receiver": "hierarchyLinkRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "hierarchyLinkRepository",
+      "receiver_type": "HierarchyLinkRepository"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "HierarchyVisibilityService",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java",
+      "fields": {
+        "hierarchyLinkRepository": "HierarchyLinkRepository"
+      },
+      "type_path": "HierarchyVisibilityService",
+      "namespace": ""
+    }
+  ]
+}

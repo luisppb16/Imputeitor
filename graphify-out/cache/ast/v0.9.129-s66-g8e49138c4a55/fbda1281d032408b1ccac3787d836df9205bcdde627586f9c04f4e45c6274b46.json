@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_java",
+      "label": "SaveEntriesRequest.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_saveentriesrequest",
+      "label": "SaveEntriesRequest",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java",
+      "source_location": "L12",
+      "metadata": {
+        "type_path": "SaveEntriesRequest"
+      },
+      "_java_type": {
+        "path": "SaveEntriesRequest",
+        "package": "com.imputar.timetracking.application.dto",
+        "imports": [
+          "jakarta.validation.Valid",
+          "jakarta.validation.constraints.NotEmpty",
+          "java.util.List"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "entryline",
+      "label": "EntryLine",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_java",
+      "target": "valid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_java",
+      "target": "notempty",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_saveentriesrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_saveentriesrequest_saveentriesrequest",
+      "target": "entryline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "generic_arg"
+    }
+  ],
+  "raw_calls": []
+}

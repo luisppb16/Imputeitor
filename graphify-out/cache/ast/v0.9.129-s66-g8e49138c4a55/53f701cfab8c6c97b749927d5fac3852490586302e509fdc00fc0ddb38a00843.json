@@ -1,0 +1,1319 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "label": "SecurityConfig.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "label": "SecurityConfig",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L32",
+      "metadata": {
+        "type_path": "SecurityConfig"
+      },
+      "_java_type": {
+        "path": "SecurityConfig",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "jakarta.servlet.http.HttpServletResponse",
+          "java.util.List",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.beans.factory.annotation.Value",
+          "org.springframework.context.annotation.Bean",
+          "org.springframework.context.annotation.Configuration",
+          "org.springframework.http.HttpMethod",
+          "org.springframework.security.authentication.AuthenticationManager",
+          "org.springframework.security.authentication.AuthenticationProvider",
+          "org.springframework.security.authentication.dao.DaoAuthenticationProvider",
+          "org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration",
+          "org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity",
+          "org.springframework.security.config.annotation.web.builders.HttpSecurity",
+          "org.springframework.security.config.annotation.web.configuration.EnableWebSecurity",
+          "org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer",
+          "org.springframework.security.config.http.SessionCreationPolicy",
+          "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder",
+          "org.springframework.security.crypto.password.PasswordEncoder",
+          "org.springframework.security.web.SecurityFilterChain",
+          "org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter",
+          "org.springframework.web.cors.CorsConfiguration",
+          "org.springframework.web.cors.CorsConfigurationSource",
+          "org.springframework.web.cors.UrlBasedCorsConfigurationSource"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "configuration",
+      "label": "Configuration",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "enablewebsecurity",
+      "label": "EnableWebSecurity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "enablemethodsecurity",
+      "label": "EnableMethodSecurity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "jwtauthfilter",
+      "label": "JwtAuthFilter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "userdetailsserviceimpl",
+      "label": "UserDetailsServiceImpl",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "label": ".filterChain()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L44",
+      "metadata": {
+        "arity": 1,
+        "signature": "HttpSecurity"
+      },
+      "_java_ret": "SecurityFilterChain",
+      "_callable": true
+    },
+    {
+      "id": "httpsecurity",
+      "label": "HttpSecurity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "securityfilterchain",
+      "label": "SecurityFilterChain",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "bean",
+      "label": "Bean",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "label": ".corsConfigurationSource()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L76",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "CorsConfigurationSource",
+      "_callable": true
+    },
+    {
+      "id": "corsconfigurationsource",
+      "label": "CorsConfigurationSource",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "label": ".authenticationProvider()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L88",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "AuthenticationProvider",
+      "_callable": true
+    },
+    {
+      "id": "authenticationprovider",
+      "label": "AuthenticationProvider",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationmanager",
+      "label": ".authenticationManager()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L95",
+      "metadata": {
+        "arity": 1,
+        "signature": "AuthenticationConfiguration"
+      },
+      "_java_ret": "AuthenticationManager",
+      "_callable": true
+    },
+    {
+      "id": "authenticationconfiguration",
+      "label": "AuthenticationConfiguration",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "authenticationmanager",
+      "label": "AuthenticationManager",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_passwordencoder",
+      "label": ".passwordEncoder()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L101",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "PasswordEncoder",
+      "_callable": true
+    },
+    {
+      "id": "passwordencoder",
+      "label": "PasswordEncoder",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "httpservletresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "value",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "bean",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "configuration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "httpmethod",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "authenticationmanager",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "authenticationprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "daoauthenticationprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "authenticationconfiguration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "enablemethodsecurity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "httpsecurity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "enablewebsecurity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "abstracthttpconfigurer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "sessioncreationpolicy",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "bcryptpasswordencoder",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "passwordencoder",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "securityfilterchain",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "usernamepasswordauthenticationfilter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "corsconfiguration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "corsconfigurationsource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "urlbasedcorsconfigurationsource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "configuration",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "enablewebsecurity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "enablemethodsecurity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "jwtauthfilter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "userdetailsserviceimpl",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "target": "httpsecurity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "target": "securityfilterchain",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "target": "bean",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L76",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "target": "corsconfigurationsource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L76",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "target": "bean",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L76",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L88",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "target": "authenticationprovider",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "target": "bean",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationmanager",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L95",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationmanager",
+      "target": "authenticationconfiguration",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L95",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationmanager",
+      "target": "authenticationmanager",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L95",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationmanager",
+      "target": "bean",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L95",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_passwordencoder",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L101",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_passwordencoder",
+      "target": "passwordencoder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L101",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_passwordencoder",
+      "target": "bean",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L101",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_passwordencoder",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L91",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "addFilterBefore",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "authenticationProvider",
+        [
+          "call",
+          "exceptionHandling",
+          [
+            "call",
+            "authorizeHttpRequests",
+            [
+              "call",
+              "sessionManagement",
+              [
+                "call",
+                "csrf",
+                [
+                  "call",
+                  "cors",
+                  [
+                    "type",
+                    "HttpSecurity"
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "authenticationProvider",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "exceptionHandling",
+        [
+          "call",
+          "authorizeHttpRequests",
+          [
+            "call",
+            "sessionManagement",
+            [
+              "call",
+              "csrf",
+              [
+                "call",
+                "cors",
+                [
+                  "type",
+                  "HttpSecurity"
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "exceptionHandling",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "authorizeHttpRequests",
+        [
+          "call",
+          "sessionManagement",
+          [
+            "call",
+            "csrf",
+            [
+              "call",
+              "cors",
+              [
+                "type",
+                "HttpSecurity"
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "authorizeHttpRequests",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "sessionManagement",
+        [
+          "call",
+          "csrf",
+          [
+            "call",
+            "cors",
+            [
+              "type",
+              "HttpSecurity"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "sessionManagement",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "csrf",
+        [
+          "call",
+          "cors",
+          [
+            "type",
+            "HttpSecurity"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "csrf",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "cors",
+        [
+          "type",
+          "HttpSecurity"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "cors",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "HttpSecurity"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "configurationSource",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L46",
+      "receiver": "cors",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "disable",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L47",
+      "receiver": "AbstractHttpConfigurer",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "sessionCreationPolicy",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L48",
+      "receiver": "s",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "authenticated",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "anyRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "permitAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "requestMatchers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "permitAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "requestMatchers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "permitAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "requestMatchers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "permitAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "requestMatchers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "permitAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "requestMatchers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "permitAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "requestMatchers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L50",
+      "receiver": "auth",
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "authenticationEntryPoint",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L65",
+      "receiver": "ex",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "setStatus",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L66",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "setContentType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L67",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "write",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "getWriter",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L68",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_filterchain",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L73",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpSecurity"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "CorsConfiguration",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "setAllowedOrigins",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L79",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "CorsConfiguration"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L79",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "setAllowedMethods",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L80",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "CorsConfiguration"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L80",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 6,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "setAllowedHeaders",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L81",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "CorsConfiguration"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L81",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "setAllowCredentials",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L82",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "CorsConfiguration"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "UrlBasedCorsConfigurationSource",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L83",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_corsconfigurationsource",
+      "callee": "registerCorsConfiguration",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L84",
+      "receiver": "source",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "UrlBasedCorsConfigurationSource"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "callee": "DaoAuthenticationProvider",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L90",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationprovider",
+      "callee": "setPasswordEncoder",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L91",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "DaoAuthenticationProvider"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_authenticationmanager",
+      "callee": "getAuthenticationManager",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L98",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuthenticationConfiguration"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_securityconfig_securityconfig_passwordencoder",
+      "callee": "BCryptPasswordEncoder",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "source_location": "L103",
+      "receiver": null,
+      "lang": "java"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "SecurityConfig",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java",
+      "fields": {
+        "jwtAuthFilter": "JwtAuthFilter",
+        "userDetailsService": "UserDetailsServiceImpl"
+      },
+      "type_path": "SecurityConfig",
+      "namespace": ""
+    }
+  ]
+}

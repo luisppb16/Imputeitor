@@ -1,0 +1,428 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "label": "HierarchyHistory.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "label": "HierarchyHistory",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L16",
+      "metadata": {
+        "type_path": "HierarchyHistory"
+      },
+      "_java_type": {
+        "path": "HierarchyHistory",
+        "package": "com.imputar.identity.domain.model",
+        "imports": [
+          "jakarta.persistence.*",
+          "java.io.Serializable",
+          "java.time.OffsetDateTime",
+          "java.util.UUID",
+          "lombok.Getter",
+          "lombok.NoArgsConstructor",
+          "lombok.Setter"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "entity",
+      "label": "Entity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java"
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java"
+    },
+    {
+      "id": "getter",
+      "label": "Getter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java"
+    },
+    {
+      "id": "setter",
+      "label": "Setter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java"
+    },
+    {
+      "id": "noargsconstructor",
+      "label": "NoArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getid",
+      "label": ".getId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L25",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getsuperiorid",
+      "label": ".getSuperiorId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L29",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getsubordinateid",
+      "label": ".getSubordinateId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L32",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getaction",
+      "label": ".getAction()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L35",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getvalidfrom",
+      "label": ".getValidFrom()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L38",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getvalidto",
+      "label": ".getValidTo()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L41",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getchangedby",
+      "label": ".getChangedBy()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L44",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      },
+      "_java_ret": "User"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_hierarchyhistory",
+      "label": ".HierarchyHistory()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L48",
+      "metadata": {
+        "kind": "constructor"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "persistence",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "serializable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "getter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "noargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "setter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "entity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "getter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "setter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "noargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getsuperiorid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getsubordinateid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getaction",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getvalidfrom",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getvalidto",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_getchangedby",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_hierarchyhistory",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L48",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_hierarchyhistory",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L48",
+      "weight": 1.0,
+      "context": "parameter_type"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_hierarchyhistory_hierarchyhistory_hierarchyhistory",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "source_location": "L53",
+      "receiver": "OffsetDateTime",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "HierarchyHistory",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java",
+      "fields": {
+        "changedBy": "User"
+      },
+      "type_path": "HierarchyHistory",
+      "namespace": ""
+    }
+  ]
+}

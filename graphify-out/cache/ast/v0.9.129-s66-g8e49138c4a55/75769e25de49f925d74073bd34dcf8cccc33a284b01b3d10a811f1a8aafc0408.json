@@ -1,0 +1,2843 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "label": "TimeEntryQueryIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "label": "TimeEntryQueryIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L23",
+      "metadata": {
+        "type_path": "TimeEntryQueryIT"
+      },
+      "_java_type": {
+        "path": "TimeEntryQueryIT",
+        "package": "com.imputar.timetracking.infrastructure.web",
+        "imports": [
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.status",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.projects.domain.model.Project",
+          "com.imputar.shared.infrastructure.test.AbstractIntegrationTest",
+          "java.time.LocalDate",
+          "org.junit.jupiter.api.AfterEach",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.http.HttpHeaders"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java"
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L37",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_teardown",
+      "label": ".tearDown()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L51",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "aftereach",
+      "label": "AfterEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "label": ".shouldReturnOnlyOwnEntriesInMyRange()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L56",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "label": ".shouldReturnEmptyListOutsideTheRange()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L69",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "label": ".shouldFilterTeamEntriesByUserProjectAndStatus()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L81",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "label": ".shouldReturnAllEntriesForAdminAndDenyUsers()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L108",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "label": ".shouldRequireAuthenticationForTeamQueries()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L128",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "get",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "jsonpath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "status",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "abstractintegrationtest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "aftereach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "httpheaders",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_teardown",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_teardown",
+      "target": "aftereach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L69",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L81",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L81",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L108",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L128",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L128",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "deleteAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L39",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "activateAdmin",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L40",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L42",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "createProject",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L43",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L44",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "createTimeEntry",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 4
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L47",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "createTimeEntry",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 4
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L48",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_setup",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_teardown",
+      "callee": "deleteAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L53",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L58",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "minusDays",
+        [
+          "call",
+          "now",
+          [
+            "type",
+            "LocalDate"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "minusDays",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L61",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L62",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "firstUser"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnonlyownentriesinmyrange",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L66",
+      "receiver": "firstUser",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "firstUser",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L71",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L71",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L71",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L74",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "minusDays",
+        [
+          "call",
+          "now",
+          [
+            "type",
+            "LocalDate"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "minusDays",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L74",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L74",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "minusDays",
+        [
+          "call",
+          "now",
+          [
+            "type",
+            "LocalDate"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "minusDays",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L75",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnemptylistoutsidetherange",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L83",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L83",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L83",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L83",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "param",
+            [
+              "call",
+              "param",
+              [
+                "call",
+                "param",
+                [
+                  "call",
+                  "get",
+                  null,
+                  1
+                ],
+                2
+              ],
+              2
+            ],
+            2
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "param",
+            [
+              "call",
+              "param",
+              [
+                "call",
+                "get",
+                null,
+                1
+              ],
+              2
+            ],
+            2
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "param",
+            [
+              "call",
+              "get",
+              null,
+              1
+            ],
+            2
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "firstUser"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L86",
+      "receiver": "firstUser",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "firstUser",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "project"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L87",
+      "receiver": "project",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "project",
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L89",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "minusDays",
+        [
+          "call",
+          "now",
+          [
+            "type",
+            "LocalDate"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "minusDays",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L89",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L89",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L90",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L90",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L93",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L93",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "firstUser"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L94",
+      "receiver": "firstUser",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "firstUser",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L96",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "param",
+            [
+              "call",
+              "get",
+              null,
+              1
+            ],
+            2
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L99",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "secondUser"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L99",
+      "receiver": "secondUser",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "secondUser",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L100",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "minusDays",
+        [
+          "call",
+          "now",
+          [
+            "type",
+            "LocalDate"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "minusDays",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L100",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L100",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L101",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L101",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L103",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L103",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "secondUser"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldfilterteamentriesbyuserprojectandstatus",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L105",
+      "receiver": "secondUser",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "secondUser",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L110",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "minusDays",
+        [
+          "call",
+          "now",
+          [
+            "type",
+            "LocalDate"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "minusDays",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L113",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L114",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L114",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L116",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L116",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L117",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L117",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L119",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L119",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L121",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L121",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L121",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L121",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L122",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L122",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L123",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L123",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L125",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldreturnallentriesforadminanddenyusers",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L125",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L130",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L132",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L132",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L132",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L133",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L134",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L134",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "isUnauthorized",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L135",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryqueryit_timeentryqueryit_shouldrequireauthenticationforteamqueries",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "source_location": "L135",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "TimeEntryQueryIT",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java",
+      "fields": {
+        "firstUser": "User",
+        "secondUser": "User",
+        "project": "Project"
+      },
+      "type_path": "TimeEntryQueryIT",
+      "namespace": ""
+    }
+  ]
+}

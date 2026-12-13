@@ -1,0 +1,183 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "label": "TimeEntryMapper.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper",
+      "label": "TimeEntryMapper",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L16",
+      "metadata": {
+        "type_path": "TimeEntryMapper"
+      },
+      "_java_type": {
+        "path": "TimeEntryMapper",
+        "package": "com.imputar.timetracking.application.mapper",
+        "imports": [
+          "org.mapstruct.InjectionStrategy.CONSTRUCTOR",
+          "org.mapstruct.MappingConstants.ComponentModel.SPRING",
+          "org.mapstruct.ReportingPolicy.IGNORE",
+          "com.imputar.timetracking.application.dto.TimeEntryDto",
+          "com.imputar.timetracking.domain.model.TimeEntry",
+          "org.mapstruct.Mapper"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "mapper",
+      "label": "Mapper",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper_todto",
+      "label": ".toDto()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L19",
+      "metadata": {
+        "arity": 1,
+        "signature": "TimeEntry"
+      },
+      "_java_ret": "TimeEntryDto",
+      "_callable": true
+    },
+    {
+      "id": "timeentry",
+      "label": "TimeEntry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java"
+    },
+    {
+      "id": "timeentrydto",
+      "label": "TimeEntryDto",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "target": "constructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "target": "spring",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "target": "ignore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "target": "timeentrydto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "target": "timeentry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "target": "mapper",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper",
+      "target": "mapper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper_todto",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper_todto",
+      "target": "timeentry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_mapper_timeentrymapper_timeentrymapper_todto",
+      "target": "timeentrydto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "return_type"
+    }
+  ],
+  "raw_calls": []
+}

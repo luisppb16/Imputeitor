@@ -1,0 +1,529 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "label": "AppUserDetails.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "label": "AppUserDetails",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L15",
+      "metadata": {
+        "type_path": "AppUserDetails"
+      },
+      "_java_type": {
+        "path": "AppUserDetails",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "java.util.Collection",
+          "java.util.List",
+          "java.util.UUID",
+          "lombok.Getter",
+          "org.springframework.security.core.GrantedAuthority",
+          "org.springframework.security.core.userdetails.UserDetails"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "userdetails",
+      "label": "UserDetails",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "getter",
+      "label": "Getter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getuserid",
+      "label": ".getUserId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L18",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getemployeenumber",
+      "label": ".getEmployeeNumber()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L19",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getpasswordhash",
+      "label": ".getPasswordHash()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L20",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getrole",
+      "label": ".getRole()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L21",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isfirstlogin",
+      "label": ".isFirstLogin()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L22",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "grantedauthority",
+      "label": "GrantedAuthority",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_appuserdetails",
+      "label": ".AppUserDetails()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L25",
+      "metadata": {
+        "kind": "constructor"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getauthorities",
+      "label": ".getAuthorities()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L40",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "override",
+      "label": "Override",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getpassword",
+      "label": ".getPassword()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L45",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getusername",
+      "label": ".getUsername()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L50",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isaccountnonexpired",
+      "label": ".isAccountNonExpired()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L55",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isaccountnonlocked",
+      "label": ".isAccountNonLocked()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L60",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_iscredentialsnonexpired",
+      "label": ".isCredentialsNonExpired()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L65",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isenabled",
+      "label": ".isEnabled()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L70",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "target": "collection",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "target": "getter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "target": "grantedauthority",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "target": "userdetails",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "userdetails",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "getter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getuserid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getemployeenumber",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getpasswordhash",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getrole",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isfirstlogin",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "grantedauthority",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_appuserdetails",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_appuserdetails",
+      "target": "grantedauthority",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getauthorities",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getauthorities",
+      "target": "grantedauthority",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getauthorities",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getpassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getpassword",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getusername",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_getusername",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isaccountnonexpired",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L55",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isaccountnonexpired",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isaccountnonlocked",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isaccountnonlocked",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L60",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_iscredentialsnonexpired",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_iscredentialsnonexpired",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L65",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isenabled",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_appuserdetails_appuserdetails_isenabled",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": []
+}

@@ -1,0 +1,2342 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "label": "AuthRecoveryIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "label": "AuthRecoveryIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L28",
+      "metadata": {
+        "type_path": "AuthRecoveryIT"
+      },
+      "_java_type": {
+        "path": "AuthRecoveryIT",
+        "package": "com.imputar.identity.infrastructure.web",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.status",
+          "com.imputar.identity.domain.model.PasswordResetToken",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.shared.infrastructure.test.AbstractIntegrationTest",
+          "java.time.OffsetDateTime",
+          "java.util.regex.Matcher",
+          "java.util.regex.Pattern",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.http.HttpHeaders",
+          "org.springframework.http.MediaType",
+          "tools.jackson.databind.JsonNode"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java"
+    },
+    {
+      "id": "pattern",
+      "label": "Pattern",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L39",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "label": ".shouldSendResetEmailAndResetThePassword()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L45",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "label": ".shouldReturnGenericResponseForUnknownOrInactiveAccounts()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L64",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "label": ".shouldRejectExpiredAndUnknownResetTokens()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L74",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "label": ".shouldChangePasswordWithTheCurrentOne()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L83",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "label": ".shouldRejectChangePasswordWithWrongCurrentPasswordOrWithoutToken()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L101",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "label": ".shouldBlockChangePasswordForFirstLoginJwt()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L126",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "label": ".shouldLogoutAndExposeCurrentUser()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L141",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "label": ".requestReset()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L152",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_java_ret": "org.springframework.test.web.servlet.ResultActions",
+      "_callable": true
+    },
+    {
+      "id": "resultactions",
+      "label": "ResultActions",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "label": ".resetPassword()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L160",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_java_ret": "org.springframework.test.web.servlet.ResultActions",
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_loginbody",
+      "label": ".loginBody()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L168",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "label": ".resetTokenFor()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L172",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "get",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "jsonpath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "status",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "passwordresettoken",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "abstractintegrationtest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "matcher",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "pattern",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "httpheaders",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "jsonnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "pattern",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L83",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L101",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L101",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L126",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L141",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L141",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L152",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "target": "resultactions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L152",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L160",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "target": "resultactions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L160",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_loginbody",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L168",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L172",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L48",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_loginbody",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L66",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L79",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L42",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "requestReset",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "resetPassword",
+          null,
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "resetPassword",
+        null,
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L52",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L52",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "isNotBlank",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L54",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L54",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "login",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L54",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L55",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L57",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L57",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L57",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "isUnauthorized",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "resetPassword",
+        null,
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldsendresetemailandresetthepassword",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "requestReset",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "setActive",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L69",
+      "receiver": "inactive",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L70",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L71",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "requestReset",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L71",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldreturngenericresponseforunknownorinactiveaccounts",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L71",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L76",
+      "receiver": "passwordResetTokenRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "PasswordResetToken",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "minusHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "OffsetDateTime"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L77",
+      "receiver": "OffsetDateTime",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L79",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "resetPassword",
+        null,
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L79",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L79",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L80",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "resetPassword",
+        null,
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L80",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectexpiredandunknownresettokens",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L80",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L85",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "isNotBlank",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldchangepasswordwiththecurrentone",
+      "callee": "login",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L103",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L103",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L113",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L115",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L115",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L115",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "isUnauthorized",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L123",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldrejectchangepasswordwithwrongcurrentpasswordorwithouttoken",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L123",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "createFirstLoginUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "jwtForFirstLogin",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L129",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L131",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldblockchangepasswordforfirstloginjwt",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L143",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L143",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L143",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L144",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L144",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L145",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L145",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L147",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L147",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L148",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L148",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L149",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_shouldlogoutandexposecurrentuser",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L149",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L154",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L155",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L155",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_requestreset",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L155",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L162",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resetpassword",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "awaitEmailTo",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L173",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "maildevMessages",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L174",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L175",
+      "receiver": "message",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "matcher",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L176",
+      "receiver": "TOKEN_PATTERN",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "TOKEN_PATTERN",
+      "receiver_type": "Pattern"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "asString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L176",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L176",
+      "receiver": "message",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "find",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L177",
+      "receiver": "matcher",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "Matcher"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "group",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L178",
+      "receiver": "matcher",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "Matcher"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authrecoveryit_authrecoveryit_resettokenfor",
+      "callee": "AssertionError",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "source_location": "L182",
+      "receiver": null,
+      "lang": "java"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "AuthRecoveryIT",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "fields": {
+        "TOKEN_PATTERN": "Pattern",
+        "user": "User"
+      },
+      "type_path": "AuthRecoveryIT",
+      "namespace": ""
+    },
+    {
+      "lang": "java_static",
+      "class_label": "AuthRecoveryIT",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java",
+      "fields": {
+        "TOKEN_PATTERN": "Pattern"
+      },
+      "type_path": "AuthRecoveryIT",
+      "namespace": ""
+    }
+  ]
+}

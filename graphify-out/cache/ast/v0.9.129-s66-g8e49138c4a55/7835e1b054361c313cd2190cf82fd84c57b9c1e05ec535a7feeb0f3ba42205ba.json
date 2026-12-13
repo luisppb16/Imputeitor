@@ -1,0 +1,4045 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "label": "UserApplicationService.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "label": "UserApplicationService",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L39",
+      "metadata": {
+        "type_path": "UserApplicationService"
+      },
+      "_java_type": {
+        "path": "UserApplicationService",
+        "package": "com.imputar.identity.application",
+        "imports": [
+          "com.imputar.identity.application.dto.BulkImportResult",
+          "com.imputar.identity.application.dto.CreateUserRequest",
+          "com.imputar.identity.application.dto.UpdateUserRequest",
+          "com.imputar.identity.application.dto.UserDto",
+          "com.imputar.identity.application.dto.UserStatsDto",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.identity.domain.repository.UserRepository",
+          "com.imputar.notification.application.EmailApplicationService",
+          "com.imputar.reporting.application.AuditApplicationService",
+          "com.imputar.reporting.application.AuditLogEntry",
+          "com.opencsv.CSVReader",
+          "com.opencsv.exceptions.CsvValidationException",
+          "jakarta.persistence.EntityNotFoundException",
+          "java.io.IOException",
+          "java.io.InputStream",
+          "java.io.InputStreamReader",
+          "java.time.OffsetDateTime",
+          "java.util.ArrayList",
+          "java.util.List",
+          "java.util.Locale",
+          "java.util.Optional",
+          "java.util.UUID",
+          "lombok.RequiredArgsConstructor",
+          "lombok.extern.slf4j.Slf4j",
+          "org.springframework.data.domain.Page",
+          "org.springframework.data.domain.Pageable",
+          "org.springframework.security.crypto.password.PasswordEncoder",
+          "org.springframework.stereotype.Service",
+          "org.springframework.transaction.annotation.Transactional"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "slf4j",
+      "label": "Slf4j",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "userrepository",
+      "label": "UserRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "passwordencoder",
+      "label": "PasswordEncoder",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "emailapplicationservice",
+      "label": "EmailApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "auditapplicationservice",
+      "label": "AuditApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "accountactivationservice",
+      "label": "AccountActivationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "label": ".listUsers()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L50",
+      "metadata": {
+        "arity": 1,
+        "signature": "Pageable"
+      },
+      "_java_ret": "Page",
+      "_callable": true
+    },
+    {
+      "id": "pageable",
+      "label": "Pageable",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "page",
+      "label": "Page",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "userdto",
+      "label": "UserDto",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "label": ".listAllActiveUsers()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L54",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "label": ".getUserStats()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L58",
+      "metadata": {
+        "arity": 1,
+        "signature": "int"
+      },
+      "_java_ret": "UserStatsDto",
+      "_callable": true
+    },
+    {
+      "id": "userstatsdto",
+      "label": "UserStatsDto",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "label": ".createUser()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L71",
+      "metadata": {
+        "arity": 3,
+        "signature": "CreateUserRequest,UUID,String"
+      },
+      "_java_ret": "UserDto",
+      "_callable": true
+    },
+    {
+      "id": "createuserrequest",
+      "label": "CreateUserRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "transactional",
+      "label": "Transactional",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "label": ".updateUser()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L111",
+      "metadata": {
+        "arity": 4,
+        "signature": "UUID,UpdateUserRequest,UUID,String"
+      },
+      "_java_ret": "UserDto",
+      "_callable": true
+    },
+    {
+      "id": "updateuserrequest",
+      "label": "UpdateUserRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "label": ".resetUserPassword()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L160",
+      "metadata": {
+        "arity": 3,
+        "signature": "UUID,UUID,String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "label": ".bulkImportUsers()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L182",
+      "metadata": {
+        "arity": 3,
+        "signature": "InputStream,UUID,String"
+      },
+      "_java_ret": "BulkImportResult",
+      "_callable": true
+    },
+    {
+      "id": "bulkimportresult",
+      "label": "BulkImportResult",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "label": ".processCsvStream()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L206",
+      "metadata": {
+        "arity": 2,
+        "signature": "InputStream,List"
+      },
+      "_java_ret": "BulkImportResult",
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "label": ".processCsvLine()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L229",
+      "metadata": {
+        "arity": 4,
+        "signature": "String[],int,List,ImportCounters"
+      },
+      "_callable": true
+    },
+    {
+      "id": "importcounters",
+      "label": "ImportCounters",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_requirevalidemployeenumber",
+      "label": ".requireValidEmployeeNumber()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L263",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "label": ".parseRole()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L270",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_java_ret": "SystemRole",
+      "_callable": true
+    },
+    {
+      "id": "systemrole",
+      "label": "SystemRole",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_importcounters",
+      "label": "ImportCounters",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L279",
+      "metadata": {
+        "type_path": "UserApplicationService.ImportCounters"
+      },
+      "_java_type": {
+        "path": "UserApplicationService.ImportCounters",
+        "package": "com.imputar.identity.application",
+        "imports": [
+          "com.imputar.identity.application.dto.BulkImportResult",
+          "com.imputar.identity.application.dto.CreateUserRequest",
+          "com.imputar.identity.application.dto.UpdateUserRequest",
+          "com.imputar.identity.application.dto.UserDto",
+          "com.imputar.identity.application.dto.UserStatsDto",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.identity.domain.repository.UserRepository",
+          "com.imputar.notification.application.EmailApplicationService",
+          "com.imputar.reporting.application.AuditApplicationService",
+          "com.imputar.reporting.application.AuditLogEntry",
+          "com.opencsv.CSVReader",
+          "com.opencsv.exceptions.CsvValidationException",
+          "jakarta.persistence.EntityNotFoundException",
+          "java.io.IOException",
+          "java.io.InputStream",
+          "java.io.InputStreamReader",
+          "java.time.OffsetDateTime",
+          "java.util.ArrayList",
+          "java.util.List",
+          "java.util.Locale",
+          "java.util.Optional",
+          "java.util.UUID",
+          "lombok.RequiredArgsConstructor",
+          "lombok.extern.slf4j.Slf4j",
+          "org.springframework.data.domain.Page",
+          "org.springframework.data.domain.Pageable",
+          "org.springframework.security.crypto.password.PasswordEncoder",
+          "org.springframework.stereotype.Service",
+          "org.springframework.transaction.annotation.Transactional"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "bulkimportresult",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "createuserrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "updateuserrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "userdto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "userstatsdto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "userrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "emailapplicationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "auditapplicationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "auditlogentry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "csvreader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "csvvalidationexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "entitynotfoundexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "ioexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "inputstream",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "inputstreamreader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "arraylist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "locale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "optional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "slf4j",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "pageable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "passwordencoder",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "transactional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "slf4j",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "userrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "passwordencoder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "emailapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "auditapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "accountactivationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L48",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "target": "pageable",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "target": "page",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "target": "userdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "target": "userdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L54",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "target": "userstatsdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L58",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "target": "createuserrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L71",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "target": "userdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L71",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "target": "transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L71",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L111",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "target": "updateuserrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L111",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "target": "userdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L111",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "target": "transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L111",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L160",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "target": "transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L160",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L182",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "target": "bulkimportresult",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L182",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "target": "transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L182",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L206",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "target": "bulkimportresult",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L206",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L229",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "target": "importcounters",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L229",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_requirevalidemployeenumber",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L263",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L270",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "target": "systemrole",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L270",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_importcounters",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L279",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_requirevalidemployeenumber",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L136",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L186",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_importcounters",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L207",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L215",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_requirevalidemployeenumber",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L237",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L252",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "callee": "map",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findAll",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "callee": "findAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L51",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listusers",
+      "callee": "toDto",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L51",
+      "receiver": "AuthApplicationService",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "callee": "toList",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "map",
+        [
+          "call",
+          "stream",
+          [
+            "call",
+            "findByActiveTrue",
+            [
+              "field_type",
+              "userRepository"
+            ],
+            0
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "callee": "map",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "stream",
+        [
+          "call",
+          "findByActiveTrue",
+          [
+            "field_type",
+            "userRepository"
+          ],
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findByActiveTrue",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "callee": "findByActiveTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L55",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_listallactiveusers",
+      "callee": "toDto",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L55",
+      "receiver": "AuthApplicationService",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "max",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L59",
+      "receiver": "Math",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "minusMinutes",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "OffsetDateTime"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L60",
+      "receiver": "OffsetDateTime",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "countByActiveTrueAndLastSeenAtAfter",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L61",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "count",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L62",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "windowMinutes",
+        [
+          "call",
+          "totalRegistered",
+          [
+            "call",
+            "activeNow",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "UserStatsDto"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "windowMinutes",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "totalRegistered",
+        [
+          "call",
+          "activeNow",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "UserStatsDto"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "totalRegistered",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "activeNow",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "UserStatsDto"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "activeNow",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "UserStatsDto"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_getuserstats",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L64",
+      "receiver": "UserStatsDto",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L73",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "existsByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L74",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L74",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "IllegalArgumentException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L76",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "existsByEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L78",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L78",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "IllegalArgumentException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L79",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L80",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L83",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L84",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L84",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L87",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L88",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getFirstName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L90",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getLastName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L91",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L93",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "log",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L95",
+      "receiver": "auditApplicationService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditApplicationService",
+      "receiver_type": "AuditApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "description",
+        [
+          "call",
+          "ipAddress",
+          [
+            "call",
+            "newValue",
+            [
+              "call",
+              "targetType",
+              [
+                "call",
+                "targetId",
+                [
+                  "call",
+                  "userId",
+                  [
+                    "call",
+                    "eventType",
+                    [
+                      "call",
+                      "builder",
+                      [
+                        "type",
+                        "AuditLogEntry"
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "description",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "ipAddress",
+        [
+          "call",
+          "newValue",
+          [
+            "call",
+            "targetType",
+            [
+              "call",
+              "targetId",
+              [
+                "call",
+                "userId",
+                [
+                  "call",
+                  "eventType",
+                  [
+                    "call",
+                    "builder",
+                    [
+                      "type",
+                      "AuditLogEntry"
+                    ],
+                    0
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "ipAddress",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "newValue",
+        [
+          "call",
+          "targetType",
+          [
+            "call",
+            "targetId",
+            [
+              "call",
+              "userId",
+              [
+                "call",
+                "eventType",
+                [
+                  "call",
+                  "builder",
+                  [
+                    "type",
+                    "AuditLogEntry"
+                  ],
+                  0
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "newValue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "targetType",
+        [
+          "call",
+          "targetId",
+          [
+            "call",
+            "userId",
+            [
+              "call",
+              "eventType",
+              [
+                "call",
+                "builder",
+                [
+                  "type",
+                  "AuditLogEntry"
+                ],
+                0
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "targetType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "targetId",
+        [
+          "call",
+          "userId",
+          [
+            "call",
+            "eventType",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "AuditLogEntry"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "targetId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "userId",
+        [
+          "call",
+          "eventType",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "AuditLogEntry"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "userId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "eventType",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "AuditLogEntry"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "eventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "AuditLogEntry"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L96",
+      "receiver": "AuditLogEntry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L99",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "type",
+          "User"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L99",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L101",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "CreateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "sendWelcomeEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L106",
+      "receiver": "emailApplicationService",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "emailApplicationService",
+      "receiver_type": "EmailApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L107",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getFullName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L107",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L107",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_createuser",
+      "callee": "toDto",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L108",
+      "receiver": "AuthApplicationService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L115",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findById",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "findById",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L115",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "EntityNotFoundException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L117",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L119",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "name",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getSystemRole",
+        [
+          "type",
+          "User"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L120",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L122",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "trim",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L123",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getEmail",
+        [
+          "type",
+          "UpdateUserRequest"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L123",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "isEmpty",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L124",
+      "receiver": "newEmail",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "IllegalArgumentException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L125",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "equals",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L127",
+      "receiver": "newEmail",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L127",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "existsByEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L128",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "IllegalArgumentException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L129",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "setEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L131",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getFirstName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L134",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "setFirstName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L134",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getFirstName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L134",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getLastName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L135",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "setLastName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L135",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getLastName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L135",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L136",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "setSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L136",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L136",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getActive",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L137",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "setActive",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L137",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getActive",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L137",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "UpdateUserRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L139",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "equals",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L141",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "getEmail",
+        [
+          "type",
+          "User"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L141",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "isFirstLogin",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L141",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "issueToken",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L142",
+      "receiver": "accountActivationService",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "accountActivationService",
+      "receiver_type": "AccountActivationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "log",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L145",
+      "receiver": "auditApplicationService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditApplicationService",
+      "receiver_type": "AuditApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "description",
+        [
+          "call",
+          "ipAddress",
+          [
+            "call",
+            "newValue",
+            [
+              "call",
+              "oldValue",
+              [
+                "call",
+                "targetType",
+                [
+                  "call",
+                  "targetId",
+                  [
+                    "call",
+                    "userId",
+                    [
+                      "call",
+                      "eventType",
+                      [
+                        "call",
+                        "builder",
+                        [
+                          "type",
+                          "AuditLogEntry"
+                        ],
+                        0
+                      ],
+                      1
+                    ],
+                    1
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "description",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "ipAddress",
+        [
+          "call",
+          "newValue",
+          [
+            "call",
+            "oldValue",
+            [
+              "call",
+              "targetType",
+              [
+                "call",
+                "targetId",
+                [
+                  "call",
+                  "userId",
+                  [
+                    "call",
+                    "eventType",
+                    [
+                      "call",
+                      "builder",
+                      [
+                        "type",
+                        "AuditLogEntry"
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "ipAddress",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "newValue",
+        [
+          "call",
+          "oldValue",
+          [
+            "call",
+            "targetType",
+            [
+              "call",
+              "targetId",
+              [
+                "call",
+                "userId",
+                [
+                  "call",
+                  "eventType",
+                  [
+                    "call",
+                    "builder",
+                    [
+                      "type",
+                      "AuditLogEntry"
+                    ],
+                    0
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "newValue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "oldValue",
+        [
+          "call",
+          "targetType",
+          [
+            "call",
+            "targetId",
+            [
+              "call",
+              "userId",
+              [
+                "call",
+                "eventType",
+                [
+                  "call",
+                  "builder",
+                  [
+                    "type",
+                    "AuditLogEntry"
+                  ],
+                  0
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "oldValue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "targetType",
+        [
+          "call",
+          "targetId",
+          [
+            "call",
+            "userId",
+            [
+              "call",
+              "eventType",
+              [
+                "call",
+                "builder",
+                [
+                  "type",
+                  "AuditLogEntry"
+                ],
+                0
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "targetType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "targetId",
+        [
+          "call",
+          "userId",
+          [
+            "call",
+            "eventType",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "AuditLogEntry"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "targetId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "userId",
+        [
+          "call",
+          "eventType",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "AuditLogEntry"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "userId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "eventType",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "AuditLogEntry"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "eventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "AuditLogEntry"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L146",
+      "receiver": "AuditLogEntry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L149",
+      "receiver": "userId",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L151",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L152",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L152",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_updateuser",
+      "callee": "toDto",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L157",
+      "receiver": "AuthApplicationService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findById",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "findById",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L163",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "EntityNotFoundException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L165",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "changePassword",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L166",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L166",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L166",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "setFirstLogin",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L167",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L168",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "discardTokens",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L169",
+      "receiver": "accountActivationService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "accountActivationService",
+      "receiver_type": "AccountActivationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "log",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L170",
+      "receiver": "auditApplicationService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditApplicationService",
+      "receiver_type": "AuditApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "description",
+        [
+          "call",
+          "ipAddress",
+          [
+            "call",
+            "newValue",
+            [
+              "call",
+              "targetType",
+              [
+                "call",
+                "targetId",
+                [
+                  "call",
+                  "userId",
+                  [
+                    "call",
+                    "eventType",
+                    [
+                      "call",
+                      "builder",
+                      [
+                        "type",
+                        "AuditLogEntry"
+                      ],
+                      0
+                    ],
+                    1
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "description",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "ipAddress",
+        [
+          "call",
+          "newValue",
+          [
+            "call",
+            "targetType",
+            [
+              "call",
+              "targetId",
+              [
+                "call",
+                "userId",
+                [
+                  "call",
+                  "eventType",
+                  [
+                    "call",
+                    "builder",
+                    [
+                      "type",
+                      "AuditLogEntry"
+                    ],
+                    0
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "ipAddress",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "newValue",
+        [
+          "call",
+          "targetType",
+          [
+            "call",
+            "targetId",
+            [
+              "call",
+              "userId",
+              [
+                "call",
+                "eventType",
+                [
+                  "call",
+                  "builder",
+                  [
+                    "type",
+                    "AuditLogEntry"
+                  ],
+                  0
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "newValue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "targetType",
+        [
+          "call",
+          "targetId",
+          [
+            "call",
+            "userId",
+            [
+              "call",
+              "eventType",
+              [
+                "call",
+                "builder",
+                [
+                  "type",
+                  "AuditLogEntry"
+                ],
+                0
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "targetType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "targetId",
+        [
+          "call",
+          "userId",
+          [
+            "call",
+            "eventType",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "AuditLogEntry"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "targetId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "userId",
+        [
+          "call",
+          "eventType",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "AuditLogEntry"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "userId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "eventType",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "AuditLogEntry"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "eventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "AuditLogEntry"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L171",
+      "receiver": "AuditLogEntry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_resetuserpassword",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L174",
+      "receiver": "userId",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "ArrayList",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L185",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "log",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L188",
+      "receiver": "auditApplicationService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditApplicationService",
+      "receiver_type": "AuditApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "description",
+        [
+          "call",
+          "ipAddress",
+          [
+            "call",
+            "newValue",
+            [
+              "call",
+              "userId",
+              [
+                "call",
+                "eventType",
+                [
+                  "call",
+                  "builder",
+                  [
+                    "type",
+                    "AuditLogEntry"
+                  ],
+                  0
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "description",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "ipAddress",
+        [
+          "call",
+          "newValue",
+          [
+            "call",
+            "userId",
+            [
+              "call",
+              "eventType",
+              [
+                "call",
+                "builder",
+                [
+                  "type",
+                  "AuditLogEntry"
+                ],
+                0
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "ipAddress",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "newValue",
+        [
+          "call",
+          "userId",
+          [
+            "call",
+            "eventType",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "AuditLogEntry"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "newValue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "userId",
+        [
+          "call",
+          "eventType",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "AuditLogEntry"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "userId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "eventType",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "AuditLogEntry"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "eventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L189",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "AuditLogEntry"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L189",
+      "receiver": "AuditLogEntry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "getCreated",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L194",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "BulkImportResult"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "getUpdated",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L196",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "BulkImportResult"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_bulkimportusers",
+      "callee": "getFailed",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L198",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "BulkImportResult"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "CSVReader",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L209",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "InputStreamReader",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L209",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "readNext",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L210",
+      "receiver": "reader",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "readNext",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L213",
+      "receiver": "reader",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "IllegalArgumentException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L218",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L218",
+      "receiver": "e",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L221",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "errors",
+        [
+          "call",
+          "failed",
+          [
+            "call",
+            "updated",
+            [
+              "call",
+              "created",
+              [
+                "call",
+                "builder",
+                [
+                  "type",
+                  "BulkImportResult"
+                ],
+                0
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "errors",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L221",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "failed",
+        [
+          "call",
+          "updated",
+          [
+            "call",
+            "created",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "BulkImportResult"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "failed",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L221",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "updated",
+        [
+          "call",
+          "created",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "BulkImportResult"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "updated",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L221",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "created",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "BulkImportResult"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "created",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L221",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "BulkImportResult"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvstream",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L221",
+      "receiver": "BulkImportResult",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "IllegalArgumentException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L233",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "trim",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L236",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "trim",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L238",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "trim",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L239",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "trim",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L240",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "trim",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L241",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L243",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "isPresent",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L244",
+      "receiver": "existing",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "get",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L245",
+      "receiver": "existing",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "setEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L246",
+      "receiver": "u",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "setFirstName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L247",
+      "receiver": "u",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "setLastName",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L248",
+      "receiver": "u",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L249",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L253",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L253",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L254",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L258",
+      "receiver": "errors",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_processcsvline",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L258",
+      "receiver": "e",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_requirevalidemployeenumber",
+      "callee": "matches",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L264",
+      "receiver": "employeeNumber",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_requirevalidemployeenumber",
+      "callee": "IllegalArgumentException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L265",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "callee": "isBlank",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L271",
+      "receiver": "role",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "callee": "valueOf",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L273",
+      "receiver": "SystemRole",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userapplicationservice_userapplicationservice_parserole",
+      "callee": "toUpperCase",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "source_location": "L273",
+      "receiver": "role",
+      "lang": "java",
+      "arity": 1
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserApplicationService",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserApplicationService.java",
+      "fields": {
+        "userRepository": "UserRepository",
+        "passwordEncoder": "PasswordEncoder",
+        "emailApplicationService": "EmailApplicationService",
+        "auditApplicationService": "AuditApplicationService",
+        "accountActivationService": "AccountActivationService"
+      },
+      "type_path": "UserApplicationService",
+      "namespace": ""
+    }
+  ]
+}

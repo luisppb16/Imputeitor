@@ -1,0 +1,470 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "label": "AuditEvent.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "label": "AuditEvent",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L17",
+      "metadata": {
+        "type_path": "AuditEvent"
+      },
+      "_java_type": {
+        "path": "AuditEvent",
+        "package": "com.imputar.reporting.domain.model",
+        "imports": [
+          "jakarta.persistence.*",
+          "java.io.Serializable",
+          "java.time.OffsetDateTime",
+          "java.util.UUID",
+          "lombok.Getter",
+          "lombok.NoArgsConstructor",
+          "lombok.Setter",
+          "org.hibernate.annotations.CreationTimestamp"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "entity",
+      "label": "Entity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java"
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java"
+    },
+    {
+      "id": "getter",
+      "label": "Getter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java"
+    },
+    {
+      "id": "setter",
+      "label": "Setter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java"
+    },
+    {
+      "id": "noargsconstructor",
+      "label": "NoArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getid",
+      "label": ".getId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L26",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_geteventtype",
+      "label": ".getEventType()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L30",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getuserid",
+      "label": ".getUserId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L33",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getemployeenumber",
+      "label": ".getEmployeeNumber()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L36",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_gettargetid",
+      "label": ".getTargetId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L39",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_gettargettype",
+      "label": ".getTargetType()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L42",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getoldvalue",
+      "label": ".getOldValue()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L45",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getnewvalue",
+      "label": ".getNewValue()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L48",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getipaddress",
+      "label": ".getIpAddress()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L51",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getdescription",
+      "label": ".getDescription()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L54",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getcreatedat",
+      "label": ".getCreatedAt()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L57",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_auditevent",
+      "label": ".AuditEvent()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L61",
+      "metadata": {
+        "kind": "constructor"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "persistence",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "serializable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "getter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "noargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "setter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "creationtimestamp",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "entity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "getter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "setter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "noargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_geteventtype",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getuserid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getemployeenumber",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_gettargetid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_gettargettype",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getoldvalue",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getnewvalue",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L48",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getipaddress",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getdescription",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_getcreatedat",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_domain_model_auditevent_auditevent_auditevent",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java",
+      "source_location": "L61",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": []
+}

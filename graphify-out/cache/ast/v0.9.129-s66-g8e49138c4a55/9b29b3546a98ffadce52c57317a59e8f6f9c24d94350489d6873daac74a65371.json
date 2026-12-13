@@ -1,0 +1,3310 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "label": "AbstractIntegrationTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L46",
+      "metadata": {
+        "type_path": "AbstractIntegrationTest"
+      },
+      "_java_type": {
+        "path": "AbstractIntegrationTest",
+        "package": "com.imputar.shared.infrastructure.test",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.awaitility.Awaitility.await",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post",
+          "com.imputar.identity.application.dto.LoginRequest",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.identity.domain.repository.AccountActivationTokenRepository",
+          "com.imputar.identity.domain.repository.PasswordResetTokenRepository",
+          "com.imputar.identity.domain.repository.UserRepository",
+          "com.imputar.projects.domain.model.Project",
+          "com.imputar.projects.domain.repository.ProjectRepository",
+          "com.imputar.shared.infrastructure.security.JwtTokenProvider",
+          "com.imputar.timetracking.domain.model.TimeEntry",
+          "com.imputar.timetracking.domain.model.TimeEntryStatus",
+          "com.imputar.timetracking.domain.repository.TimeEntryRepository",
+          "java.math.BigDecimal",
+          "java.time.Duration",
+          "java.time.LocalDate",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Tag",
+          "org.springframework.beans.factory.annotation.Autowired",
+          "org.springframework.boot.test.context.SpringBootTest",
+          "org.springframework.http.MediaType",
+          "org.springframework.http.client.SimpleClientHttpRequestFactory",
+          "org.springframework.security.crypto.password.PasswordEncoder",
+          "org.springframework.test.context.DynamicPropertyRegistry",
+          "org.springframework.test.context.DynamicPropertySource",
+          "org.springframework.test.web.servlet.MockMvc",
+          "org.springframework.web.client.RestClient",
+          "org.testcontainers.containers.GenericContainer",
+          "org.testcontainers.containers.wait.strategy.Wait",
+          "org.testcontainers.junit.jupiter.Testcontainers",
+          "org.testcontainers.postgresql.PostgreSQLContainer",
+          "org.testcontainers.utility.DockerImageName",
+          "tools.jackson.databind.JsonNode",
+          "tools.jackson.databind.ObjectMapper"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "tag",
+      "label": "Tag",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "testcontainers",
+      "label": "Testcontainers",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "springboottest",
+      "label": "SpringBootTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "postgresqlcontainer",
+      "label": "PostgreSQLContainer",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "genericcontainer",
+      "label": "GenericContainer",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "mockmvc",
+      "label": "MockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "objectmapper",
+      "label": "ObjectMapper",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "userrepository",
+      "label": "UserRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "accountactivationtokenrepository",
+      "label": "AccountActivationTokenRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "passwordresettokenrepository",
+      "label": "PasswordResetTokenRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "projectrepository",
+      "label": "ProjectRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "timeentryrepository",
+      "label": "TimeEntryRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "jwttokenprovider",
+      "label": "JwtTokenProvider",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "passwordencoder",
+      "label": "PasswordEncoder",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "label": ".configureProperties()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L86",
+      "metadata": {
+        "arity": 1,
+        "signature": "DynamicPropertyRegistry"
+      },
+      "_callable": true
+    },
+    {
+      "id": "dynamicpropertyregistry",
+      "label": "DynamicPropertyRegistry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "dynamicpropertysource",
+      "label": "DynamicPropertySource",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "label": ".clearMaildev()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L107",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "label": ".maildevClient()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L112",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "RestClient",
+      "_callable": true
+    },
+    {
+      "id": "restclient",
+      "label": "RestClient",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "label": ".maildevMessages()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L119",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "jsonnode",
+      "label": "JsonNode",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "label": ".awaitEmailTo()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L124",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "label": ".resetAdminToFirstLogin()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L135",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "label": ".activateAdmin()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L146",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "label": ".createActiveUser()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L156",
+      "metadata": {
+        "arity": 3,
+        "signature": "String,String,SystemRole"
+      },
+      "_java_ret": "User",
+      "_callable": true
+    },
+    {
+      "id": "systemrole",
+      "label": "SystemRole",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "label": ".createFirstLoginUser()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L176",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_java_ret": "User",
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createproject",
+      "label": ".createProject()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L198",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_java_ret": "Project",
+      "_callable": true
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "label": ".createTimeEntry()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L204",
+      "metadata": {
+        "arity": 4,
+        "signature": "User,Project,LocalDate,BigDecimal"
+      },
+      "_java_ret": "TimeEntry",
+      "_callable": true
+    },
+    {
+      "id": "timeentry",
+      "label": "TimeEntry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "label": ".jwtForFirstLogin()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L216",
+      "metadata": {
+        "arity": 1,
+        "signature": "User"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activationtokenof",
+      "label": ".activationTokenOf()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L221",
+      "metadata": {
+        "arity": 1,
+        "signature": "User"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_bearer",
+      "label": ".bearer()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L228",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "label": ".login()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L234",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "await",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "loginrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "accountactivationtokenrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "passwordresettokenrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "userrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "projectrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "jwttokenprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "timeentry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "timeentrystatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "timeentryrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "bigdecimal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "duration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "tag",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "springboottest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "simpleclienthttprequestfactory",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "passwordencoder",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "dynamicpropertyregistry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "dynamicpropertysource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "mockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "restclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "genericcontainer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "wait",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "testcontainers",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "postgresqlcontainer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "dockerimagename",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "jsonnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "objectmapper",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "tag",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "testcontainers",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "springboottest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "postgresqlcontainer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "genericcontainer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L58",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "mockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L68",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "objectmapper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L70",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "userrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "accountactivationtokenrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "passwordresettokenrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L76",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "projectrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L78",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "timeentryrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L80",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "jwttokenprovider",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "passwordencoder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L86",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "target": "dynamicpropertyregistry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L86",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "target": "dynamicpropertysource",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L86",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "target": "restclient",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L112",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L119",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "target": "jsonnode",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L119",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L124",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L135",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L146",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L156",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "target": "systemrole",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L156",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L156",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L176",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L176",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createproject",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L198",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createproject",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L198",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L204",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L204",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L204",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "target": "timeentry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L204",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L216",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L216",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activationtokenof",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L221",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activationtokenof",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L221",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_bearer",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L228",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L234",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L109",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L120",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L128",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_bearer",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L229",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L88",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getJdbcUrl",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L88",
+      "receiver": "POSTGRES",
+      "lang": "java",
+      "receiver_field": "POSTGRES",
+      "receiver_type": "PostgreSQLContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L89",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getUsername",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L89",
+      "receiver": "POSTGRES",
+      "lang": "java",
+      "receiver_field": "POSTGRES",
+      "receiver_type": "PostgreSQLContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L90",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getPassword",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L90",
+      "receiver": "POSTGRES",
+      "lang": "java",
+      "receiver_field": "POSTGRES",
+      "receiver_type": "PostgreSQLContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L91",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getJdbcUrl",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L91",
+      "receiver": "POSTGRES",
+      "lang": "java",
+      "receiver_field": "POSTGRES",
+      "receiver_type": "PostgreSQLContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L92",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getUsername",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L92",
+      "receiver": "POSTGRES",
+      "lang": "java",
+      "receiver_field": "POSTGRES",
+      "receiver_type": "PostgreSQLContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L93",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getPassword",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L93",
+      "receiver": "POSTGRES",
+      "lang": "java",
+      "receiver_field": "POSTGRES",
+      "receiver_type": "PostgreSQLContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L94",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getHost",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L94",
+      "receiver": "MAILDEV",
+      "lang": "java",
+      "receiver_field": "MAILDEV",
+      "receiver_type": "GenericContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L95",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "getMappedPort",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L95",
+      "receiver": "MAILDEV",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "MAILDEV",
+      "receiver_type": "GenericContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L96",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L98",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L99",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L100",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L101",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L102",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L103",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_configureproperties",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L104",
+      "receiver": "registry",
+      "lang": "java",
+      "arity": 2,
+      "receiver_type": "DynamicPropertyRegistry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "callee": "toBodilessEntity",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "retrieve",
+        [
+          "call",
+          "uri",
+          [
+            "call",
+            "delete",
+            [
+              "call",
+              "maildevClient",
+              null,
+              0
+            ],
+            0
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "callee": "retrieve",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "uri",
+        [
+          "call",
+          "delete",
+          [
+            "call",
+            "maildevClient",
+            null,
+            0
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "callee": "uri",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "delete",
+        [
+          "call",
+          "maildevClient",
+          null,
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_clearmaildev",
+      "callee": "delete",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "maildevClient",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "requestFactory",
+        [
+          "call",
+          "baseUrl",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "RestClient"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "callee": "requestFactory",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "baseUrl",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "RestClient"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "callee": "baseUrl",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "RestClient"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L113",
+      "receiver": "RestClient",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "callee": "getHost",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L114",
+      "receiver": "MAILDEV",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "MAILDEV",
+      "receiver_type": "GenericContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "callee": "getMappedPort",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L114",
+      "receiver": "MAILDEV",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "MAILDEV",
+      "receiver_type": "GenericContainer"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevclient",
+      "callee": "SimpleClientHttpRequestFactory",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L115",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "callee": "body",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "retrieve",
+        [
+          "call",
+          "uri",
+          [
+            "call",
+            "get",
+            [
+              "call",
+              "maildevClient",
+              null,
+              0
+            ],
+            0
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "callee": "retrieve",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "uri",
+        [
+          "call",
+          "get",
+          [
+            "call",
+            "maildevClient",
+            null,
+            0
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "callee": "uri",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        [
+          "call",
+          "maildevClient",
+          null,
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "callee": "get",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "maildevClient",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_maildevmessages",
+      "callee": "readValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L121",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "objectMapper",
+      "receiver_type": "ObjectMapper"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "untilAsserted",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L125",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "atMost",
+        [
+          "call",
+          "await",
+          null,
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "atMost",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L125",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "await",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "await",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L125",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "ofSeconds",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L126",
+      "receiver": "Duration",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "anySatisfy",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L130",
+      "receiver": "message",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "asString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_awaitemailto",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L131",
+      "receiver": "message",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L136",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L136",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "changePassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L137",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L137",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "setFirstLogin",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L138",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "setActive",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L139",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "setSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L140",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "setEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L141",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L142",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "deleteByUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L143",
+      "receiver": "accountActivationTokenRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "accountActivationTokenRepository",
+      "receiver_type": "AccountActivationTokenRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_resetadmintofirstlogin",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L143",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L147",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L147",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "completeActivation",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L148",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L148",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "setActive",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L149",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "setSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L150",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "setEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L151",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L152",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "deleteByUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L153",
+      "receiver": "accountActivationTokenRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "accountActivationTokenRepository",
+      "receiver_type": "AccountActivationTokenRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activateadmin",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L153",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "orElseGet",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L158",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L158",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L161",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L164",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "setActive",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L168",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "setSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L169",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "completeActivation",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L170",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L170",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L171",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "deleteByUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L172",
+      "receiver": "accountActivationTokenRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "accountActivationTokenRepository",
+      "receiver_type": "AccountActivationTokenRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createactiveuser",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L172",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "orElseGet",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L178",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L178",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L181",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L184",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "changePassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L188",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "encode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L188",
+      "receiver": "passwordEncoder",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "passwordEncoder",
+      "receiver_type": "PasswordEncoder"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "setFirstLogin",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L189",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "setActive",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L190",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "setSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L191",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "setEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L192",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L193",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "deleteByUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L194",
+      "receiver": "accountActivationTokenRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "accountActivationTokenRepository",
+      "receiver_type": "AccountActivationTokenRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createfirstloginuser",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L194",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createproject",
+      "callee": "orElseGet",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L199",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findByCode",
+        [
+          "field_type",
+          "projectRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createproject",
+      "callee": "findByCode",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L199",
+      "receiver": "projectRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "projectRepository",
+      "receiver_type": "ProjectRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createproject",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L201",
+      "receiver": "projectRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "projectRepository",
+      "receiver_type": "ProjectRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createproject",
+      "callee": "Project",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L201",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L206",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "timeEntryRepository",
+      "receiver_type": "TimeEntryRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L207",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        [
+          "call",
+          "hours",
+          [
+            "call",
+            "entryDate",
+            [
+              "call",
+              "projectId",
+              [
+                "call",
+                "userId",
+                [
+                  "call",
+                  "builder",
+                  [
+                    "type",
+                    "TimeEntry"
+                  ],
+                  0
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "status",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L207",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "hours",
+        [
+          "call",
+          "entryDate",
+          [
+            "call",
+            "projectId",
+            [
+              "call",
+              "userId",
+              [
+                "call",
+                "builder",
+                [
+                  "type",
+                  "TimeEntry"
+                ],
+                0
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "hours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L207",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "entryDate",
+        [
+          "call",
+          "projectId",
+          [
+            "call",
+            "userId",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "TimeEntry"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "entryDate",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L207",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "projectId",
+        [
+          "call",
+          "userId",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "TimeEntry"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "projectId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L207",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "userId",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "TimeEntry"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "userId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L207",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "TimeEntry"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L207",
+      "receiver": "TimeEntry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L208",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_createtimeentry",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L209",
+      "receiver": "project",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "callee": "generateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L217",
+      "receiver": "jwtTokenProvider",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "jwtTokenProvider",
+      "receiver_type": "JwtTokenProvider"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L218",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L218",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "callee": "name",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L218",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getSystemRole",
+        [
+          "type",
+          "User"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_jwtforfirstlogin",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L218",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activationtokenof",
+      "callee": "getToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L222",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "orElseThrow",
+        [
+          "call",
+          "findTopByUserIdAndUsedFalseOrderByCreatedAtDesc",
+          [
+            "field_type",
+            "accountActivationTokenRepository"
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activationtokenof",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L222",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findTopByUserIdAndUsedFalseOrderByCreatedAtDesc",
+        [
+          "field_type",
+          "accountActivationTokenRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activationtokenof",
+      "callee": "findTopByUserIdAndUsedFalseOrderByCreatedAtDesc",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L222",
+      "receiver": "accountActivationTokenRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "accountActivationTokenRepository",
+      "receiver_type": "AccountActivationTokenRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_activationtokenof",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L223",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_bearer",
+      "callee": "isNotBlank",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L230",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_bearer",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L230",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "LoginRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L235",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "setEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L236",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "setPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L237",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "getContentAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L240",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getResponse",
+        [
+          "call",
+          "andReturn",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "getResponse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L240",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "andReturn",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "andReturn",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L240",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L240",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "mockMvc",
+      "receiver_type": "MockMvc"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L242",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L242",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L242",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L244",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "objectMapper",
+      "receiver_type": "ObjectMapper"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "asString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L249",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "path",
+        [
+          "call",
+          "path",
+          [
+            "call",
+            "readTree",
+            [
+              "field_type",
+              "objectMapper"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L249",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "path",
+        [
+          "call",
+          "readTree",
+          [
+            "field_type",
+            "objectMapper"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L249",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "readTree",
+        [
+          "field_type",
+          "objectMapper"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_abstractintegrationtest_abstractintegrationtest_login",
+      "callee": "readTree",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "source_location": "L249",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "objectMapper",
+      "receiver_type": "ObjectMapper"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "AbstractIntegrationTest",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "fields": {
+        "POSTGRES": "PostgreSQLContainer",
+        "MAILDEV": "GenericContainer",
+        "mockMvc": "MockMvc",
+        "objectMapper": "ObjectMapper",
+        "userRepository": "UserRepository",
+        "accountActivationTokenRepository": "AccountActivationTokenRepository",
+        "passwordResetTokenRepository": "PasswordResetTokenRepository",
+        "projectRepository": "ProjectRepository",
+        "timeEntryRepository": "TimeEntryRepository",
+        "jwtTokenProvider": "JwtTokenProvider",
+        "passwordEncoder": "PasswordEncoder"
+      },
+      "type_path": "AbstractIntegrationTest",
+      "namespace": ""
+    },
+    {
+      "lang": "java_static",
+      "class_label": "AbstractIntegrationTest",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java",
+      "fields": {
+        "POSTGRES": "PostgreSQLContainer",
+        "MAILDEV": "GenericContainer"
+      },
+      "type_path": "AbstractIntegrationTest",
+      "namespace": ""
+    }
+  ]
+}

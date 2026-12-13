@@ -1,0 +1,246 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "label": "UserPresenceService.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice",
+      "label": "UserPresenceService",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L15",
+      "metadata": {
+        "type_path": "UserPresenceService"
+      },
+      "_java_type": {
+        "path": "UserPresenceService",
+        "package": "com.imputar.identity.application",
+        "imports": [
+          "com.imputar.identity.domain.repository.UserRepository",
+          "java.time.OffsetDateTime",
+          "java.util.UUID",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.stereotype.Service",
+          "org.springframework.transaction.annotation.Transactional"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserPresenceService.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserPresenceService.java"
+    },
+    {
+      "id": "userrepository",
+      "label": "UserRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserPresenceService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice_markseen",
+      "label": ".markSeen()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L24",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "transactional",
+      "label": "Transactional",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserPresenceService.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "target": "userrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "target": "service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "target": "transactional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice",
+      "target": "service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice",
+      "target": "userrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice_markseen",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice_markseen",
+      "target": "transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice_markseen",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L26",
+      "receiver": "OffsetDateTime",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice_markseen",
+      "callee": "minusSeconds",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L27",
+      "receiver": "now",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_application_userpresenceservice_userpresenceservice_markseen",
+      "callee": "touchLastSeenAt",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "source_location": "L28",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserPresenceService",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/application/UserPresenceService.java",
+      "fields": {
+        "userRepository": "UserRepository"
+      },
+      "type_path": "UserPresenceService",
+      "namespace": ""
+    }
+  ]
+}

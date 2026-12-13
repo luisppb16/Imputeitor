@@ -1,0 +1,706 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "label": "ReportController.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "label": "ReportController",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L29",
+      "metadata": {
+        "type_path": "ReportController"
+      },
+      "_java_type": {
+        "path": "ReportController",
+        "package": "com.imputar.reporting.infrastructure.web",
+        "imports": [
+          "com.imputar.reporting.application.ReportApplicationService",
+          "com.imputar.shared.infrastructure.security.AppUserDetails",
+          "jakarta.servlet.http.HttpServletRequest",
+          "java.io.IOException",
+          "java.time.LocalDate",
+          "java.util.Locale",
+          "java.util.Map",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.format.annotation.DateTimeFormat",
+          "org.springframework.http.ContentDisposition",
+          "org.springframework.http.HttpHeaders",
+          "org.springframework.http.MediaType",
+          "org.springframework.http.ResponseEntity",
+          "org.springframework.security.access.prepost.PreAuthorize",
+          "org.springframework.security.core.annotation.AuthenticationPrincipal",
+          "org.springframework.web.bind.annotation.PostMapping",
+          "org.springframework.web.bind.annotation.RequestBody",
+          "org.springframework.web.bind.annotation.RequestMapping",
+          "org.springframework.web.bind.annotation.RequestParam",
+          "org.springframework.web.bind.annotation.RestController"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "restcontroller",
+      "label": "RestController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "requestmapping",
+      "label": "RequestMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "preauthorize",
+      "label": "PreAuthorize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "reportapplicationservice",
+      "label": "ReportApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "label": ".exportReport()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L36",
+      "metadata": {
+        "arity": 6,
+        "signature": "LocalDate,LocalDate,String,Map,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "appuserdetails",
+      "label": "AppUserDetails",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "httpservletrequest",
+      "label": "HttpServletRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "responseentity",
+      "label": "ResponseEntity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    },
+    {
+      "id": "postmapping",
+      "label": "PostMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "reportapplicationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "appuserdetails",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "httpservletrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "ioexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "locale",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "map",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "datetimeformat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "contentdisposition",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "httpheaders",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "responseentity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "preauthorize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "authenticationprincipal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "postmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "requestbody",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "requestmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "requestparam",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "restcontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "target": "restcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "target": "requestmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "target": "reportapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "toLowerCase",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "trim",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L45",
+      "receiver": "format",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "equals",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L46",
+      "receiver": "normalizedFormat",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "generatePdfReport",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L49",
+      "receiver": "reportService",
+      "lang": "java",
+      "arity": 5,
+      "receiver_field": "reportService",
+      "receiver_type": "ReportApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L50",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L50",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "generateXlsxReport",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L51",
+      "receiver": "reportService",
+      "lang": "java",
+      "arity": 5,
+      "receiver_field": "reportService",
+      "receiver_type": "ReportApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L52",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L52",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "HttpHeaders",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L54",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "setContentType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L55",
+      "receiver": "headers",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "HttpHeaders"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "parseMediaType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L58",
+      "receiver": "MediaType",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "setContentDisposition",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L60",
+      "receiver": "headers",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "HttpHeaders"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "filename",
+        [
+          "call",
+          "attachment",
+          [
+            "type",
+            "ContentDisposition"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "filename",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "attachment",
+        [
+          "type",
+          "ContentDisposition"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "attachment",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L60",
+      "receiver": "ContentDisposition",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "body",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "headers",
+        [
+          "call",
+          "ok",
+          [
+            "type",
+            "ResponseEntity"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "headers",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "ok",
+        [
+          "type",
+          "ResponseEntity"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_reportcontroller_reportcontroller_exportreport",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "source_location": "L61",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "ReportController",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java",
+      "fields": {
+        "reportService": "ReportApplicationService"
+      },
+      "type_path": "ReportController",
+      "namespace": ""
+    }
+  ]
+}

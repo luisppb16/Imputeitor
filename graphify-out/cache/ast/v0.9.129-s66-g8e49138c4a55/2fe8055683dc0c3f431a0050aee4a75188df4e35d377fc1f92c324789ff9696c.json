@@ -1,0 +1,454 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "label": "UserDetailsServiceImpl.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl",
+      "label": "UserDetailsServiceImpl",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L18",
+      "metadata": {
+        "type_path": "UserDetailsServiceImpl"
+      },
+      "_java_type": {
+        "path": "UserDetailsServiceImpl",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.identity.domain.repository.UserRepository",
+          "java.util.List",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.security.core.authority.SimpleGrantedAuthority",
+          "org.springframework.security.core.userdetails.UserDetails",
+          "org.springframework.security.core.userdetails.UserDetailsService",
+          "org.springframework.security.core.userdetails.UsernameNotFoundException",
+          "org.springframework.stereotype.Service"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "userdetailsservice",
+      "label": "UserDetailsService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java"
+    },
+    {
+      "id": "userrepository",
+      "label": "UserRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "label": ".loadUserByUsername()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L24",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_java_ret": "UserDetails",
+      "_callable": true
+    },
+    {
+      "id": "userdetails",
+      "label": "UserDetails",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java"
+    },
+    {
+      "id": "override",
+      "label": "Override",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "userrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "simplegrantedauthority",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "userdetails",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "userdetailsservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "usernamenotfoundexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl",
+      "target": "userdetailsservice",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl",
+      "target": "service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl",
+      "target": "userrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "target": "userdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "target": "override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L27",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumberAndActiveTrue",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "findByEmployeeNumberAndActiveTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L27",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "userRepository",
+      "receiver_type": "UserRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "UsernameNotFoundException",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L30",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "AppUserDetails",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L32",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L33",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L34",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "getPasswordHash",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L35",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "name",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getSystemRole",
+        [
+          "type",
+          "User"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L36",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "isFirstLogin",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L37",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L38",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "SimpleGrantedAuthority",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "name",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getSystemRole",
+        [
+          "type",
+          "User"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpl_userdetailsserviceimpl_loaduserbyusername",
+      "callee": "getSystemRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "source_location": "L38",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserDetailsServiceImpl",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java",
+      "fields": {
+        "userRepository": "UserRepository"
+      },
+      "type_path": "UserDetailsServiceImpl",
+      "namespace": ""
+    }
+  ]
+}

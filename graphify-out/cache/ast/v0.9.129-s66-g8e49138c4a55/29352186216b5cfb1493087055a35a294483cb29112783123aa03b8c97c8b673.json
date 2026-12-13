@@ -1,0 +1,72 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_java",
+      "label": "SystemRole.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole",
+      "label": "SystemRole",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java",
+      "source_location": "L8",
+      "metadata": {
+        "type_path": "SystemRole"
+      },
+      "_java_type": {
+        "path": "SystemRole",
+        "package": "com.imputar.identity.domain.model",
+        "imports": []
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole_admin",
+      "label": "ADMIN",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java",
+      "source_location": "L9"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole_user",
+      "label": "USER",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java",
+      "source_location": "L10"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole_admin",
+      "relation": "case_of",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_systemrole_systemrole_user",
+      "relation": "case_of",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java",
+      "source_location": "L10",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": []
+}

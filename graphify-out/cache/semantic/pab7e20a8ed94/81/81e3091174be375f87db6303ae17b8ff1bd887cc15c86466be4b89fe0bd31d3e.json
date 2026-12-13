@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {
+      "id": "frontend_src_assets_vite_logo",
+      "label": "Vite Logo SVG Asset (Purple Recolor)",
+      "file_type": "image",
+      "source_file": "frontend/src/assets/vite.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Luis Paolo Pepe Barra (@LuisPPB16)",
+      "contributor": null
+    }
+  ],
+  "edges": [],
+  "hyperedges": []
+}

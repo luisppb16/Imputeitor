@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_java",
+      "label": "ApprovalRequest.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_approvalrequest",
+      "label": "ApprovalRequest",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L12",
+      "metadata": {
+        "type_path": "ApprovalRequest"
+      },
+      "_java_type": {
+        "path": "ApprovalRequest",
+        "package": "com.imputar.timetracking.application.dto",
+        "imports": [
+          "com.imputar.timetracking.domain.model.TimeEntryStatus",
+          "jakarta.validation.constraints.NotNull",
+          "lombok.Data"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java"
+    },
+    {
+      "id": "timeentrystatus",
+      "label": "TimeEntryStatus",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_java",
+      "target": "timeentrystatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_java",
+      "target": "notnull",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_java",
+      "target": "data",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_approvalrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_approvalrequest",
+      "target": "data",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_approvalrequest_approvalrequest",
+      "target": "timeentrystatus",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "field"
+    }
+  ],
+  "raw_calls": [],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "ApprovalRequest",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java",
+      "fields": {
+        "status": "TimeEntryStatus"
+      },
+      "type_path": "ApprovalRequest",
+      "namespace": ""
+    }
+  ]
+}

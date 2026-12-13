@@ -1,0 +1,1304 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "label": "ProjectController.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "label": "ProjectController",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L23",
+      "metadata": {
+        "type_path": "ProjectController"
+      },
+      "_java_type": {
+        "path": "ProjectController",
+        "package": "com.imputar.projects.infrastructure.web",
+        "imports": [
+          "com.imputar.projects.application.ProjectApplicationService",
+          "com.imputar.projects.application.dto.*",
+          "com.imputar.shared.infrastructure.security.AppUserDetails",
+          "com.imputar.shared.infrastructure.web.ApiResponse",
+          "jakarta.servlet.http.HttpServletRequest",
+          "jakarta.validation.Valid",
+          "java.io.IOException",
+          "java.util.*",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.http.ResponseEntity",
+          "org.springframework.security.access.prepost.PreAuthorize",
+          "org.springframework.security.core.annotation.AuthenticationPrincipal",
+          "org.springframework.web.bind.annotation.*",
+          "org.springframework.web.multipart.MultipartFile"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "restcontroller",
+      "label": "RestController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "requestmapping",
+      "label": "RequestMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "projectapplicationservice",
+      "label": "ProjectApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "label": ".list()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L29",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "responseentity",
+      "label": "ResponseEntity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "apiresponse",
+      "label": "ApiResponse",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "projectdto",
+      "label": "ProjectDto",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "getmapping",
+      "label": "GetMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "label": ".listAll()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L34",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "preauthorize",
+      "label": "PreAuthorize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "label": ".create()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "metadata": {
+        "arity": 3,
+        "signature": "CreateProjectRequest,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "createprojectrequest",
+      "label": "CreateProjectRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "appuserdetails",
+      "label": "AppUserDetails",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "httpservletrequest",
+      "label": "HttpServletRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "postmapping",
+      "label": "PostMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "metadata": {
+        "arity": 4,
+        "signature": "UUID,UpdateProjectRequest,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "updateprojectrequest",
+      "label": "UpdateProjectRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "putmapping",
+      "label": "PutMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "label": ".bulkImport()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "metadata": {
+        "arity": 3,
+        "signature": "MultipartFile,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "multipartfile",
+      "label": "MultipartFile",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "label": ".getConfig()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L74",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "weeklytargetconfigdto",
+      "label": "WeeklyTargetConfigDto",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "label": ".updateConfig()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "metadata": {
+        "arity": 3,
+        "signature": "WeeklyTargetConfigDto,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "projectapplicationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "dto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "appuserdetails",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "apiresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "httpservletrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "valid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "ioexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "util",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "responseentity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "preauthorize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "authenticationprincipal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "annotation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "multipartfile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "restcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "requestmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "projectapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "target": "projectdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "target": "projectdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "createprojectrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "projectdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "updateprojectrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "projectdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "putmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "target": "multipartfile",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "target": "weeklytargetconfigdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "weeklytargetconfigdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "weeklytargetconfigdto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "putmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L79",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L31",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L31",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_list",
+      "callee": "listActiveProjects",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L31",
+      "receiver": "projectService",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "projectService",
+      "receiver_type": "ProjectApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L37",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L37",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_listall",
+      "callee": "listAllProjects",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L37",
+      "receiver": "projectService",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "projectService",
+      "receiver_type": "ProjectApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L46",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L47",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "callee": "createProject",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L47",
+      "receiver": "projectService",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "projectService",
+      "receiver_type": "ProjectApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L47",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_create",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L47",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L57",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L58",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "callee": "updateProject",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L59",
+      "receiver": "projectService",
+      "lang": "java",
+      "arity": 4,
+      "receiver_field": "projectService",
+      "receiver_type": "ProjectApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L59",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_update",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L59",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L69",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "callee": "bulkImportProjects",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L70",
+      "receiver": "projectService",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "projectService",
+      "receiver_type": "ProjectApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "callee": "getInputStream",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L71",
+      "receiver": "file",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "MultipartFile"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L71",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_bulkimport",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L71",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L76",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L76",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_getconfig",
+      "callee": "getWeeklyTargetConfig",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L76",
+      "receiver": "projectService",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "projectService",
+      "receiver_type": "ProjectApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L85",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L86",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "callee": "updateWeeklyTargetConfig",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L87",
+      "receiver": "projectService",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "projectService",
+      "receiver_type": "ProjectApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L87",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_projects_infrastructure_web_projectcontroller_projectcontroller_updateconfig",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "source_location": "L87",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "ProjectController",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java",
+      "fields": {
+        "projectService": "ProjectApplicationService"
+      },
+      "type_path": "ProjectController",
+      "namespace": ""
+    }
+  ]
+}

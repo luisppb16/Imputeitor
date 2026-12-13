@@ -1,0 +1,1082 @@
+{
+  ".coverage-ratchet.json": {
+    "mtime": 1795994229.702,
+    "seen": 1797160460.675752,
+    "ast_hash": "f76ef1505e701c33baeaf4d3f8b15720",
+    "semantic_hash": "f76ef1505e701c33baeaf4d3f8b15720"
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1795996826.802893,
+    "seen": 1797160460.675756,
+    "ast_hash": "3147818dc3d333191c09a871363fdfbb",
+    "semantic_hash": "3147818dc3d333191c09a871363fdfbb"
+  },
+  "backend/src/main/java/com/imputar/ImputeitorApplication.java": {
+    "mtime": 1773964388.6099586,
+    "seen": 1797160460.6757581,
+    "ast_hash": "fb2dcefc07377fee304976a6afcf19a3",
+    "semantic_hash": "fb2dcefc07377fee304976a6afcf19a3"
+  },
+  "backend/src/main/java/com/imputar/identity/application/AccountActivationService.java": {
+    "mtime": 1795983020.7016172,
+    "seen": 1797160460.675759,
+    "ast_hash": "1dcdbbd89d34367d344a83caf657ef94",
+    "semantic_hash": "1dcdbbd89d34367d344a83caf657ef94"
+  },
+  "backend/src/main/java/com/imputar/identity/application/AuthApplicationService.java": {
+    "mtime": 1795983028.2852151,
+    "seen": 1797160460.675759,
+    "ast_hash": "81b0016a7b3e405d09d2dc81fac266fb",
+    "semantic_hash": "81b0016a7b3e405d09d2dc81fac266fb"
+  },
+  "backend/src/main/java/com/imputar/identity/application/HierarchyApplicationService.java": {
+    "mtime": 1775946966.627273,
+    "seen": 1797160460.67576,
+    "ast_hash": "b4ece2f71447476cde8603daa667cd83",
+    "semantic_hash": "b4ece2f71447476cde8603daa667cd83"
+  },
+  "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java": {
+    "mtime": 1795984395.0415454,
+    "seen": 1797160460.675761,
+    "ast_hash": "ebd5dd3da36f334da6176320086462df",
+    "semantic_hash": "ebd5dd3da36f334da6176320086462df"
+  },
+  "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java": {
+    "mtime": 1773964388.5494576,
+    "seen": 1797160460.675761,
+    "ast_hash": "2c5abf4ce16bb30d34f95b593decc838",
+    "semantic_hash": "2c5abf4ce16bb30d34f95b593decc838"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ActivateAccountRequest.java": {
+    "mtime": 1795958849.879107,
+    "seen": 1797160460.675762,
+    "ast_hash": "fe0f5e335776ee25d0f0820f974a965f",
+    "semantic_hash": "fe0f5e335776ee25d0f0820f974a965f"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/BulkImportResult.java": {
+    "mtime": 1773964388.5778978,
+    "seen": 1797160460.675762,
+    "ast_hash": "5cff088bfdb967abac17a9bfafedc45b",
+    "semantic_hash": "5cff088bfdb967abac17a9bfafedc45b"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ChangePasswordRequest.java": {
+    "mtime": 1795958853.7966778,
+    "seen": 1797160460.675763,
+    "ast_hash": "2f28ed28dbf2fe0b7e199b2dd821541b",
+    "semantic_hash": "2f28ed28dbf2fe0b7e199b2dd821541b"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/CreateHierarchyLinkRequest.java": {
+    "mtime": 1773964388.5651362,
+    "seen": 1797160460.675764,
+    "ast_hash": "37b640fa6b07cf8c6fd8def61bb28cf3",
+    "semantic_hash": "37b640fa6b07cf8c6fd8def61bb28cf3"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/CreateUserRequest.java": {
+    "mtime": 1795977076.003,
+    "seen": 1797160460.675764,
+    "ast_hash": "98ae039c63e25400ca658472e30c2c4d",
+    "semantic_hash": "98ae039c63e25400ca658472e30c2c4d"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ForgotPasswordRequest.java": {
+    "mtime": 1795958853.732547,
+    "seen": 1797160460.675765,
+    "ast_hash": "15b09d055a094dcb2dab61b23334584e",
+    "semantic_hash": "15b09d055a094dcb2dab61b23334584e"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/HierarchyLinkDto.java": {
+    "mtime": 1773964388.5879502,
+    "seen": 1797160460.675765,
+    "ast_hash": "9f200a78d9b6f79ac4631cfd5a0d7db9",
+    "semantic_hash": "9f200a78d9b6f79ac4631cfd5a0d7db9"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/LoginRequest.java": {
+    "mtime": 1795958853.6336646,
+    "seen": 1797160460.675766,
+    "ast_hash": "1a31d4057d0503fbe2acab48135fa667",
+    "semantic_hash": "1a31d4057d0503fbe2acab48135fa667"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/LoginResponse.java": {
+    "mtime": 1795958853.5711703,
+    "seen": 1797160460.675766,
+    "ast_hash": "ec8bca0d9a7bfe02a6b6495861f9a083",
+    "semantic_hash": "ec8bca0d9a7bfe02a6b6495861f9a083"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ResendActivationRequest.java": {
+    "mtime": 1795958849.9699957,
+    "seen": 1797160460.675767,
+    "ast_hash": "f1e72a5d0b1e98701f11d0c89b3e0b05",
+    "semantic_hash": "f1e72a5d0b1e98701f11d0c89b3e0b05"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ResetPasswordRequest.java": {
+    "mtime": 1773964388.5638254,
+    "seen": 1797160460.6757681,
+    "ast_hash": "bb5bbd4442e4c3421ab3aa88f3412af4",
+    "semantic_hash": "bb5bbd4442e4c3421ab3aa88f3412af4"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/UpdateUserRequest.java": {
+    "mtime": 1775946966.5561838,
+    "seen": 1797160460.6757681,
+    "ast_hash": "5455253310e7fff3b8986db6317a10c1",
+    "semantic_hash": "5455253310e7fff3b8986db6317a10c1"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/UserDto.java": {
+    "mtime": 1773964388.4926472,
+    "seen": 1797160460.675769,
+    "ast_hash": "f98eb911098f59388dede16c230450eb",
+    "semantic_hash": "f98eb911098f59388dede16c230450eb"
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/UserStatsDto.java": {
+    "mtime": 1773964388.5249426,
+    "seen": 1797160460.675769,
+    "ast_hash": "401a969054b122eabf9e9beddd0bdb9b",
+    "semantic_hash": "401a969054b122eabf9e9beddd0bdb9b"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java": {
+    "mtime": 1795977858.5487454,
+    "seen": 1797160460.67577,
+    "ast_hash": "4b3f1b25a98b0d9ae03a2bc2ff319999",
+    "semantic_hash": "4b3f1b25a98b0d9ae03a2bc2ff319999"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java": {
+    "mtime": 1795977858.3770375,
+    "seen": 1797160460.675771,
+    "ast_hash": "616bffaefaacce474bb6d375ff11951d",
+    "semantic_hash": "616bffaefaacce474bb6d375ff11951d"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/HierarchyLink.java": {
+    "mtime": 1795977858.4684474,
+    "seen": 1797160460.675771,
+    "ast_hash": "087e36f1751da4970d70aead3e2b05d9",
+    "semantic_hash": "087e36f1751da4970d70aead3e2b05d9"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/PasswordResetToken.java": {
+    "mtime": 1795977858.5768354,
+    "seen": 1797160460.675772,
+    "ast_hash": "c4945dfb225e174e128a156568963efa",
+    "semantic_hash": "c4945dfb225e174e128a156568963efa"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java": {
+    "mtime": 1773964388.550838,
+    "seen": 1797160460.675772,
+    "ast_hash": "2cd5b9f13f31a4f0bc5d0511bba42298",
+    "semantic_hash": "2cd5b9f13f31a4f0bc5d0511bba42298"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/User.java": {
+    "mtime": 1795958853.4819703,
+    "seen": 1797160460.675773,
+    "ast_hash": "7497fcafe964e29d0d5761c6a558d5a1",
+    "semantic_hash": "7497fcafe964e29d0d5761c6a558d5a1"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/AccountActivationTokenRepository.java": {
+    "mtime": 1795982346.320698,
+    "seen": 1797160460.675773,
+    "ast_hash": "f147f0cfaa4e7644141b2d0204bec509",
+    "semantic_hash": "f147f0cfaa4e7644141b2d0204bec509"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyHistoryRepository.java": {
+    "mtime": 1773964388.5313628,
+    "seen": 1797160460.6757739,
+    "ast_hash": "1607af17cec1baab71f0d06c677d8328",
+    "semantic_hash": "1607af17cec1baab71f0d06c677d8328"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java": {
+    "mtime": 1775946966.6555033,
+    "seen": 1797160460.675775,
+    "ast_hash": "a12ab8379e550a1838638a90a40faf35",
+    "semantic_hash": "a12ab8379e550a1838638a90a40faf35"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java": {
+    "mtime": 1773964388.5695164,
+    "seen": 1797160460.675775,
+    "ast_hash": "e1172441300b746d5e685d4b2cf33c1b",
+    "semantic_hash": "e1172441300b746d5e685d4b2cf33c1b"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java": {
+    "mtime": 1795977076.03,
+    "seen": 1797160460.675776,
+    "ast_hash": "2fd5e8746f9afd0f422b73cc831f8297",
+    "semantic_hash": "2fd5e8746f9afd0f422b73cc831f8297"
+  },
+  "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java": {
+    "mtime": 1795977873.9012578,
+    "seen": 1797160460.675776,
+    "ast_hash": "90d5d99621eb1f4f46dfee5e8563170e",
+    "semantic_hash": "90d5d99621eb1f4f46dfee5e8563170e"
+  },
+  "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java": {
+    "mtime": 1795958867.1168287,
+    "seen": 1797160460.675777,
+    "ast_hash": "4c72624ee1b02da94fec9e638f98231b",
+    "semantic_hash": "4c72624ee1b02da94fec9e638f98231b"
+  },
+  "backend/src/main/java/com/imputar/identity/infrastructure/web/HierarchyController.java": {
+    "mtime": 1775946966.5809052,
+    "seen": 1797160460.675777,
+    "ast_hash": "ae235216372cd6df97e068dc4fdf85e9",
+    "semantic_hash": "ae235216372cd6df97e068dc4fdf85e9"
+  },
+  "backend/src/main/java/com/imputar/identity/infrastructure/web/UserController.java": {
+    "mtime": 1795959287.046121,
+    "seen": 1797160460.6757782,
+    "ast_hash": "384c8072c6ce5e903578efde2486a3bc",
+    "semantic_hash": "384c8072c6ce5e903578efde2486a3bc"
+  },
+  "backend/src/main/java/com/imputar/notification/application/EmailApplicationService.java": {
+    "mtime": 1795983013.4997292,
+    "seen": 1797160460.6757782,
+    "ast_hash": "9a877a5057dc8d7f4274a3b7c28470c9",
+    "semantic_hash": "9a877a5057dc8d7f4274a3b7c28470c9"
+  },
+  "backend/src/main/java/com/imputar/projects/application/ProjectApplicationService.java": {
+    "mtime": 1795982356.0644605,
+    "seen": 1797160460.675779,
+    "ast_hash": "b0ce4d1ffdb1b0d7bcca1801efe973b1",
+    "semantic_hash": "b0ce4d1ffdb1b0d7bcca1801efe973b1"
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java": {
+    "mtime": 1773964388.573401,
+    "seen": 1797160460.675779,
+    "ast_hash": "39c20079263f5eef2b16ac1ee57e7e40",
+    "semantic_hash": "39c20079263f5eef2b16ac1ee57e7e40"
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/ProjectDto.java": {
+    "mtime": 1773964388.4771173,
+    "seen": 1797160460.67578,
+    "ast_hash": "057b4838eb8724fe4f6b01f5d2eaf9bf",
+    "semantic_hash": "057b4838eb8724fe4f6b01f5d2eaf9bf"
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/UpdateProjectRequest.java": {
+    "mtime": 1775946966.576647,
+    "seen": 1797160460.67578,
+    "ast_hash": "7d647dab10d792a2f2b32f3c90a408b8",
+    "semantic_hash": "7d647dab10d792a2f2b32f3c90a408b8"
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/WeeklyTargetConfigDto.java": {
+    "mtime": 1775946966.6697514,
+    "seen": 1797160460.675781,
+    "ast_hash": "8846ee76dc8678cf41c3e8f5d2e1e312",
+    "semantic_hash": "8846ee76dc8678cf41c3e8f5d2e1e312"
+  },
+  "backend/src/main/java/com/imputar/projects/domain/model/Project.java": {
+    "mtime": 1775946966.6360106,
+    "seen": 1797160460.675782,
+    "ast_hash": "76ec814245d23329601a37dd10bb46ab",
+    "semantic_hash": "76ec814245d23329601a37dd10bb46ab"
+  },
+  "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java": {
+    "mtime": 1795979450.509,
+    "seen": 1797160460.675782,
+    "ast_hash": "f4de66f22aef3bd3f8cc199f9d11cece",
+    "semantic_hash": "f4de66f22aef3bd3f8cc199f9d11cece"
+  },
+  "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java": {
+    "mtime": 1773964388.4755077,
+    "seen": 1797160460.675783,
+    "ast_hash": "506b6614cd09cadbb857514bcc5e30e5",
+    "semantic_hash": "506b6614cd09cadbb857514bcc5e30e5"
+  },
+  "backend/src/main/java/com/imputar/projects/domain/repository/WeeklyTargetConfigRepository.java": {
+    "mtime": 1775944122.2898679,
+    "seen": 1797160460.6757839,
+    "ast_hash": "b11b328d562a58e89c11722f8b6438ed",
+    "semantic_hash": "b11b328d562a58e89c11722f8b6438ed"
+  },
+  "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java": {
+    "mtime": 1775944122.2901316,
+    "seen": 1797160460.6757839,
+    "ast_hash": "bcb08b6825ce5ff31e39064090169e42",
+    "semantic_hash": "bcb08b6825ce5ff31e39064090169e42"
+  },
+  "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java": {
+    "mtime": 1795979450.516,
+    "seen": 1797160460.675785,
+    "ast_hash": "883dca3cc6dbb23dc1b98a7d3058e1cf",
+    "semantic_hash": "883dca3cc6dbb23dc1b98a7d3058e1cf"
+  },
+  "backend/src/main/java/com/imputar/reporting/application/AuditLogEntry.java": {
+    "mtime": 1775946966.6103227,
+    "seen": 1797160460.675785,
+    "ast_hash": "5b65487a79bd754d7e3494344455f836",
+    "semantic_hash": "5b65487a79bd754d7e3494344455f836"
+  },
+  "backend/src/main/java/com/imputar/reporting/application/ReportApplicationService.java": {
+    "mtime": 1795977873.8841927,
+    "seen": 1797160460.675786,
+    "ast_hash": "375f22f56ad24ab7158a79330356e29b",
+    "semantic_hash": "375f22f56ad24ab7158a79330356e29b"
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/model/AuditConfig.java": {
+    "mtime": 1795979450.529,
+    "seen": 1797160460.675786,
+    "ast_hash": "208a634f49d193cbacc0e6a8dcfc5cf9",
+    "semantic_hash": "208a634f49d193cbacc0e6a8dcfc5cf9"
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java": {
+    "mtime": 1795979450.539,
+    "seen": 1797160460.675787,
+    "ast_hash": "177ba6efbb2957e7562a8d4814b96d06",
+    "semantic_hash": "177ba6efbb2957e7562a8d4814b96d06"
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/model/AuditEventType.java": {
+    "mtime": 1795958919.5309267,
+    "seen": 1797160460.675787,
+    "ast_hash": "7fe588f57cf897bb6fcced1a9e0bc9d9",
+    "semantic_hash": "7fe588f57cf897bb6fcced1a9e0bc9d9"
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/repository/AuditConfigRepository.java": {
+    "mtime": 1773964388.466997,
+    "seen": 1797160460.675788,
+    "ast_hash": "6538682fb8edfeda215a4db9671407d5",
+    "semantic_hash": "6538682fb8edfeda215a4db9671407d5"
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/repository/AuditEventRepository.java": {
+    "mtime": 1773964388.6127186,
+    "seen": 1797160460.675788,
+    "ast_hash": "93c1cb9d477a82628d6cd87602763255",
+    "semantic_hash": "93c1cb9d477a82628d6cd87602763255"
+  },
+  "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java": {
+    "mtime": 1773964388.4720612,
+    "seen": 1797160460.675789,
+    "ast_hash": "8c9af71b71748e028394007ece80deb1",
+    "semantic_hash": "8c9af71b71748e028394007ece80deb1"
+  },
+  "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java": {
+    "mtime": 1795958923.4072106,
+    "seen": 1797160460.67579,
+    "ast_hash": "067c9a7065765a8864e093f4e7937a30",
+    "semantic_hash": "067c9a7065765a8864e093f4e7937a30"
+  },
+  "backend/src/main/java/com/imputar/shared/domain/BaseEntity.java": {
+    "mtime": 1795977850.087512,
+    "seen": 1797160460.67579,
+    "ast_hash": "f983f897c1a9ca674f80a948a8c7d2a8",
+    "semantic_hash": "f983f897c1a9ca674f80a948a8c7d2a8"
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java": {
+    "mtime": 1775946966.674403,
+    "seen": 1797160460.675791,
+    "ast_hash": "a78257be2a5b2cf85644313c09579219",
+    "semantic_hash": "a78257be2a5b2cf85644313c09579219"
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/JwtAuthFilter.java": {
+    "mtime": 1795977842.064942,
+    "seen": 1797160460.675791,
+    "ast_hash": "fc9a775a85076c8ca2b320e14065c9cd",
+    "semantic_hash": "fc9a775a85076c8ca2b320e14065c9cd"
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/JwtTokenProvider.java": {
+    "mtime": 1795977842.0763242,
+    "seen": 1797160460.675792,
+    "ast_hash": "a11f64de3b7db40eebe21b2295c75e06",
+    "semantic_hash": "a11f64de3b7db40eebe21b2295c75e06"
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java": {
+    "mtime": 1795977076.102,
+    "seen": 1797160460.675792,
+    "ast_hash": "865583a48e2b755913e0cd387ee8ecef",
+    "semantic_hash": "865583a48e2b755913e0cd387ee8ecef"
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java": {
+    "mtime": 1773964388.615708,
+    "seen": 1797160460.675793,
+    "ast_hash": "004057c5eaaa2d6a23c4065f608bf379",
+    "semantic_hash": "004057c5eaaa2d6a23c4065f608bf379"
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/web/ApiResponse.java": {
+    "mtime": 1774140090.2747,
+    "seen": 1797160460.675793,
+    "ast_hash": "a447ef72d727b8b832873641fd2b28ad",
+    "semantic_hash": "a447ef72d727b8b832873641fd2b28ad"
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/web/GlobalExceptionHandler.java": {
+    "mtime": 1795988456.5115638,
+    "seen": 1797160460.675794,
+    "ast_hash": "3b3f7cf14cd47bf15c96edb34d8f1d7d",
+    "semantic_hash": "3b3f7cf14cd47bf15c96edb34d8f1d7d"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/TimeTrackingApplicationService.java": {
+    "mtime": 1795983026.9690654,
+    "seen": 1797160460.675794,
+    "ast_hash": "bd3fe059e0882bfd86280d15993fb052",
+    "semantic_hash": "bd3fe059e0882bfd86280d15993fb052"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java": {
+    "mtime": 1795958882.7665622,
+    "seen": 1797160460.6757948,
+    "ast_hash": "871c1a4fd342292bb603b7ffb4ec498c",
+    "semantic_hash": "871c1a4fd342292bb603b7ffb4ec498c"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java": {
+    "mtime": 1795958882.834135,
+    "seen": 1797160460.675796,
+    "ast_hash": "097cb2f21f5abfe02563682a9c310a3e",
+    "semantic_hash": "097cb2f21f5abfe02563682a9c310a3e"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/EntryLine.java": {
+    "mtime": 1795977076.062,
+    "seen": 1797160460.675796,
+    "ast_hash": "cfa0fc2e7c6c4cee81b3c6e4a61163d2",
+    "semantic_hash": "cfa0fc2e7c6c4cee81b3c6e4a61163d2"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java": {
+    "mtime": 1795959933.78878,
+    "seen": 1797160460.675797,
+    "ast_hash": "f616b96aa8a67d3ae3455e2f91906f87",
+    "semantic_hash": "f616b96aa8a67d3ae3455e2f91906f87"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesResponse.java": {
+    "mtime": 1773964388.5953488,
+    "seen": 1797160460.675797,
+    "ast_hash": "2e2355be30d66714fae2d244ade595e3",
+    "semantic_hash": "2e2355be30d66714fae2d244ade595e3"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/TimeEntryDto.java": {
+    "mtime": 1795977850.0046654,
+    "seen": 1797160460.675798,
+    "ast_hash": "2c3209719d0aa3bead60be4db755fbdd",
+    "semantic_hash": "2c3209719d0aa3bead60be4db755fbdd"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/UpdateTimeEntryRequest.java": {
+    "mtime": 1795958882.8977654,
+    "seen": 1797160460.675798,
+    "ast_hash": "47f46348b4130e031ba2cf32846a9810",
+    "semantic_hash": "47f46348b4130e031ba2cf32846a9810"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/ValidationWarning.java": {
+    "mtime": 1773964388.6323178,
+    "seen": 1797160460.6757991,
+    "ast_hash": "90677949bd94bc9cb0eee1aab3c77226",
+    "semantic_hash": "90677949bd94bc9cb0eee1aab3c77226"
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java": {
+    "mtime": 1774653603.02207,
+    "seen": 1797160460.6757991,
+    "ast_hash": "de28e67a194caf702b0be1db8123987c",
+    "semantic_hash": "de28e67a194caf702b0be1db8123987c"
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/model/TimeEntry.java": {
+    "mtime": 1795958882.754964,
+    "seen": 1797160460.6758,
+    "ast_hash": "ad3aa97e8743bb3719bfede1aa0ef622",
+    "semantic_hash": "ad3aa97e8743bb3719bfede1aa0ef622"
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/model/TimeEntryStatus.java": {
+    "mtime": 1795958882.6886563,
+    "seen": 1797160460.6758,
+    "ast_hash": "0de114bd4f855116dc1e6fa70b866699",
+    "semantic_hash": "0de114bd4f855116dc1e6fa70b866699"
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/repository/TimeEntryRepository.java": {
+    "mtime": 1795959929.9513109,
+    "seen": 1797160460.675801,
+    "ast_hash": "9087a202877e667bd4b6603e99d07a7d",
+    "semantic_hash": "9087a202877e667bd4b6603e99d07a7d"
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/repository/TimeEntrySpecifications.java": {
+    "mtime": 1795958888.6885266,
+    "seen": 1797160460.6758022,
+    "ast_hash": "b85d3bb2d262b042290feef01d97f986",
+    "semantic_hash": "b85d3bb2d262b042290feef01d97f986"
+  },
+  "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java": {
+    "mtime": 1795958906.3761714,
+    "seen": 1797160460.6758022,
+    "ast_hash": "850aab5fe0fa2e86bcf54e6badddf5ed",
+    "semantic_hash": "850aab5fe0fa2e86bcf54e6badddf5ed"
+  },
+  "backend/src/main/resources/application.yml": {
+    "mtime": 1795984412.92,
+    "seen": 1797160460.675803,
+    "ast_hash": "8d4d5702a0cfa92fdb37761912d527c9",
+    "semantic_hash": "8d4d5702a0cfa92fdb37761912d527c9"
+  },
+  "backend/src/main/resources/db/migration/V1__init_schema.sql": {
+    "mtime": 1773964332.8619423,
+    "seen": 1797160460.675803,
+    "ast_hash": "6f29ab0e2d227e1fdd0fab636bc0a275",
+    "semantic_hash": "6f29ab0e2d227e1fdd0fab636bc0a275"
+  },
+  "backend/src/main/resources/db/migration/V2__add_user_presence_tracking.sql": {
+    "mtime": 1773964333.4165795,
+    "seen": 1797160460.675804,
+    "ast_hash": "f2ba1043106467125feaf9ea087e2b6c",
+    "semantic_hash": "f2ba1043106467125feaf9ea087e2b6c"
+  },
+  "backend/src/main/resources/db/migration/V3__add_unique_constraint_time_entries.sql": {
+    "mtime": 1775942219.6073055,
+    "seen": 1797160460.675804,
+    "ast_hash": "b490173df896833478cd34894b20d4b0",
+    "semantic_hash": "b490173df896833478cd34894b20d4b0"
+  },
+  "backend/src/main/resources/db/migration/V4__normalize_employee_numbers.sql": {
+    "mtime": 1795958849.676283,
+    "seen": 1797160460.6758049,
+    "ast_hash": "7567d6dd61512984fc08a2381e374b24",
+    "semantic_hash": "7567d6dd61512984fc08a2381e374b24"
+  },
+  "backend/src/main/resources/db/migration/V5__add_account_activation_tokens.sql": {
+    "mtime": 1795958849.6973693,
+    "seen": 1797160460.675806,
+    "ast_hash": "74d90c3a1cd9f2abd40f3e02d7d6f702",
+    "semantic_hash": "74d90c3a1cd9f2abd40f3e02d7d6f702"
+  },
+  "backend/src/main/resources/db/migration/V6__add_time_entry_approval.sql": {
+    "mtime": 1795977076.073,
+    "seen": 1797160460.675806,
+    "ast_hash": "cec2d3a78425d977030e3f99ef1f0d71",
+    "semantic_hash": "cec2d3a78425d977030e3f99ef1f0d71"
+  },
+  "backend/src/main/resources/db/migration/V7__rotate_default_admin_password.sql": {
+    "mtime": 1795993590.713513,
+    "seen": 1797160460.675807,
+    "ast_hash": "05f7f7ac1ac67861c7ba15094e7425b7",
+    "semantic_hash": "05f7f7ac1ac67861c7ba15094e7425b7"
+  },
+  "backend/src/test/java/com/imputar/identity/application/AccountActivationServiceTest.java": {
+    "mtime": 1795991822.705,
+    "seen": 1797160460.675807,
+    "ast_hash": "b88bf9bc950a5f76ca74b85e352e2c23",
+    "semantic_hash": "b88bf9bc950a5f76ca74b85e352e2c23"
+  },
+  "backend/src/test/java/com/imputar/identity/application/AuthApplicationServiceTest.java": {
+    "mtime": 1795991740.0525205,
+    "seen": 1797160460.675808,
+    "ast_hash": "a950ffbeaa9c5b9fecfdbf0b481e376b",
+    "semantic_hash": "a950ffbeaa9c5b9fecfdbf0b481e376b"
+  },
+  "backend/src/test/java/com/imputar/identity/application/HierarchyApplicationServiceTest.java": {
+    "mtime": 1795977076.036,
+    "seen": 1797160460.675809,
+    "ast_hash": "6ab5a8518ecf6060bd40b8e1a665a9c9",
+    "semantic_hash": "6ab5a8518ecf6060bd40b8e1a665a9c9"
+  },
+  "backend/src/test/java/com/imputar/identity/application/UserApplicationServiceTest.java": {
+    "mtime": 1795991822.698,
+    "seen": 1797160460.675809,
+    "ast_hash": "648601f93fe72efc146feadadff79394",
+    "semantic_hash": "648601f93fe72efc146feadadff79394"
+  },
+  "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java": {
+    "mtime": 1773964388.5764465,
+    "seen": 1797160460.67581,
+    "ast_hash": "6b88d1b76bafb530c10d9cef38dcf681",
+    "semantic_hash": "6b88d1b76bafb530c10d9cef38dcf681"
+  },
+  "backend/src/test/java/com/imputar/identity/domain/model/PasswordResetTokenTest.java": {
+    "mtime": 1773964388.5236075,
+    "seen": 1797160460.67581,
+    "ast_hash": "592824466acb2a6f00e542896486ddcc",
+    "semantic_hash": "592824466acb2a6f00e542896486ddcc"
+  },
+  "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java": {
+    "mtime": 1795988364.2651758,
+    "seen": 1797160460.675811,
+    "ast_hash": "352148519bd1bb3410379e5f025e2618",
+    "semantic_hash": "352148519bd1bb3410379e5f025e2618"
+  },
+  "backend/src/test/java/com/imputar/identity/domain/service/HierarchyVisibilityServiceTest.java": {
+    "mtime": 1775946966.5310507,
+    "seen": 1797160460.675811,
+    "ast_hash": "a92cd8fa97bd655a9242525ea5c1562f",
+    "semantic_hash": "a92cd8fa97bd655a9242525ea5c1562f"
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/AccountActivationIT.java": {
+    "mtime": 1795990995.134,
+    "seen": 1797160460.675812,
+    "ast_hash": "26403c23dcc30db7558f98727e253726",
+    "semantic_hash": "26403c23dcc30db7558f98727e253726"
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java": {
+    "mtime": 1795959169.2352724,
+    "seen": 1797160460.675812,
+    "ast_hash": "7167aa6c3c8e331e74c0883788994e58",
+    "semantic_hash": "7167aa6c3c8e331e74c0883788994e58"
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java": {
+    "mtime": 1795990995.137,
+    "seen": 1797160460.6758132,
+    "ast_hash": "6c35978e564a524b204eb6e3e89ced7d",
+    "semantic_hash": "6c35978e564a524b204eb6e3e89ced7d"
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java": {
+    "mtime": 1795990995.1,
+    "seen": 1797160460.6758132,
+    "ast_hash": "cfada28f498760c8a7a58da7041b2b15",
+    "semantic_hash": "cfada28f498760c8a7a58da7041b2b15"
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/UserManagementIT.java": {
+    "mtime": 1795990995.141,
+    "seen": 1797160460.675814,
+    "ast_hash": "3df3134adba5c882eac4ac9a13eb5062",
+    "semantic_hash": "3df3134adba5c882eac4ac9a13eb5062"
+  },
+  "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java": {
+    "mtime": 1795991740.071483,
+    "seen": 1797160460.675814,
+    "ast_hash": "e834186b244ba7b039212eac1999caa1",
+    "semantic_hash": "e834186b244ba7b039212eac1999caa1"
+  },
+  "backend/src/test/java/com/imputar/projects/application/ProjectApplicationServiceTest.java": {
+    "mtime": 1795977076.013,
+    "seen": 1797160460.6758149,
+    "ast_hash": "922a5ad1da37cb62da4bdcbf8eebc7ca",
+    "semantic_hash": "922a5ad1da37cb62da4bdcbf8eebc7ca"
+  },
+  "backend/src/test/java/com/imputar/projects/infrastructure/web/ProjectManagementIT.java": {
+    "mtime": 1795990995.079,
+    "seen": 1797160460.6758158,
+    "ast_hash": "b7da7a39d709fec8d17bcec21c992586",
+    "semantic_hash": "b7da7a39d709fec8d17bcec21c992586"
+  },
+  "backend/src/test/java/com/imputar/reporting/application/AuditApplicationServiceTest.java": {
+    "mtime": 1795991740.088179,
+    "seen": 1797160460.6758158,
+    "ast_hash": "db332892443eec76314915a7f73c2956",
+    "semantic_hash": "db332892443eec76314915a7f73c2956"
+  },
+  "backend/src/test/java/com/imputar/reporting/application/ReportApplicationServiceTest.java": {
+    "mtime": 1795991822.674,
+    "seen": 1797160460.675817,
+    "ast_hash": "11c8e535d79e80dfbaaa6aa0dfbbd4a3",
+    "semantic_hash": "11c8e535d79e80dfbaaa6aa0dfbbd4a3"
+  },
+  "backend/src/test/java/com/imputar/reporting/infrastructure/web/AuditIT.java": {
+    "mtime": 1795990995.126,
+    "seen": 1797160460.675817,
+    "ast_hash": "b02aaaf574dfe732d2807c9ad5f8f4c1",
+    "semantic_hash": "b02aaaf574dfe732d2807c9ad5f8f4c1"
+  },
+  "backend/src/test/java/com/imputar/reporting/infrastructure/web/ReportExportIT.java": {
+    "mtime": 1795990995.118,
+    "seen": 1797160460.675818,
+    "ast_hash": "a081333275d1026e81fd0f6527dd4559",
+    "semantic_hash": "a081333275d1026e81fd0f6527dd4559"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java": {
+    "mtime": 1773964388.4989245,
+    "seen": 1797160460.675818,
+    "ast_hash": "0645c0ec27e8301d4bcd39575b4cbe09",
+    "semantic_hash": "0645c0ec27e8301d4bcd39575b4cbe09"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtAuthFilterTest.java": {
+    "mtime": 1795991822.728,
+    "seen": 1797160460.675819,
+    "ast_hash": "4d18c79094e2f61dfc72cd8d097fe9c7",
+    "semantic_hash": "4d18c79094e2f61dfc72cd8d097fe9c7"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java": {
+    "mtime": 1795993588.5340886,
+    "seen": 1797160460.675819,
+    "ast_hash": "1be7bfb022680ed3d75d6d4b303d89a3",
+    "semantic_hash": "1be7bfb022680ed3d75d6d4b303d89a3"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java": {
+    "mtime": 1773964388.6434684,
+    "seen": 1797160460.67582,
+    "ast_hash": "1d3d88601679baecb6db8f639517a925",
+    "semantic_hash": "1d3d88601679baecb6db8f639517a925"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java": {
+    "mtime": 1795990995.076,
+    "seen": 1797160460.67582,
+    "ast_hash": "3e34d6380e0d9d5c76e835cbb9366a2b",
+    "semantic_hash": "3e34d6380e0d9d5c76e835cbb9366a2b"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java": {
+    "mtime": 1795977076.079,
+    "seen": 1797160460.675821,
+    "ast_hash": "f659dbb77bf126c853d90afa76b7c027",
+    "semantic_hash": "f659dbb77bf126c853d90afa76b7c027"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java": {
+    "mtime": 1795997255.0310187,
+    "seen": 1797160460.675821,
+    "ast_hash": "061e2422bd7c2b5c224bad26a9da3396",
+    "semantic_hash": "061e2422bd7c2b5c224bad26a9da3396"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/SecurityBehaviorIT.java": {
+    "mtime": 1795990995.103,
+    "seen": 1797160460.675822,
+    "ast_hash": "dc625b45819a5e54cfa8ef6b68a36e27",
+    "semantic_hash": "dc625b45819a5e54cfa8ef6b68a36e27"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java": {
+    "mtime": 1773964388.5158417,
+    "seen": 1797160460.6758232,
+    "ast_hash": "4606e49c35bddb91ddd62758575b1c3e",
+    "semantic_hash": "4606e49c35bddb91ddd62758575b1c3e"
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/web/GlobalExceptionHandlerTest.java": {
+    "mtime": 1795990995.086,
+    "seen": 1797160460.6758232,
+    "ast_hash": "4a60ef5e0b88282940251d031689e585",
+    "semantic_hash": "4a60ef5e0b88282940251d031689e585"
+  },
+  "backend/src/test/java/com/imputar/timetracking/application/TimeTrackingApplicationServiceTest.java": {
+    "mtime": 1795991822.723,
+    "seen": 1797160460.6758242,
+    "ast_hash": "b1db721e7d2d7bd54ff57d063599d56c",
+    "semantic_hash": "b1db721e7d2d7bd54ff57d063599d56c"
+  },
+  "backend/src/test/java/com/imputar/timetracking/application/mapper/TimeEntryMapperTest.java": {
+    "mtime": 1775946966.6235907,
+    "seen": 1797160460.6758242,
+    "ast_hash": "28a9cc98ec2c0c2bb0690fb8db89c7f0",
+    "semantic_hash": "28a9cc98ec2c0c2bb0690fb8db89c7f0"
+  },
+  "backend/src/test/java/com/imputar/timetracking/domain/model/TimeEntryTest.java": {
+    "mtime": 1795988364.1811564,
+    "seen": 1797160460.6758249,
+    "ast_hash": "638f85074f1e4a52a96ed9fbb7a62ddd",
+    "semantic_hash": "638f85074f1e4a52a96ed9fbb7a62ddd"
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java": {
+    "mtime": 1795977076.001,
+    "seen": 1797160460.6758249,
+    "ast_hash": "ee7202397c9ba10333416e46c76cb25a",
+    "semantic_hash": "ee7202397c9ba10333416e46c76cb25a"
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java": {
+    "mtime": 1795994229.719,
+    "seen": 1797160460.6758258,
+    "ast_hash": "c8e997299bbc64ba7e18298250fb1caf",
+    "semantic_hash": "c8e997299bbc64ba7e18298250fb1caf"
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryMutationIT.java": {
+    "mtime": 1795990995.098,
+    "seen": 1797160460.6758258,
+    "ast_hash": "1294738cacb95656fd7831e542f10488",
+    "semantic_hash": "1294738cacb95656fd7831e542f10488"
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java": {
+    "mtime": 1795990995.083,
+    "seen": 1797160460.675827,
+    "ast_hash": "9dcf23a7aedd003c516fbc823fb8ad88",
+    "semantic_hash": "9dcf23a7aedd003c516fbc823fb8ad88"
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryValidationIT.java": {
+    "mtime": 1795990995.131,
+    "seen": 1797160460.675827,
+    "ast_hash": "1d10a3a2a4d76b3daacbc7647cdd1210",
+    "semantic_hash": "1d10a3a2a4d76b3daacbc7647cdd1210"
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeTrackingIT.java": {
+    "mtime": 1795977076.051,
+    "seen": 1797160460.675828,
+    "ast_hash": "52515df6c01ac4a9b147920eab36d7b9",
+    "semantic_hash": "52515df6c01ac4a9b147920eab36d7b9"
+  },
+  "build.gradle": {
+    "mtime": 1795991780.4447017,
+    "seen": 1797160460.675829,
+    "ast_hash": "5bc4515ee23713019288af1119686cd1",
+    "semantic_hash": "5bc4515ee23713019288af1119686cd1"
+  },
+  "docker/docker-compose.yml": {
+    "mtime": 1795998163.1450188,
+    "seen": 1797160460.675829,
+    "ast_hash": "8706187ddcb77b160c1ee83cf41678dc",
+    "semantic_hash": "8706187ddcb77b160c1ee83cf41678dc"
+  },
+  "docker/seed.sql": {
+    "mtime": 1795998175.990189,
+    "seen": 1797160460.6758301,
+    "ast_hash": "088bf2e242210a67f7711c930f47a565",
+    "semantic_hash": "088bf2e242210a67f7711c930f47a565"
+  },
+  "frontend/e2e/critical-flows.spec.ts": {
+    "mtime": 1795996914.4926422,
+    "seen": 1797160460.6758301,
+    "ast_hash": "c505f82ffb4377857767f6cc7b664bc4",
+    "semantic_hash": "c505f82ffb4377857767f6cc7b664bc4"
+  },
+  "frontend/e2e/fixtures.ts": {
+    "mtime": 1795993769.2338982,
+    "seen": 1797160460.675831,
+    "ast_hash": "4c98246ebcfe83963a3ca87c93178424",
+    "semantic_hash": "4c98246ebcfe83963a3ca87c93178424"
+  },
+  "frontend/e2e/global-setup.ts": {
+    "mtime": 1795994229.712,
+    "seen": 1797160460.675831,
+    "ast_hash": "89a428d8ea79870f39f36b1f9983c4f2",
+    "semantic_hash": "89a428d8ea79870f39f36b1f9983c4f2"
+  },
+  "frontend/eslint.config.js": {
+    "mtime": 1795993690.253855,
+    "seen": 1797160460.675832,
+    "ast_hash": "3e18034cdd8dedabc94af306105d6a45",
+    "semantic_hash": "3e18034cdd8dedabc94af306105d6a45"
+  },
+  "frontend/package.json": {
+    "mtime": 1795993677.0208433,
+    "seen": 1797160460.675832,
+    "ast_hash": "0b04bf2dfdb372957fa89960938d2a74",
+    "semantic_hash": "0b04bf2dfdb372957fa89960938d2a74"
+  },
+  "frontend/playwright.config.ts": {
+    "mtime": 1795993769.3198051,
+    "seen": 1797160460.675833,
+    "ast_hash": "383660e17065630e38a69a8416ac3490",
+    "semantic_hash": "383660e17065630e38a69a8416ac3490"
+  },
+  "frontend/src/App.css": {
+    "mtime": 1795959137.7609942,
+    "seen": 1797160460.675833,
+    "ast_hash": "5c14fbf6c079a44fb4f669343476ae7e",
+    "semantic_hash": "5c14fbf6c079a44fb4f669343476ae7e"
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1795993716.3062243,
+    "seen": 1797160460.6758342,
+    "ast_hash": "d7d61123813e1c67292745743c79729c",
+    "semantic_hash": "d7d61123813e1c67292745743c79729c"
+  },
+  "frontend/src/api.test.ts": {
+    "mtime": 1795994229.687,
+    "seen": 1797160460.6758342,
+    "ast_hash": "9472e1b239e597f7319c68d7dc2d7ac9",
+    "semantic_hash": "9472e1b239e597f7319c68d7dc2d7ac9"
+  },
+  "frontend/src/api.ts": {
+    "mtime": 1795983039.7612762,
+    "seen": 1797160460.675835,
+    "ast_hash": "bd930cdb5dc3c8caa460ef18fd866967",
+    "semantic_hash": "bd930cdb5dc3c8caa460ef18fd866967"
+  },
+  "frontend/src/components/AccountActivationScreen.tsx": {
+    "mtime": 1795993721.5206888,
+    "seen": 1797160460.675835,
+    "ast_hash": "53bd535277b0dbbcbcbced3709fb9f6e",
+    "semantic_hash": "53bd535277b0dbbcbcbced3709fb9f6e"
+  },
+  "frontend/src/components/ApprovalsPanel.tsx": {
+    "mtime": 1795993730.4458416,
+    "seen": 1797160460.6758358,
+    "ast_hash": "806ae454f73de1aca57ee8c759e38595",
+    "semantic_hash": "806ae454f73de1aca57ee8c759e38595"
+  },
+  "frontend/src/components/ChangePasswordDialog.tsx": {
+    "mtime": 1795993741.5454266,
+    "seen": 1797160460.6758358,
+    "ast_hash": "1247621927e7d85215d1c6ca59d77700",
+    "semantic_hash": "1247621927e7d85215d1c6ca59d77700"
+  },
+  "frontend/src/components/EntryEditorDialog.tsx": {
+    "mtime": 1795993741.472595,
+    "seen": 1797160460.675837,
+    "ast_hash": "a30cfbf329883a52d0d53e4cb526b3f8",
+    "semantic_hash": "a30cfbf329883a52d0d53e4cb526b3f8"
+  },
+  "frontend/src/components/EntryStatusBadge.tsx": {
+    "mtime": 1795983080.3227851,
+    "seen": 1797160460.675837,
+    "ast_hash": "d1a02ce43a7986fa58b050f2dba55fe3",
+    "semantic_hash": "d1a02ce43a7986fa58b050f2dba55fe3"
+  },
+  "frontend/src/components/PasswordRecoveryScreen.tsx": {
+    "mtime": 1795993724.4910264,
+    "seen": 1797160460.675838,
+    "ast_hash": "7f213f9e0d73334c07a5d7885b3261d2",
+    "semantic_hash": "7f213f9e0d73334c07a5d7885b3261d2"
+  },
+  "frontend/src/components/ReasonDialog.tsx": {
+    "mtime": 1795993735.8571644,
+    "seen": 1797160460.675839,
+    "ast_hash": "a3d8caacb871ad74aa0184aad670cfab",
+    "semantic_hash": "a3d8caacb871ad74aa0184aad670cfab"
+  },
+  "frontend/src/components/TeamPanel.tsx": {
+    "mtime": 1795983131.398,
+    "seen": 1797160460.675839,
+    "ast_hash": "54e27429d44c65c0e8311c4d5c6e3e6f",
+    "semantic_hash": "54e27429d44c65c0e8311c4d5c6e3e6f"
+  },
+  "frontend/src/config.ts": {
+    "mtime": 1795959057.0665233,
+    "seen": 1797160460.67584,
+    "ast_hash": "52a2265215fb12f3d847e4a1cabad897",
+    "semantic_hash": "52a2265215fb12f3d847e4a1cabad897"
+  },
+  "frontend/src/index.css": {
+    "mtime": 1773964388.5286152,
+    "seen": 1797160460.67584,
+    "ast_hash": "6947f150a0c9bcbc63fc7f864e3cb83b",
+    "semantic_hash": "6947f150a0c9bcbc63fc7f864e3cb83b"
+  },
+  "frontend/src/main.tsx": {
+    "mtime": 1773964388.6185417,
+    "seen": 1797160460.675841,
+    "ast_hash": "590789d8b35d264bd04ec8c3866969e4",
+    "semantic_hash": "590789d8b35d264bd04ec8c3866969e4"
+  },
+  "frontend/src/types.ts": {
+    "mtime": 1795982361.3244677,
+    "seen": 1797160460.675841,
+    "ast_hash": "8f4acdc20ae058538d9b81f445d1695d",
+    "semantic_hash": "8f4acdc20ae058538d9b81f445d1695d"
+  },
+  "frontend/src/utils.test.ts": {
+    "mtime": 1795993683.322184,
+    "seen": 1797160460.675842,
+    "ast_hash": "f8398fef86125adef64df1701f5a9b04",
+    "semantic_hash": "f8398fef86125adef64df1701f5a9b04"
+  },
+  "frontend/src/utils.ts": {
+    "mtime": 1795983080.3041995,
+    "seen": 1797160460.675842,
+    "ast_hash": "9893139aa369e6ce98936b360454b244",
+    "semantic_hash": "9893139aa369e6ce98936b360454b244"
+  },
+  "frontend/tsconfig.app.json": {
+    "mtime": 1773964388.5359106,
+    "seen": 1797160460.675843,
+    "ast_hash": "5aa2ce11c4aa62a5e38b36ae0e4e59b4",
+    "semantic_hash": "5aa2ce11c4aa62a5e38b36ae0e4e59b4"
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1773964388.5579686,
+    "seen": 1797160460.675843,
+    "ast_hash": "2e1e44248ee3af6e1bd5de1797ed249d",
+    "semantic_hash": "2e1e44248ee3af6e1bd5de1797ed249d"
+  },
+  "frontend/tsconfig.node.json": {
+    "mtime": 1773964388.5220153,
+    "seen": 1797160460.6758442,
+    "ast_hash": "52bd45f96bc206c8caa9471c0873bfb0",
+    "semantic_hash": "52bd45f96bc206c8caa9471c0873bfb0"
+  },
+  "frontend/vite.config.ts": {
+    "mtime": 1795959057.1295617,
+    "seen": 1797160460.6758451,
+    "ast_hash": "7dd9900d10a0bee60c436fba06ccbbaf",
+    "semantic_hash": "7dd9900d10a0bee60c436fba06ccbbaf"
+  },
+  "frontend/vitest.config.ts": {
+    "mtime": 1795993683.2927918,
+    "seen": 1797160460.6758451,
+    "ast_hash": "e0ea1e5fd10c30ca14e7111bd5334178",
+    "semantic_hash": "e0ea1e5fd10c30ca14e7111bd5334178"
+  },
+  "gradlew": {
+    "mtime": 1795955541.735967,
+    "seen": 1797160460.6758459,
+    "ast_hash": "a43be8432bac3ffd05b3769aa42fe996",
+    "semantic_hash": "a43be8432bac3ffd05b3769aa42fe996"
+  },
+  "postman/Imputeitor.postman_collection.json": {
+    "mtime": 1795977076.016,
+    "seen": 1797160460.6758459,
+    "ast_hash": "cfadf3a8ef0ebafbcc2dd7ad4614130d",
+    "semantic_hash": "cfadf3a8ef0ebafbcc2dd7ad4614130d"
+  },
+  "postman/Imputeitor.postman_environment.json": {
+    "mtime": 1795996884.009316,
+    "seen": 1797160460.6758468,
+    "ast_hash": "4e7a3df2d8280cb056457d6f66827c20",
+    "semantic_hash": "4e7a3df2d8280cb056457d6f66827c20"
+  },
+  "scripts/backup.sh": {
+    "mtime": 1795996771.0692616,
+    "seen": 1797160460.6758468,
+    "ast_hash": "5b4334c69dbab3d86c504e6855e9156f",
+    "semantic_hash": "5b4334c69dbab3d86c504e6855e9156f"
+  },
+  "scripts/e2e-stack.sh": {
+    "mtime": 1795997313.6437726,
+    "seen": 1797160460.675848,
+    "ast_hash": "788842512200013bccf4d87f0581e684",
+    "semantic_hash": "788842512200013bccf4d87f0581e684"
+  },
+  "scripts/restore.sh": {
+    "mtime": 1795996770.9738028,
+    "seen": 1797160460.675848,
+    "ast_hash": "585d91ad42dac16667682f3f62fff294",
+    "semantic_hash": "585d91ad42dac16667682f3f62fff294"
+  },
+  "scripts/rollback.sh": {
+    "mtime": 1795996771.169047,
+    "seen": 1797160460.675849,
+    "ast_hash": "9e5987d7db595de0c9deb5cc738a869a",
+    "semantic_hash": "9e5987d7db595de0c9deb5cc738a869a"
+  },
+  "scripts/seed-data.sh": {
+    "mtime": 1795998163.1770525,
+    "seen": 1797160460.675849,
+    "ast_hash": "6a8e597954bae54778dd19de972b91c8",
+    "semantic_hash": "6a8e597954bae54778dd19de972b91c8"
+  },
+  "scripts/smoke.mjs": {
+    "mtime": 1795993885.1246881,
+    "seen": 1797160460.67585,
+    "ast_hash": "6a05164184547abb8307862bb00783a8",
+    "semantic_hash": "6a05164184547abb8307862bb00783a8"
+  },
+  "settings.gradle": {
+    "mtime": 1791846497.3830197,
+    "seen": 1797160460.675851,
+    "ast_hash": "f2ff2f07b47ca896f5a5deeb1e0a11ff",
+    "semantic_hash": "f2ff2f07b47ca896f5a5deeb1e0a11ff"
+  },
+  "README.md": {
+    "mtime": 1795998183.8756068,
+    "seen": 1797160460.675851,
+    "ast_hash": "15c2dc26acdef05b7f2b0f9a13d1e4a0",
+    "semantic_hash": "15c2dc26acdef05b7f2b0f9a13d1e4a0"
+  },
+  "docs/coverage.md": {
+    "mtime": 1795994046.835832,
+    "seen": 1797160460.675852,
+    "ast_hash": "ef64e84ecc1fc8e0af02ebfd983b0973",
+    "semantic_hash": "ef64e84ecc1fc8e0af02ebfd983b0973"
+  },
+  "docs/runbook.md": {
+    "mtime": 1795998183.9066255,
+    "seen": 1797160460.675853,
+    "ast_hash": "b7782f1bdadb3347cc12a27641ff3b42",
+    "semantic_hash": "b7782f1bdadb3347cc12a27641ff3b42"
+  },
+  "frontend/README.md": {
+    "mtime": 1795996919.0427969,
+    "seen": 1797160460.675853,
+    "ast_hash": "2af8f38ee014dd220d7695f5c49a7776",
+    "semantic_hash": "2af8f38ee014dd220d7695f5c49a7776"
+  },
+  "frontend/index.html": {
+    "mtime": 1795959057.2067156,
+    "seen": 1797160460.675854,
+    "ast_hash": "f371ec5b96399d1e015d06cb47241b1a",
+    "semantic_hash": "f371ec5b96399d1e015d06cb47241b1a"
+  },
+  "frontend/public/favicon.svg": {
+    "mtime": 1795977076.07,
+    "seen": 1797160460.675854,
+    "ast_hash": "6d1f960be1aa64ef6159bfd9d54fc57f",
+    "semantic_hash": "6d1f960be1aa64ef6159bfd9d54fc57f"
+  },
+  "frontend/public/icons.svg": {
+    "mtime": 1773964388.6113274,
+    "seen": 1797160460.6758552,
+    "ast_hash": "ea443d1eddd103553d104f17f7d0372c",
+    "semantic_hash": "ea443d1eddd103553d104f17f7d0372c"
+  },
+  "frontend/src/assets/hero.png": {
+    "mtime": 1773959015.6119864,
+    "seen": 1797160460.6758552,
+    "ast_hash": "5cf2b0762834cdddc0dd3ec1397b5011",
+    "semantic_hash": "5cf2b0762834cdddc0dd3ec1397b5011"
+  },
+  "frontend/src/assets/react.svg": {
+    "mtime": 1773964388.6140914,
+    "seen": 1797160460.6758559,
+    "ast_hash": "cc10b9e2e871ab59aa9a8afe774b87e2",
+    "semantic_hash": "cc10b9e2e871ab59aa9a8afe774b87e2"
+  },
+  "frontend/src/assets/vite.svg": {
+    "mtime": 1795977076.097,
+    "seen": 1797160460.6758568,
+    "ast_hash": "0c26b752beeecec7024d504e4679a3a7",
+    "semantic_hash": "0c26b752beeecec7024d504e4679a3a7"
+  }
+}

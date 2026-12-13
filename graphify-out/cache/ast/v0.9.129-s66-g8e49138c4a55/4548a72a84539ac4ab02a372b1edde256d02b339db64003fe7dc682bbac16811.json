@@ -1,0 +1,426 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "label": "HierarchyLinkRepository.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "label": "HierarchyLinkRepository",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L17",
+      "metadata": {
+        "type_path": "HierarchyLinkRepository"
+      },
+      "_java_type": {
+        "path": "HierarchyLinkRepository",
+        "package": "com.imputar.identity.domain.repository",
+        "imports": [
+          "com.imputar.identity.domain.model.HierarchyLink",
+          "java.util.List",
+          "java.util.Optional",
+          "java.util.UUID",
+          "org.springframework.data.jpa.repository.JpaRepository",
+          "org.springframework.data.jpa.repository.Query",
+          "org.springframework.data.repository.query.Param",
+          "org.springframework.stereotype.Repository"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "jparepository",
+      "label": "JpaRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "hierarchylink",
+      "label": "HierarchyLink",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java"
+    },
+    {
+      "id": "repository",
+      "label": "Repository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysuperiorid",
+      "label": ".findBySuperiorId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L20",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysubordinateid",
+      "label": ".findBySubordinateId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L22",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysuperioridandsubordinateid",
+      "label": ".findBySuperiorIdAndSubordinateId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L24",
+      "metadata": {
+        "arity": 2,
+        "signature": "UUID,UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_existsbysuperioridandsubordinateid",
+      "label": ".existsBySuperiorIdAndSubordinateId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L26",
+      "metadata": {
+        "arity": 2,
+        "signature": "UUID,UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findallwithusers",
+      "label": ".findAllWithUsers()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L28",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "query",
+      "label": "Query",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsubordinatesof",
+      "label": ".findSubordinatesOf()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L31",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsuperiorsof",
+      "label": ".findSuperiorsOf()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L35",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "hierarchylink",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "optional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "jparepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "query",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "param",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "repository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "jparepository",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "hierarchylink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "repository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysuperiorid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysuperiorid",
+      "target": "hierarchylink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysubordinateid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysubordinateid",
+      "target": "hierarchylink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysuperioridandsubordinateid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findbysuperioridandsubordinateid",
+      "target": "hierarchylink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_existsbysuperioridandsubordinateid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findallwithusers",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findallwithusers",
+      "target": "hierarchylink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findallwithusers",
+      "target": "query",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsubordinatesof",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsubordinatesof",
+      "target": "hierarchylink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsubordinatesof",
+      "target": "query",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsuperiorsof",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsuperiorsof",
+      "target": "hierarchylink",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_hierarchylinkrepository_hierarchylinkrepository_findsuperiorsof",
+      "target": "query",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": []
+}

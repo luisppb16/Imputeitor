@@ -1,0 +1,848 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "label": "UserDetailsServiceImplTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest",
+      "label": "UserDetailsServiceImplTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L26",
+      "metadata": {
+        "type_path": "UserDetailsServiceImplTest"
+      },
+      "_java_type": {
+        "path": "UserDetailsServiceImplTest",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "org.mockito.Mockito.when",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.identity.domain.repository.UserRepository",
+          "java.util.Optional",
+          "java.util.UUID",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.junit.jupiter.api.extension.ExtendWith",
+          "org.mockito.InjectMocks",
+          "org.mockito.Mock",
+          "org.mockito.junit.jupiter.MockitoExtension",
+          "org.springframework.security.core.userdetails.UsernameNotFoundException",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "extendwith",
+      "label": "ExtendWith",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java"
+    },
+    {
+      "id": "mockitoextension",
+      "label": "MockitoExtension",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java"
+    },
+    {
+      "id": "userrepository",
+      "label": "UserRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java"
+    },
+    {
+      "id": "userdetailsserviceimpl",
+      "label": "UserDetailsServiceImpl",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername",
+      "label": "LoadUserByUsername",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L33",
+      "metadata": {
+        "type_path": "UserDetailsServiceImplTest.LoadUserByUsername"
+      },
+      "_java_type": {
+        "path": "UserDetailsServiceImplTest.LoadUserByUsername",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "org.mockito.Mockito.when",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.identity.domain.repository.UserRepository",
+          "java.util.Optional",
+          "java.util.UUID",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.junit.jupiter.api.extension.ExtendWith",
+          "org.mockito.InjectMocks",
+          "org.mockito.Mock",
+          "org.mockito.junit.jupiter.MockitoExtension",
+          "org.springframework.security.core.userdetails.UsernameNotFoundException",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "nested",
+      "label": "Nested",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "label": ".shouldReturnAppUserDetailsWhenActiveUserExists()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L36",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "label": ".shouldThrowWhenActiveUserDoesNotExist()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L54",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "assertthatthrownby",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "when",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "userrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "optional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "nested",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "extendwith",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "injectmocks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "mock",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "mockitoextension",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "usernamenotfoundexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "reflectiontestutils",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest",
+      "target": "extendwith",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest",
+      "target": "mockitoextension",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest",
+      "target": "userrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest",
+      "target": "userdetailsserviceimpl",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L54",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "randomUUID",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L39",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L40",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "thenReturn",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "when",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "when",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "findByEmployeeNumberAndActiveTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L41",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L41",
+      "receiver": "Optional",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "loadUserByUsername",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L43",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L45",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "getUsername",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L46",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "getPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L47",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "getRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L48",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "containsExactly",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L49",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "extracting",
+        [
+          "call",
+          "assertThat",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "extracting",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L49",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L49",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "getAuthorities",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L49",
+      "receiver": "result",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldreturnappuserdetailswhenactiveuserexists",
+      "callee": "toString",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L50",
+      "receiver": "Object",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "thenReturn",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L56",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "when",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "when",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L56",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "findByEmployeeNumberAndActiveTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L56",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "empty",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L57",
+      "receiver": "Optional",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "hasMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "isInstanceOf",
+        [
+          "call",
+          "assertThatThrownBy",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "isInstanceOf",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThatThrownBy",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "assertThatThrownBy",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_userdetailsserviceimpltest_userdetailsserviceimpltest_loaduserbyusername_shouldthrowwhenactiveuserdoesnotexist",
+      "callee": "loadUserByUsername",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "source_location": "L59",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserDetailsServiceImplTest",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java",
+      "fields": {
+        "userRepository": "UserRepository",
+        "service": "UserDetailsServiceImpl"
+      },
+      "type_path": "UserDetailsServiceImplTest",
+      "namespace": ""
+    }
+  ]
+}

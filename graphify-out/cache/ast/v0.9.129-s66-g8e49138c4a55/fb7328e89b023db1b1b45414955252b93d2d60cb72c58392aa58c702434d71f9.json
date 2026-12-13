@@ -1,0 +1,537 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "label": "User.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "metadata": {
+        "type_path": "User"
+      },
+      "_java_type": {
+        "path": "User",
+        "package": "com.imputar.identity.domain.model",
+        "imports": [
+          "com.imputar.shared.domain.BaseEntity",
+          "jakarta.persistence.*",
+          "java.time.OffsetDateTime",
+          "lombok.AccessLevel",
+          "lombok.Getter",
+          "lombok.NoArgsConstructor",
+          "lombok.Setter"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "baseentity",
+      "label": "BaseEntity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "entity",
+      "label": "Entity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/User.java"
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/User.java"
+    },
+    {
+      "id": "getter",
+      "label": "Getter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/User.java"
+    },
+    {
+      "id": "setter",
+      "label": "Setter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/User.java"
+    },
+    {
+      "id": "noargsconstructor",
+      "label": "NoArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/User.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getemployeenumber",
+      "label": ".getEmployeeNumber()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L23",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getemail",
+      "label": ".getEmail()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L26",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getpasswordhash",
+      "label": ".getPasswordHash()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L29",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getfirstname",
+      "label": ".getFirstName()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L33",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getlastname",
+      "label": ".getLastName()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L36",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getsystemrole",
+      "label": ".getSystemRole()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L39",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      },
+      "_java_ret": "SystemRole"
+    },
+    {
+      "id": "systemrole",
+      "label": "SystemRole",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/User.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_isfirstlogin",
+      "label": ".isFirstLogin()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L43",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_isactive",
+      "label": ".isActive()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L46",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getlastseenat",
+      "label": ".getLastSeenAt()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L49",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_user",
+      "label": ".User()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L52",
+      "metadata": {
+        "kind": "constructor"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getfullname",
+      "label": ".getFullName()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L69",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_changepassword",
+      "label": ".changePassword()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L75",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_completeactivation",
+      "label": ".completeActivation()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L79",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "baseentity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "persistence",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "accesslevel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "getter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "noargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "setter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "baseentity",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "entity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "getter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "setter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "noargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getemployeenumber",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getemail",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getpasswordhash",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getfirstname",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getlastname",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getsystemrole",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "systemrole",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_isfirstlogin",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_isactive",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getlastseenat",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_user",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_user",
+      "target": "systemrole",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L52",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_getfullname",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_changepassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L75",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_user_user_completeactivation",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "source_location": "L79",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "User",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/User.java",
+      "fields": {
+        "systemRole": "SystemRole"
+      },
+      "type_path": "User",
+      "namespace": ""
+    }
+  ]
+}

@@ -1,0 +1,1289 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "label": "AuthorizationIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit",
+      "label": "AuthorizationIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L19",
+      "metadata": {
+        "type_path": "AuthorizationIT"
+      },
+      "_java_type": {
+        "path": "AuthorizationIT",
+        "package": "com.imputar.shared.infrastructure.test",
+        "imports": [
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.status",
+          "com.imputar.identity.domain.model.SystemRole",
+          "java.time.LocalDate",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.http.MediaType"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L29",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "label": ".shouldDenyUserAccessToAdminEndpoints()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L39",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "label": ".shouldAllowAdminAccessToAdminEndpoints()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L78",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "get",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "status",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L78",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L78",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "callee": "activateAdmin",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L31",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "callee": "isEmpty",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L32",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L32",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L33",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "callee": "login",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L35",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_setup",
+      "callee": "login",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "LocalDate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L41",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L43",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L43",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L44",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L44",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L46",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L49",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L49",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L56",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L56",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "get",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "get",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L58",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L63",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L63",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L66",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "param",
+            [
+              "call",
+              "param",
+              [
+                "call",
+                "param",
+                [
+                  "call",
+                  "post",
+                  null,
+                  1
+                ],
+                2
+              ],
+              2
+            ],
+            2
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "param",
+            [
+              "call",
+              "param",
+              [
+                "call",
+                "post",
+                null,
+                1
+              ],
+              2
+            ],
+            2
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "param",
+            [
+              "call",
+              "post",
+              null,
+              1
+            ],
+            2
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "param",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "param",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "param",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shoulddenyuseraccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L80",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L80",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L81",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L81",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L82",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L82",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L83",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L83",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_authorizationit_authorizationit_shouldallowadminaccesstoadminendpoints",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    }
+  ]
+}

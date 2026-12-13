@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "frontend_readme",
+      "label": "Imputeitor Frontend README",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "frontend_readme_spa",
+      "label": "React 19 TypeScript Vite SPA",
+      "file_type": "concept",
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "frontend_readme_vite_proxy",
+      "label": "Vite API Proxy",
+      "file_type": "concept",
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "frontend_readme_query_string_routes",
+      "label": "Frontend Query-String Access Routes",
+      "file_type": "rationale",
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "frontend_readme_production_build",
+      "label": "Nginx Production Build",
+      "file_type": "concept",
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "frontend_readme",
+      "target": "frontend_readme_spa",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_readme",
+      "target": "frontend_readme_vite_proxy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_readme",
+      "target": "frontend_readme_query_string_routes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_readme",
+      "target": "frontend_readme_production_build",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_readme_vite_proxy",
+      "target": "readme_spring_boot_backend",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_readme_production_build",
+      "target": "readme_docker_compose",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "frontend/README.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": []
+}

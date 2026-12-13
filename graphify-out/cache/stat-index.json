@@ -1,0 +1,1621 @@
+{
+  ".coverage-ratchet.json": {
+    "size": 41,
+    "mtime_ns": 1795994229702000000,
+    "indexed_at_ns": 1797160337874968000,
+    "hashes": {
+      ".coverage-ratchet.json": "b8cb0c86991e21a669f11be543568b26e25a8aa69e3c4c44efdf1706a33d8deb"
+    },
+    "word_count": 6
+  },
+  ".github/workflows/ci.yml": {
+    "size": 4920,
+    "mtime_ns": 1795996826802892958,
+    "indexed_at_ns": 1797160337875792000,
+    "hashes": {
+      ".github/workflows/ci.yml": "8fb65c9ab64a7fccb7df36906657e0b3d11c4776225dc0d985adebfb6105014c"
+    },
+    "word_count": 453
+  },
+  "README.md": {
+    "size": 14049,
+    "mtime_ns": 1795998183875606801,
+    "indexed_at_ns": 1797160337876276000,
+    "hashes": {
+      "README.md": "6e307f79931760b644d93d8c6f32cbbc02af715cb598b4d8446bb33ff50207f7"
+    },
+    "word_count": 1832
+  },
+  "backend/src/main/java/com/imputar/ImputeitorApplication.java": {
+    "size": 479,
+    "mtime_ns": 1773964388609958606,
+    "indexed_at_ns": 1797160337876664000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/ImputeitorApplication.java": "4351cbe81da24ec04d7a8433cc7e726f828174f5bab67dcf9b7747cad4ceb55c"
+    },
+    "word_count": 39
+  },
+  "backend/src/main/java/com/imputar/identity/application/AccountActivationService.java": {
+    "size": 4935,
+    "mtime_ns": 1795983020701617157,
+    "indexed_at_ns": 1797160337877086000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/AccountActivationService.java": "2d1e8a21fdb935f2cee96fa1562e7799d1979e15045cb6beb3dd16e2630e4024"
+    },
+    "word_count": 269
+  },
+  "backend/src/main/java/com/imputar/identity/application/AuthApplicationService.java": {
+    "size": 8505,
+    "mtime_ns": 1795983028285215247,
+    "indexed_at_ns": 1797160337877584000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/AuthApplicationService.java": "2e3eb0937ade2e32441a1b9b76637f09fbfe438de5d0df23bcd74d3ea69f5378"
+    },
+    "word_count": 417
+  },
+  "backend/src/main/java/com/imputar/identity/application/HierarchyApplicationService.java": {
+    "size": 4893,
+    "mtime_ns": 1775946966627273168,
+    "indexed_at_ns": 1797160337878078000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/HierarchyApplicationService.java": "cd87c163063175e43afdb495475a31c41c40d65d9c65ac7dba1a639947184ba2"
+    },
+    "word_count": 271
+  },
+  "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java": {
+    "size": 10342,
+    "mtime_ns": 1795984395041545280,
+    "indexed_at_ns": 1797160337878527000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/UserApplicationService.java": "7835e1b054361c313cd2190cf82fd84c57b9c1e05ec535a7feeb0f3ba42205ba"
+    },
+    "word_count": 733
+  },
+  "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java": {
+    "size": 888,
+    "mtime_ns": 1773964388549457467,
+    "indexed_at_ns": 1797160337878988000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/UserPresenceService.java": "edf182b6533944aea7ad941574d24cfd55cbb4d85d6a9d12f3a752a1f1e74091"
+    },
+    "word_count": 76
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ActivateAccountRequest.java": {
+    "size": 531,
+    "mtime_ns": 1795958849879106982,
+    "indexed_at_ns": 1797160337879422000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/ActivateAccountRequest.java": "b2bab3aa6b638ce5f08005d154ea5d0edab0eb24f270344dcecf6dd271ae954d"
+    },
+    "word_count": 60
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/BulkImportResult.java": {
+    "size": 458,
+    "mtime_ns": 1773964388577897702,
+    "indexed_at_ns": 1797160337879928000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/BulkImportResult.java": "6ca96eb69fb514499931a7c286547c4710dcb00d347dd574c22c3dc5f2a82eda"
+    },
+    "word_count": 48
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ChangePasswordRequest.java": {
+    "size": 510,
+    "mtime_ns": 1795958853796677805,
+    "indexed_at_ns": 1797160337880332000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/ChangePasswordRequest.java": "7973261390157f903ef15e296de6181f4393d9c682d22472fb4803081fa291b0"
+    },
+    "word_count": 56
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/CreateHierarchyLinkRequest.java": {
+    "size": 353,
+    "mtime_ns": 1773964388565136273,
+    "indexed_at_ns": 1797160337880811000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/CreateHierarchyLinkRequest.java": "9e3468eff730adb0709810ce4b418e46547b37dedfb8e461ee388abfa0f16fae"
+    },
+    "word_count": 37
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/CreateUserRequest.java": {
+    "size": 598,
+    "mtime_ns": 1795977076003000000,
+    "indexed_at_ns": 1797160337881159000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/CreateUserRequest.java": "d9421065740bd18d745b87b8bc2eab28b191557473958cf397ebbfc936eda2a7"
+    },
+    "word_count": 62
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ForgotPasswordRequest.java": {
+    "size": 431,
+    "mtime_ns": 1795958853732546939,
+    "indexed_at_ns": 1797160337881531000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/ForgotPasswordRequest.java": "d2231bb0f8786db3fb6ed5aa2b970e3651553d38808cccaef0a8e963605515ec"
+    },
+    "word_count": 46
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/HierarchyLinkDto.java": {
+    "size": 654,
+    "mtime_ns": 1773964388587950253,
+    "indexed_at_ns": 1797160337881904000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/HierarchyLinkDto.java": "a4bc143064b2c9c742a52b7587419568b8a896b5a63a9ccdf08a4d945726a41b"
+    },
+    "word_count": 62
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/LoginRequest.java": {
+    "size": 554,
+    "mtime_ns": 1795958853633664598,
+    "indexed_at_ns": 1797160337882298000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/LoginRequest.java": "877cbae402cdad445bcfcfe96a6d5363f70f4e9c5fba4843d60e1ef6523f710b"
+    },
+    "word_count": 62
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/LoginResponse.java": {
+    "size": 449,
+    "mtime_ns": 1795958853571170357,
+    "indexed_at_ns": 1797160337882679000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/LoginResponse.java": "34c67d4f2ab8d7105b95a4532fdecf4199e1e9206365e12badcc7cc119258aa9"
+    },
+    "word_count": 46
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ResendActivationRequest.java": {
+    "size": 483,
+    "mtime_ns": 1795958849969995694,
+    "indexed_at_ns": 1797160337883161000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/ResendActivationRequest.java": "18584caae71b361ead5d38d1d96afd56c345092a10ecca1adc97830433cd22f7"
+    },
+    "word_count": 53
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/ResetPasswordRequest.java": {
+    "size": 388,
+    "mtime_ns": 1773964388563825480,
+    "indexed_at_ns": 1797160337883497000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/ResetPasswordRequest.java": "7403c887a5690075de21e8dfc12aa2b6a7bc41d56fd5d308c8f6d42c74d4fa98"
+    },
+    "word_count": 40
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/UpdateUserRequest.java": {
+    "size": 491,
+    "mtime_ns": 1775946966556183794,
+    "indexed_at_ns": 1797160337883838000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/UpdateUserRequest.java": "cdc047ae7173387a4f6ba0e9cd3762cf765949ceb8be361346e092d9084a08bd"
+    },
+    "word_count": 54
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/UserDto.java": {
+    "size": 593,
+    "mtime_ns": 1773964388492647248,
+    "indexed_at_ns": 1797160337884160000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/UserDto.java": "1c86965cc04c378d484ac2ae771a0f4bb3c0d5390ccf22d59900ac3d13ac71a9"
+    },
+    "word_count": 63
+  },
+  "backend/src/main/java/com/imputar/identity/application/dto/UserStatsDto.java": {
+    "size": 419,
+    "mtime_ns": 1773964388524942528,
+    "indexed_at_ns": 1797160337884526000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/application/dto/UserStatsDto.java": "4d2768f21f535641a6e53ea5b492d593156dc310aad802193d583a01af28bd67"
+    },
+    "word_count": 43
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java": {
+    "size": 1690,
+    "mtime_ns": 1795977858548745301,
+    "indexed_at_ns": 1797160337884975000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java": "b6ac2596f527693ec4af41ce4c6048ba873b5514aea310179e5f05b7877e7bdb"
+    },
+    "word_count": 156
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java": {
+    "size": 1355,
+    "mtime_ns": 1795977858377037500,
+    "indexed_at_ns": 1797160337885439000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/model/HierarchyHistory.java": "947dfefa96c9f6d9b6e757382ace84553f23187d1d031c831ccb163078dc9d19"
+    },
+    "word_count": 135
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/HierarchyLink.java": {
+    "size": 1262,
+    "mtime_ns": 1795977858468447380,
+    "indexed_at_ns": 1797160337885935000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/model/HierarchyLink.java": "e1bd0b9fecb295aff8c0db334369361b5e1a55ae8dce9b9a50e40a148e0d2892"
+    },
+    "word_count": 122
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/PasswordResetToken.java": {
+    "size": 1356,
+    "mtime_ns": 1795977858576835469,
+    "indexed_at_ns": 1797160337886266000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/model/PasswordResetToken.java": "373c50909b343426b9f3fc1164be2830a456be9a37e26da9d17b3ec9e488dd4a"
+    },
+    "word_count": 137
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java": {
+    "size": 177,
+    "mtime_ns": 1773964388550837885,
+    "indexed_at_ns": 1797160337886606000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/model/SystemRole.java": "29352186216b5cfb1493087055a35a294483cb29112783123aa03b8c97c8b673"
+    },
+    "word_count": 24
+  },
+  "backend/src/main/java/com/imputar/identity/domain/model/User.java": {
+    "size": 2061,
+    "mtime_ns": 1795958853481970229,
+    "indexed_at_ns": 1797160337886934000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/model/User.java": "fb7328e89b023db1b1b45414955252b93d2d60cb72c58392aa58c702434d71f9"
+    },
+    "word_count": 214
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/AccountActivationTokenRepository.java": {
+    "size": 1188,
+    "mtime_ns": 1795982346320697944,
+    "indexed_at_ns": 1797160337887393000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/repository/AccountActivationTokenRepository.java": "1a9468d0d6ab43309e6d03271ca7d7631a7467b3633bc0ee3b031c58e360913c"
+    },
+    "word_count": 69
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyHistoryRepository.java": {
+    "size": 585,
+    "mtime_ns": 1773964388531362867,
+    "indexed_at_ns": 1797160337887911000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyHistoryRepository.java": "d0140f78745d1b17bf88244474bb347041e51eebc748d2ddfa3e69fde380ce7a"
+    },
+    "word_count": 42
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java": {
+    "size": 1423,
+    "mtime_ns": 1775946966655503325,
+    "indexed_at_ns": 1797160337888283000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/repository/HierarchyLinkRepository.java": "4548a72a84539ac4ab02a372b1edde256d02b339db64003fe7dc682bbac16811"
+    },
+    "word_count": 105
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java": {
+    "size": 580,
+    "mtime_ns": 1773964388569516527,
+    "indexed_at_ns": 1797160337888625000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java": "b7878bee9f3a80df4da87a8fe134e5be86c7d3931d5615ce46cfaeea42039658"
+    },
+    "word_count": 42
+  },
+  "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java": {
+    "size": 1520,
+    "mtime_ns": 1795977076030000000,
+    "indexed_at_ns": 1797160337888964000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/repository/UserRepository.java": "b61bd93b68b976f9b1894302defdbfa5254263d8d4c17ce9140684df0f2eb411"
+    },
+    "word_count": 107
+  },
+  "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java": {
+    "size": 2503,
+    "mtime_ns": 1795977873901257735,
+    "indexed_at_ns": 1797160337889340000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/domain/service/HierarchyVisibilityService.java": "77b4e130284f5d30bec9964142d608d289cc09f82e3b1fa98557cbdb594564cb"
+    },
+    "word_count": 240
+  },
+  "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java": {
+    "size": 4213,
+    "mtime_ns": 1795958867116828698,
+    "indexed_at_ns": 1797160337889717000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/infrastructure/web/AuthController.java": "eaa71ce5608609d532959b6956b3bff22aa936a66e9c26c3aa3d31b129775d1a"
+    },
+    "word_count": 233
+  },
+  "backend/src/main/java/com/imputar/identity/infrastructure/web/HierarchyController.java": {
+    "size": 3065,
+    "mtime_ns": 1775946966580905104,
+    "indexed_at_ns": 1797160337890145000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/infrastructure/web/HierarchyController.java": "0c10d5341b571375493816bd534e33bac40139d0970aa42d4cac324a0ac582b1"
+    },
+    "word_count": 163
+  },
+  "backend/src/main/java/com/imputar/identity/infrastructure/web/UserController.java": {
+    "size": 4752,
+    "mtime_ns": 1795959287046120815,
+    "indexed_at_ns": 1797160337890554000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/identity/infrastructure/web/UserController.java": "12b46e58d8aa1243177debb7f8b79d076ded8708d5ee76761dc7f1c16853d8aa"
+    },
+    "word_count": 238
+  },
+  "backend/src/main/java/com/imputar/notification/application/EmailApplicationService.java": {
+    "size": 4890,
+    "mtime_ns": 1795983013499729052,
+    "indexed_at_ns": 1797160337891050000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/notification/application/EmailApplicationService.java": "477db5ae1888d7db587a7f3a7bf4aac0652de5ca060d22db6f645031c05532e2"
+    },
+    "word_count": 447
+  },
+  "backend/src/main/java/com/imputar/projects/application/ProjectApplicationService.java": {
+    "size": 8378,
+    "mtime_ns": 1795982356064460557,
+    "indexed_at_ns": 1797160337891452000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/application/ProjectApplicationService.java": "af3f934592e66ec511c1035c3268c53c305c65baaab133c1926efb9be7b829a9"
+    },
+    "word_count": 550
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java": {
+    "size": 423,
+    "mtime_ns": 1773964388573400947,
+    "indexed_at_ns": 1797160337891883000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java": "2508e47764c2ed07c45e8ff5b2c690603b63f419edf7b9b1fb6e13e7f7d869bb"
+    },
+    "word_count": 43
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/ProjectDto.java": {
+    "size": 458,
+    "mtime_ns": 1773964388477117233,
+    "indexed_at_ns": 1797160337892175000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/application/dto/ProjectDto.java": "0e5dea231946696bb7c71559f5b5198bccd364e9462a29fb5617a0581ad84335"
+    },
+    "word_count": 50
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/UpdateProjectRequest.java": {
+    "size": 422,
+    "mtime_ns": 1775946966576647045,
+    "indexed_at_ns": 1797160337892532000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/application/dto/UpdateProjectRequest.java": "142ebbda1dabc10be747b4e7a62d6fe8598226411e55065ad21c4cc62efb9315"
+    },
+    "word_count": 44
+  },
+  "backend/src/main/java/com/imputar/projects/application/dto/WeeklyTargetConfigDto.java": {
+    "size": 516,
+    "mtime_ns": 1775946966669751300,
+    "indexed_at_ns": 1797160337892951000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/application/dto/WeeklyTargetConfigDto.java": "0e5b97147f6a507ccd4b39e9a63317bc9f8beccd7cf6c437f78925daeec6f6b8"
+    },
+    "word_count": 48
+  },
+  "backend/src/main/java/com/imputar/projects/domain/model/Project.java": {
+    "size": 975,
+    "mtime_ns": 1775946966636010704,
+    "indexed_at_ns": 1797160337893351000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/domain/model/Project.java": "5b371be9b520dcb8a6f731d1a358fc93211940faad598b2a60e6d3f08ac4b7b0"
+    },
+    "word_count": 105
+  },
+  "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java": {
+    "size": 1196,
+    "mtime_ns": 1795979450509000000,
+    "indexed_at_ns": 1797160337893670000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java": "1cebc39d1de2bf7ef53465793d0e3ad9fd88e6bd246b3380f413c48f3ea26803"
+    },
+    "word_count": 121
+  },
+  "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java": {
+    "size": 597,
+    "mtime_ns": 1773964388475507690,
+    "indexed_at_ns": 1797160337894003000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java": "253c2b67214f4d64a0291c60c47d4f024304f99ac51121eca98dff942549757d"
+    },
+    "word_count": 46
+  },
+  "backend/src/main/java/com/imputar/projects/domain/repository/WeeklyTargetConfigRepository.java": {
+    "size": 492,
+    "mtime_ns": 1775944122289867910,
+    "indexed_at_ns": 1797160337894344000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/domain/repository/WeeklyTargetConfigRepository.java": "b3a374d0d77803beac4c8ad207e462b0530ca204d7e0244a01ff864e3a04f03d"
+    },
+    "word_count": 36
+  },
+  "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java": {
+    "size": 3262,
+    "mtime_ns": 1775944122290131576,
+    "indexed_at_ns": 1797160337894681000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/projects/infrastructure/web/ProjectController.java": "27a8724135e583946a3ecf2da204660aed8faefae8a44e92bfc5a29a3e90f1fa"
+    },
+    "word_count": 174
+  },
+  "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java": {
+    "size": 2794,
+    "mtime_ns": 1795979450516000000,
+    "indexed_at_ns": 1797160337895063000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java": "ece9ec00898bf302bcb98b7fe358e7b7eb87d2370d3c75a49006a3811a464e09"
+    },
+    "word_count": 173
+  },
+  "backend/src/main/java/com/imputar/reporting/application/AuditLogEntry.java": {
+    "size": 420,
+    "mtime_ns": 1775946966610322640,
+    "indexed_at_ns": 1797160337895380000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/application/AuditLogEntry.java": "2efa4f7c20abcf02c1a0c7ed79cabbcc8b554f94b84a9f608aa9287534f14d91"
+    },
+    "word_count": 44
+  },
+  "backend/src/main/java/com/imputar/reporting/application/ReportApplicationService.java": {
+    "size": 26297,
+    "mtime_ns": 1795977873884192610,
+    "indexed_at_ns": 1797160337895626000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/application/ReportApplicationService.java": "8561e78b1febd29fa717d69202914e1e6e2f6bebc86eebef7a5017d9a998383d"
+    },
+    "word_count": 2207
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/model/AuditConfig.java": {
+    "size": 957,
+    "mtime_ns": 1795979450529000000,
+    "indexed_at_ns": 1797160337896111000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/domain/model/AuditConfig.java": "e275b6e465cc367d46f0e26e9d97e98100e88566f206703f3008cec9a74b0558"
+    },
+    "word_count": 97
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java": {
+    "size": 1895,
+    "mtime_ns": 1795979450539000000,
+    "indexed_at_ns": 1797160337896453000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/domain/model/AuditEvent.java": "3f00878f57aaa62db1039f9eb7f4dfb2ff846ebe62d653d4a1c38f069767f073"
+    },
+    "word_count": 183
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/model/AuditEventType.java": {
+    "size": 621,
+    "mtime_ns": 1795958919530926788,
+    "indexed_at_ns": 1797160337896842000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/domain/model/AuditEventType.java": "f225e004ce904364923d6907d6b284fc3790a85db3eece6131a852794ae97af2"
+    },
+    "word_count": 46
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/repository/AuditConfigRepository.java": {
+    "size": 513,
+    "mtime_ns": 1773964388466996974,
+    "indexed_at_ns": 1797160337897276000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/domain/repository/AuditConfigRepository.java": "13b0664833fc6951058fc4075dfb45084119957f1246378a52f115adb631e3ae"
+    },
+    "word_count": 39
+  },
+  "backend/src/main/java/com/imputar/reporting/domain/repository/AuditEventRepository.java": {
+    "size": 1109,
+    "mtime_ns": 1773964388612718567,
+    "indexed_at_ns": 1797160337897670000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/domain/repository/AuditEventRepository.java": "054bc7de1b5254a597848ec25fcb4f194646904c61d1f3170ec4d663adc8879d"
+    },
+    "word_count": 69
+  },
+  "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java": {
+    "size": 1784,
+    "mtime_ns": 1773964388472061271,
+    "indexed_at_ns": 1797160337898152000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java": "3acbccb7ff3a0ce460719b8c0894ed5f1886a0215a4617359d7bce20ea732ab7"
+    },
+    "word_count": 100
+  },
+  "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java": {
+    "size": 2737,
+    "mtime_ns": 1795958923407210550,
+    "indexed_at_ns": 1797160337898542000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/reporting/infrastructure/web/ReportController.java": "c4b254397fc2da9fc7166612787f3c3e8ce29327f14afb5428d5d14477221143"
+    },
+    "word_count": 167
+  },
+  "backend/src/main/java/com/imputar/shared/domain/BaseEntity.java": {
+    "size": 1056,
+    "mtime_ns": 1795977850087511898,
+    "indexed_at_ns": 1797160337898976000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/domain/BaseEntity.java": "b7d4f71167e1e12d4535cdb8d717b3bd82c1aa8c9e7e88ce13ef001e759a601f"
+    },
+    "word_count": 95
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java": {
+    "size": 1595,
+    "mtime_ns": 1775946966674402944,
+    "indexed_at_ns": 1797160337899406000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/infrastructure/security/AppUserDetails.java": "b6b42298dc42129c8708d7e6d2010aab601350f7e76347afd856e94efda463a9"
+    },
+    "word_count": 153
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/JwtAuthFilter.java": {
+    "size": 3341,
+    "mtime_ns": 1795977842064941944,
+    "indexed_at_ns": 1797160337899698000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/infrastructure/security/JwtAuthFilter.java": "fff8a0603b5892b6748ce8aab0b9e6c19a543d3c65be9195d179b9b5f1a5fccd"
+    },
+    "word_count": 198
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/JwtTokenProvider.java": {
+    "size": 2149,
+    "mtime_ns": 1795977842076324197,
+    "indexed_at_ns": 1797160337900127000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/infrastructure/security/JwtTokenProvider.java": "5dc6e2be6bad45b0bcae2e5127b98420afb55ffe168dd51dea7f3dfd47b54f63"
+    },
+    "word_count": 179
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java": {
+    "size": 4638,
+    "mtime_ns": 1795977076102000000,
+    "indexed_at_ns": 1797160337900584000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/infrastructure/security/SecurityConfig.java": "53f701cfab8c6c97b749927d5fac3852490586302e509fdc00fc0ddb38a00843"
+    },
+    "word_count": 204
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java": {
+    "size": 1420,
+    "mtime_ns": 1773964388615708070,
+    "indexed_at_ns": 1797160337901055000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImpl.java": "2fe8055683dc0c3f431a0050aee4a75188df4e35d377fc1f92c324789ff9696c"
+    },
+    "word_count": 84
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/web/ApiResponse.java": {
+    "size": 986,
+    "mtime_ns": 1774140090274699829,
+    "indexed_at_ns": 1797160337901483000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/infrastructure/web/ApiResponse.java": "dc3f3428c7f9eaaa61f30a929a4e56844e05d8e5bc425c33e38c056c318d5387"
+    },
+    "word_count": 87
+  },
+  "backend/src/main/java/com/imputar/shared/infrastructure/web/GlobalExceptionHandler.java": {
+    "size": 5227,
+    "mtime_ns": 1795988456511563670,
+    "indexed_at_ns": 1797160337901878000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/shared/infrastructure/web/GlobalExceptionHandler.java": "58b7469861113b2373569919684e19c80c684bb2e040ac234bd739507cd9dc94"
+    },
+    "word_count": 257
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/TimeTrackingApplicationService.java": {
+    "size": 19164,
+    "mtime_ns": 1795983026969065530,
+    "indexed_at_ns": 1797160337902251000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/TimeTrackingApplicationService.java": "0ec65fbc31e7739ac04aaed0126a7b05a5b7c8c5cdcd887fbd0ad7e6574d58de"
+    },
+    "word_count": 1455
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java": {
+    "size": 378,
+    "mtime_ns": 1795958882766562275,
+    "indexed_at_ns": 1797160337902719000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/ApprovalRequest.java": "8002da47101123fef3a34931a84c1086dab73c21058663a5dd6795313b225e09"
+    },
+    "word_count": 36
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java": {
+    "size": 517,
+    "mtime_ns": 1795958882834135018,
+    "indexed_at_ns": 1797160337903249000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java": "f098f393d49f78415faad1613e2a22e704d719c37aeb521212abdb5b36c9a3ef"
+    },
+    "word_count": 46
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/EntryLine.java": {
+    "size": 592,
+    "mtime_ns": 1795977076062000000,
+    "indexed_at_ns": 1797160337903705000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/EntryLine.java": "c8eb03380e17a6d302ed98de17e03e7f857631d9b1c9e110a5db1d0e82dd1c31"
+    },
+    "word_count": 62
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java": {
+    "size": 324,
+    "mtime_ns": 1795959933788779960,
+    "indexed_at_ns": 1797160337904083000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesRequest.java": "fbda1281d032408b1ccac3787d836df9205bcdde627586f9c04f4e45c6274b46"
+    },
+    "word_count": 30
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesResponse.java": {
+    "size": 353,
+    "mtime_ns": 1773964388595348884,
+    "indexed_at_ns": 1797160337904458000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/SaveEntriesResponse.java": "c0ea58074cd9032ac6e826713676d38dd0e3dc356f7095be8ad66ba034cb7849"
+    },
+    "word_count": 36
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/TimeEntryDto.java": {
+    "size": 897,
+    "mtime_ns": 1795977850004665346,
+    "indexed_at_ns": 1797160337904793000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/TimeEntryDto.java": "7942f7cde0554ae2053373f62c06ce03faabe1f9cd4fe0018ee68ed8b1e6076c"
+    },
+    "word_count": 83
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/UpdateTimeEntryRequest.java": {
+    "size": 496,
+    "mtime_ns": 1795958882897765508,
+    "indexed_at_ns": 1797160337905140000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/UpdateTimeEntryRequest.java": "07bb7f6b908f0a967387b78496b1d19cc982de441be7a028d9d3cb4a29c97b70"
+    },
+    "word_count": 49
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/dto/ValidationWarning.java": {
+    "size": 446,
+    "mtime_ns": 1773964388632317794,
+    "indexed_at_ns": 1797160337905463000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/dto/ValidationWarning.java": "2a05e36ba8ae57b5cb05019f6ea0756c124f00af7af5a95830aeea68d732d2d0"
+    },
+    "word_count": 47
+  },
+  "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java": {
+    "size": 647,
+    "mtime_ns": 1774653603022069840,
+    "indexed_at_ns": 1797160337905826000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/application/mapper/TimeEntryMapper.java": "b808b54e6d51e92503995fab5033af97ec750da605095efd137e7a0bb553da5e"
+    },
+    "word_count": 49
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/model/TimeEntry.java": {
+    "size": 2825,
+    "mtime_ns": 1795958882754964061,
+    "indexed_at_ns": 1797160337906200000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/domain/model/TimeEntry.java": "aa2ac4c6411d00d8840e75f4d4668c260676a1a75e1a30ab144441caa3d0b501"
+    },
+    "word_count": 268
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/model/TimeEntryStatus.java": {
+    "size": 214,
+    "mtime_ns": 1795958882688656444,
+    "indexed_at_ns": 1797160337906456000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/domain/model/TimeEntryStatus.java": "8332af958df9aa4a788380a8368128389f4820db3c7e8d144e93b5d9dcdd1cc5"
+    },
+    "word_count": 26
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/repository/TimeEntryRepository.java": {
+    "size": 2650,
+    "mtime_ns": 1795959929951310754,
+    "indexed_at_ns": 1797160337906828000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/domain/repository/TimeEntryRepository.java": "83be127df29b7c00171cf18d579715d86b24576eb434e6d8325a3a2b5935668f"
+    },
+    "word_count": 209
+  },
+  "backend/src/main/java/com/imputar/timetracking/domain/repository/TimeEntrySpecifications.java": {
+    "size": 1111,
+    "mtime_ns": 1795958888688526659,
+    "indexed_at_ns": 1797160337907191000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/domain/repository/TimeEntrySpecifications.java": "2b21931f1c9e721525b5a5089ee8a430d8534bde68498d4d642d9864cb892b4d"
+    },
+    "word_count": 96
+  },
+  "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java": {
+    "size": 5564,
+    "mtime_ns": 1795958906376171271,
+    "indexed_at_ns": 1797160337907739000,
+    "hashes": {
+      "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java": "a2d65510b6a80ac8362b5ac45f7454549cad95788b6545e8ab51163be4a04c05"
+    },
+    "word_count": 312
+  },
+  "backend/src/main/resources/application.yml": {
+    "size": 1623,
+    "mtime_ns": 1795984412920000000,
+    "indexed_at_ns": 1797160337908085000,
+    "hashes": {
+      "backend/src/main/resources/application.yml": "b5541d10482b5c8adeab70a0798737e3cb7b0bd7e5fbee4ba602d54994cec1d3"
+    },
+    "word_count": 102
+  },
+  "backend/src/main/resources/db/migration/V1__init_schema.sql": {
+    "size": 8848,
+    "mtime_ns": 1773964332861942216,
+    "indexed_at_ns": 1797160337908325000,
+    "hashes": {
+      "backend/src/main/resources/db/migration/V1__init_schema.sql": "3a040b31e24742e6ac680eaa83cc2612be6849abf23247e7cae3647ca761ac4c"
+    },
+    "word_count": 770
+  },
+  "backend/src/main/resources/db/migration/V2__add_user_presence_tracking.sql": {
+    "size": 572,
+    "mtime_ns": 1773964333416579520,
+    "indexed_at_ns": 1797160337908709000,
+    "hashes": {
+      "backend/src/main/resources/db/migration/V2__add_user_presence_tracking.sql": "053f6fac2d500cac28bf1e7597e61678b86f58abe7e66847fd5d79be4fc43205"
+    },
+    "word_count": 70
+  },
+  "backend/src/main/resources/db/migration/V3__add_unique_constraint_time_entries.sql": {
+    "size": 177,
+    "mtime_ns": 1775942219607305631,
+    "indexed_at_ns": 1797160337909027000,
+    "hashes": {
+      "backend/src/main/resources/db/migration/V3__add_unique_constraint_time_entries.sql": "66e1972a541be3ede7708149b7faa3df97070b9d9afe275e1f4dc266f24e4750"
+    },
+    "word_count": 22
+  },
+  "backend/src/main/resources/db/migration/V4__normalize_employee_numbers.sql": {
+    "size": 994,
+    "mtime_ns": 1795958849676282837,
+    "indexed_at_ns": 1797160337909335000,
+    "hashes": {
+      "backend/src/main/resources/db/migration/V4__normalize_employee_numbers.sql": "fd731f71e6ac78d8ff85eff4600d7962a91a8a1be89130236258525ecdbae5d2"
+    },
+    "word_count": 102
+  },
+  "backend/src/main/resources/db/migration/V5__add_account_activation_tokens.sql": {
+    "size": 1013,
+    "mtime_ns": 1795958849697369431,
+    "indexed_at_ns": 1797160337909646000,
+    "hashes": {
+      "backend/src/main/resources/db/migration/V5__add_account_activation_tokens.sql": "1dde809d85465156db8937805b4c0cfe0933a7064054e0a6adac1afffaa03b19"
+    },
+    "word_count": 98
+  },
+  "backend/src/main/resources/db/migration/V6__add_time_entry_approval.sql": {
+    "size": 1179,
+    "mtime_ns": 1795977076073000000,
+    "indexed_at_ns": 1797160337909985000,
+    "hashes": {
+      "backend/src/main/resources/db/migration/V6__add_time_entry_approval.sql": "6d302fa88fa01c3f596f43bb2311e2edf5cdf717424bb765b6ac527f695ef8d8"
+    },
+    "word_count": 113
+  },
+  "backend/src/main/resources/db/migration/V7__rotate_default_admin_password.sql": {
+    "size": 169,
+    "mtime_ns": 1795993590713512948,
+    "indexed_at_ns": 1797160337910366000,
+    "hashes": {
+      "backend/src/main/resources/db/migration/V7__rotate_default_admin_password.sql": "6133ed4ebd3d8a485cb3b1b7a59d281188e99c3b69a61033d30bb5eddd27681a"
+    },
+    "word_count": 19
+  },
+  "backend/src/test/java/com/imputar/identity/application/AccountActivationServiceTest.java": {
+    "size": 9954,
+    "mtime_ns": 1795991822705000000,
+    "indexed_at_ns": 1797160337910720000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/application/AccountActivationServiceTest.java": "0aa6fde690e1d3dd5680ed3b0a4de6389594d5f01a16f37dc68790601ec5baa9"
+    },
+    "word_count": 477
+  },
+  "backend/src/test/java/com/imputar/identity/application/AuthApplicationServiceTest.java": {
+    "size": 16645,
+    "mtime_ns": 1795991740052520577,
+    "indexed_at_ns": 1797160337911085000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/application/AuthApplicationServiceTest.java": "775a0118ff9ff8461b320c398de0a3715e3912d13821e915769b6ff7aa41fda7"
+    },
+    "word_count": 751
+  },
+  "backend/src/test/java/com/imputar/identity/application/HierarchyApplicationServiceTest.java": {
+    "size": 8596,
+    "mtime_ns": 1795977076036000000,
+    "indexed_at_ns": 1797160337911493000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/application/HierarchyApplicationServiceTest.java": "e3ae905fc4dd655a5b95c52c9fbcc686372ba042d6fc1ae708a87162d68bf357"
+    },
+    "word_count": 462
+  },
+  "backend/src/test/java/com/imputar/identity/application/UserApplicationServiceTest.java": {
+    "size": 18561,
+    "mtime_ns": 1795991822698000000,
+    "indexed_at_ns": 1797160337911881000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/application/UserApplicationServiceTest.java": "a28b0bcbad54cae2dc75e2bb4073c11327f66a103dbe181d13a4a586550a9065"
+    },
+    "word_count": 910
+  },
+  "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java": {
+    "size": 1315,
+    "mtime_ns": 1773964388576446575,
+    "indexed_at_ns": 1797160337912297000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java": "77f0b8f029fededb2a459041dd98185bbecdfbc877553b44dc3ba59e78f11b8a"
+    },
+    "word_count": 79
+  },
+  "backend/src/test/java/com/imputar/identity/domain/model/PasswordResetTokenTest.java": {
+    "size": 868,
+    "mtime_ns": 1773964388523607610,
+    "indexed_at_ns": 1797160337912709000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/domain/model/PasswordResetTokenTest.java": "19f09cc4d1fe7376da685e305e89b21c9fe1b920ffa6bbc135eb70315959d077"
+    },
+    "word_count": 63
+  },
+  "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java": {
+    "size": 1396,
+    "mtime_ns": 1795988364265175798,
+    "indexed_at_ns": 1797160337913041000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/domain/model/UserTest.java": "6b13df44459cd46ee3f1016445b1e607897755906dbf551726e01be63bfe91f8"
+    },
+    "word_count": 105
+  },
+  "backend/src/test/java/com/imputar/identity/domain/service/HierarchyVisibilityServiceTest.java": {
+    "size": 4087,
+    "mtime_ns": 1775946966531050775,
+    "indexed_at_ns": 1797160337913428000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/domain/service/HierarchyVisibilityServiceTest.java": "123501d72a0a1b2931a5ea61b2bdd5fad12c048d98d7a173b8410877f1257c48"
+    },
+    "word_count": 252
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/AccountActivationIT.java": {
+    "size": 6360,
+    "mtime_ns": 1795990995134000000,
+    "indexed_at_ns": 1797160337913794000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/infrastructure/web/AccountActivationIT.java": "4dd4e1ea33086968133021a2752ca5ee2534cde38f938acfc95e7cd3d6f38b85"
+    },
+    "word_count": 304
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java": {
+    "size": 4654,
+    "mtime_ns": 1795959169235272455,
+    "indexed_at_ns": 1797160337914226000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java": "987f71d5f3f2da396a2acd4a2c7460bc0b4e75b02c1827829d1d403110f58df9"
+    },
+    "word_count": 200
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java": {
+    "size": 6968,
+    "mtime_ns": 1795990995137000000,
+    "indexed_at_ns": 1797160337914578000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthRecoveryIT.java": "f8720126480e3b3fb63f0dc7b367f16e3f0e063e2ca0e7761f51f4e5b31c77a7"
+    },
+    "word_count": 383
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java": {
+    "size": 6157,
+    "mtime_ns": 1795990995100000000,
+    "indexed_at_ns": 1797160337914911000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java": "a4c6d0d0fc6f7a5fa1e1ddd42860378788324c61816a6348e765b9039dcfc67b"
+    },
+    "word_count": 303
+  },
+  "backend/src/test/java/com/imputar/identity/infrastructure/web/UserManagementIT.java": {
+    "size": 9147,
+    "mtime_ns": 1795990995141000000,
+    "indexed_at_ns": 1797160337915290000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/identity/infrastructure/web/UserManagementIT.java": "5cac20f8f37a64a5b8ef2c307b5eedc2985f4b001ec0a4ea351ddc0df9763b55"
+    },
+    "word_count": 411
+  },
+  "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java": {
+    "size": 8830,
+    "mtime_ns": 1795991740071482905,
+    "indexed_at_ns": 1797160337915710000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java": "fbd47dad846a9c7a889cdc44dc129ffffb6b3ce637afd278eb47d4670d728902"
+    },
+    "word_count": 376
+  },
+  "backend/src/test/java/com/imputar/projects/application/ProjectApplicationServiceTest.java": {
+    "size": 14384,
+    "mtime_ns": 1795977076013000000,
+    "indexed_at_ns": 1797160337916144000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/projects/application/ProjectApplicationServiceTest.java": "a7daded3862fd8d6aeb8e719f474894d641f254ed4c538b6ede48fef388761dd"
+    },
+    "word_count": 685
+  },
+  "backend/src/test/java/com/imputar/projects/infrastructure/web/ProjectManagementIT.java": {
+    "size": 6462,
+    "mtime_ns": 1795990995079000000,
+    "indexed_at_ns": 1797160337916635000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/projects/infrastructure/web/ProjectManagementIT.java": "86aa65151108e1488866a37e86eed76c95ed78341c2c842789cd4f3cc5d96f78"
+    },
+    "word_count": 272
+  },
+  "backend/src/test/java/com/imputar/reporting/application/AuditApplicationServiceTest.java": {
+    "size": 4935,
+    "mtime_ns": 1795991740088179063,
+    "indexed_at_ns": 1797160337917048000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/reporting/application/AuditApplicationServiceTest.java": "d90feb4bc6926560825f37c7c22d36be486b40d53ebb6f17876687b461a1aca3"
+    },
+    "word_count": 246
+  },
+  "backend/src/test/java/com/imputar/reporting/application/ReportApplicationServiceTest.java": {
+    "size": 15727,
+    "mtime_ns": 1795991822674000000,
+    "indexed_at_ns": 1797160337917408000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/reporting/application/ReportApplicationServiceTest.java": "38abfa7e66312863fb3768e0c312b940bf91b889d5fe96b2399bc5ebf843c7cf"
+    },
+    "word_count": 903
+  },
+  "backend/src/test/java/com/imputar/reporting/infrastructure/web/AuditIT.java": {
+    "size": 4424,
+    "mtime_ns": 1795990995126000000,
+    "indexed_at_ns": 1797160337917847000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/reporting/infrastructure/web/AuditIT.java": "5a283659396a9a05e9e202d480a60d607c71ae17c8b1876e2fd00726f99572c1"
+    },
+    "word_count": 206
+  },
+  "backend/src/test/java/com/imputar/reporting/infrastructure/web/ReportExportIT.java": {
+    "size": 3935,
+    "mtime_ns": 1795990995118000000,
+    "indexed_at_ns": 1797160337918230000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/reporting/infrastructure/web/ReportExportIT.java": "09d47c46225cc5b1c26032f46fddb86a2aa957c8bf7b383ef40448fee4e27c0d"
+    },
+    "word_count": 193
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java": {
+    "size": 1312,
+    "mtime_ns": 1773964388498924420,
+    "indexed_at_ns": 1797160337918601000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java": "4494309fc6fdfb11ceb667902c8be536eef29c0f11603b7723034fa84e508e85"
+    },
+    "word_count": 63
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtAuthFilterTest.java": {
+    "size": 7368,
+    "mtime_ns": 1795991822728000000,
+    "indexed_at_ns": 1797160337918950000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtAuthFilterTest.java": "21111f85f9e733891e6c65ac239e4beb801afe300731a4ffba46ef4828fc188a"
+    },
+    "word_count": 359
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java": {
+    "size": 3556,
+    "mtime_ns": 1795993588534088650,
+    "indexed_at_ns": 1797160337919304000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java": "4c6ddf7b93e09f911a536c5097dedc91d5ed93c93b42addd545119cb2f27f22a"
+    },
+    "word_count": 196
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java": {
+    "size": 2288,
+    "mtime_ns": 1773964388643468471,
+    "indexed_at_ns": 1797160337919765000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/security/UserDetailsServiceImplTest.java": "687cad81aeed83f3f265d5cabf99bb87b44762ebc3590ada95cce51023526df3"
+    },
+    "word_count": 120
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java": {
+    "size": 9766,
+    "mtime_ns": 1795990995076000000,
+    "indexed_at_ns": 1797160337920164000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/test/AbstractIntegrationTest.java": "9b29b3546a98ffadce52c57317a59e8f6f9c24d94350489d6873daac74a65371"
+    },
+    "word_count": 494
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java": {
+    "size": 3101,
+    "mtime_ns": 1795977076079000000,
+    "indexed_at_ns": 1797160337920600000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/test/AuthorizationIT.java": "59ff90d03e3f6003903181be4f0b2a20ac674a53d5cc99e0502bffe292edc2d1"
+    },
+    "word_count": 173
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java": {
+    "size": 3769,
+    "mtime_ns": 1795997255031018618,
+    "indexed_at_ns": 1797160337921013000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java": "1e9283a8db89bc75a32005b71945bd84a394ba54914703675aa69dfea6103d7c"
+    },
+    "word_count": 219
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/test/SecurityBehaviorIT.java": {
+    "size": 6023,
+    "mtime_ns": 1795990995103000000,
+    "indexed_at_ns": 1797160337921348000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/test/SecurityBehaviorIT.java": "ba5ea025553d69978f8ae845a91f2832e6024278d07bd78d159031067a261125"
+    },
+    "word_count": 279
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java": {
+    "size": 1223,
+    "mtime_ns": 1773964388515841686,
+    "indexed_at_ns": 1797160337921781000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java": "59d83be6895cbb5607e6fa61bad4a351a12f85957f26c157fa5f647e45c33f25"
+    },
+    "word_count": 75
+  },
+  "backend/src/test/java/com/imputar/shared/infrastructure/web/GlobalExceptionHandlerTest.java": {
+    "size": 5862,
+    "mtime_ns": 1795990995086000000,
+    "indexed_at_ns": 1797160337922200000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/shared/infrastructure/web/GlobalExceptionHandlerTest.java": "b8c309c63b5500cd0c67d1999e70bbcde358ac27e6cf44600a8696fa54d9325b"
+    },
+    "word_count": 278
+  },
+  "backend/src/test/java/com/imputar/timetracking/application/TimeTrackingApplicationServiceTest.java": {
+    "size": 34426,
+    "mtime_ns": 1795991822723000000,
+    "indexed_at_ns": 1797160337922565000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/application/TimeTrackingApplicationServiceTest.java": "58aaa50789bab4e953bad0767994b5033e25fdced01d78f98aade24440e297d0"
+    },
+    "word_count": 1793
+  },
+  "backend/src/test/java/com/imputar/timetracking/application/mapper/TimeEntryMapperTest.java": {
+    "size": 2183,
+    "mtime_ns": 1775946966623590778,
+    "indexed_at_ns": 1797160337923141000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/application/mapper/TimeEntryMapperTest.java": "bfc272b9a8274427a1d786bfa1d8995c8edff1e91ad7a06fc7583164198efd5c"
+    },
+    "word_count": 141
+  },
+  "backend/src/test/java/com/imputar/timetracking/domain/model/TimeEntryTest.java": {
+    "size": 2654,
+    "mtime_ns": 1795988364181156311,
+    "indexed_at_ns": 1797160337923544000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/domain/model/TimeEntryTest.java": "e8ce2957565ae67d2db896fe3df5d7a54efe7b471b56df5dabd026c369f0b238"
+    },
+    "word_count": 150
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java": {
+    "size": 8278,
+    "mtime_ns": 1795977076001000000,
+    "indexed_at_ns": 1797160337923982000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/infrastructure/web/ApprovalIT.java": "a293001bbbe8e341225746dca8c354c35cbec6a8aba21b7c6dd6b54b6265b5f0"
+    },
+    "word_count": 385
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java": {
+    "size": 8385,
+    "mtime_ns": 1795994229719000000,
+    "indexed_at_ns": 1797160337924388000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java": "de4178ff693655d2034437d55232a5ab3a5a652acbb0cb5879feebda0d141983"
+    },
+    "word_count": 523
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryMutationIT.java": {
+    "size": 10571,
+    "mtime_ns": 1795990995098000000,
+    "indexed_at_ns": 1797160337924812000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryMutationIT.java": "ef8b16461f299788eb47c73e44616b32e12fadc4e6f10dcdf61ca880f3e7802e"
+    },
+    "word_count": 573
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java": {
+    "size": 5301,
+    "mtime_ns": 1795990995083000000,
+    "indexed_at_ns": 1797160337925189000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryQueryIT.java": "75769e25de49f925d74073bd34dcf8cccc33a284b01b3d10a811f1a8aafc0408"
+    },
+    "word_count": 262
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryValidationIT.java": {
+    "size": 6411,
+    "mtime_ns": 1795990995131000000,
+    "indexed_at_ns": 1797160337925559000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryValidationIT.java": "ab278719e466543eb2603597f6737d233c0f7bd3858b0bdc625bed595d919673"
+    },
+    "word_count": 367
+  },
+  "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeTrackingIT.java": {
+    "size": 4730,
+    "mtime_ns": 1795977076051000000,
+    "indexed_at_ns": 1797160337925945000,
+    "hashes": {
+      "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeTrackingIT.java": "2b548e2b49fa3430c2c5250920e5feab309055c03b805c5294197ef597bd5a18"
+    },
+    "word_count": 236
+  },
+  "build.gradle": {
+    "size": 10816,
+    "mtime_ns": 1795991780444701693,
+    "indexed_at_ns": 1797160337926215000,
+    "hashes": {
+      "build.gradle": "2ccba9cbaa3f3e897e1d23332bf0bc7773e755f769b3995f3a255ee0e586eb63"
+    },
+    "word_count": 799
+  },
+  "docker/docker-compose.yml": {
+    "size": 2793,
+    "mtime_ns": 1795998163145018790,
+    "indexed_at_ns": 1797160337926436000,
+    "hashes": {
+      "docker/docker-compose.yml": "9d89acd8e2795b534f8d81a970c677fe10e0102af5d00428b7eb555095dbd0ca"
+    },
+    "word_count": 197
+  },
+  "docker/seed.sql": {
+    "size": 12684,
+    "mtime_ns": 1795998175990189085,
+    "indexed_at_ns": 1797160337926659000,
+    "hashes": {
+      "docker/seed.sql": "e8c155c2a85d1cd548f38f1ec9f447f70dee40621bdf55942f4332a086fd0478"
+    },
+    "word_count": 1319
+  },
+  "docs/coverage.md": {
+    "size": 4834,
+    "mtime_ns": 1795994046835832138,
+    "indexed_at_ns": 1797160337927386000,
+    "hashes": {
+      "docs/coverage.md": "1a775b02f8ebda1d9d89ac77a150f3f761971f19b6b3d60ef6225071db37820e"
+    },
+    "word_count": 485
+  },
+  "docs/runbook.md": {
+    "size": 3144,
+    "mtime_ns": 1795998183906625546,
+    "indexed_at_ns": 1797160337927920000,
+    "hashes": {
+      "docs/runbook.md": "6a8d091598028eb8e0c3ac11797bd203c1463609e931e265c35e219956c07cfa"
+    },
+    "word_count": 396
+  },
+  "frontend/README.md": {
+    "size": 1126,
+    "mtime_ns": 1795996919042796791,
+    "indexed_at_ns": 1797160337928764000,
+    "hashes": {
+      "frontend/README.md": "a644135ec91334a072da715854cbb08ec45ff2c5ba9aa8585458556b84230411"
+    },
+    "word_count": 163
+  },
+  "frontend/e2e/critical-flows.spec.ts": {
+    "size": 5347,
+    "mtime_ns": 1795996914492642150,
+    "indexed_at_ns": 1797160337928928000,
+    "hashes": {
+      "frontend/e2e/critical-flows.spec.ts": "57c70facc56fc4004b0cfac3c1417def203f666ea448edfceaa7bf306c88f2b8"
+    },
+    "word_count": 309
+  },
+  "frontend/e2e/fixtures.ts": {
+    "size": 737,
+    "mtime_ns": 1795993769233898113,
+    "indexed_at_ns": 1797160337929289000,
+    "hashes": {
+      "frontend/e2e/fixtures.ts": "06e6514b04821e27b4303cdc1fe7be67c3e9457f90ecbe9cef3e3e419b053f39"
+    },
+    "word_count": 73
+  },
+  "frontend/e2e/global-setup.ts": {
+    "size": 8353,
+    "mtime_ns": 1795994229712000000,
+    "indexed_at_ns": 1797160337929580000,
+    "hashes": {
+      "frontend/e2e/global-setup.ts": "83eab2226c07b06f8eac01ad96b24a63f5292ec86c58a5ee4af89a619574c87a"
+    },
+    "word_count": 802
+  },
+  "frontend/eslint.config.js": {
+    "size": 1064,
+    "mtime_ns": 1795993690253855078,
+    "indexed_at_ns": 1797160337929921000,
+    "hashes": {
+      "frontend/eslint.config.js": "5fb52a6232ba5af2a428928c1b5a2c224af4b80bbfebf9305d66e12f3dd2286b"
+    },
+    "word_count": 82
+  },
+  "frontend/index.html": {
+    "size": 439,
+    "mtime_ns": 1795959057206715533,
+    "indexed_at_ns": 1797160337930518000,
+    "hashes": {
+      "frontend/index.html": "c6cfe6cbd1a99450962c44eff81ca02ff99056117f4d2e556c68609363074e9a"
+    },
+    "word_count": 40
+  },
+  "frontend/package.json": {
+    "size": 964,
+    "mtime_ns": 1795993677020843355,
+    "indexed_at_ns": 1797160337930724000,
+    "hashes": {
+      "frontend/package.json": "f0155d1b19ee90a529a6defd5346c321afd0948794eab08e78846524d95a06d6"
+    },
+    "word_count": 83
+  },
+  "frontend/playwright.config.ts": {
+    "size": 747,
+    "mtime_ns": 1795993769319805204,
+    "indexed_at_ns": 1797160337931089000,
+    "hashes": {
+      "frontend/playwright.config.ts": "8f8d9b81ed554c9e1ab211279bc6332af772f77c0c68d04e9649e6c07b6597a9"
+    },
+    "word_count": 63
+  },
+  "frontend/public/favicon.svg": {
+    "size": 11901,
+    "mtime_ns": 1795977076070000000,
+    "indexed_at_ns": 1797160337931380000,
+    "hashes": {
+      "frontend/public/favicon.svg": "d552df0237d0da0924183d228bcd20d02ef8c68fecab8bd43785f3d0c3787d52"
+    },
+    "word_count": 635
+  },
+  "frontend/public/icons.svg": {
+    "size": 5423,
+    "mtime_ns": 1773964388611327524,
+    "indexed_at_ns": 1797160337931670000,
+    "hashes": {
+      "frontend/public/icons.svg": "224e533980162b79fcc73f9eff9c6ab98b046cff705575a0bea8f2e281c25d0b"
+    },
+    "word_count": 403
+  },
+  "frontend/src/App.css": {
+    "size": 18283,
+    "mtime_ns": 1795959137760994088,
+    "indexed_at_ns": 1797160337931979000,
+    "hashes": {
+      "frontend/src/App.css": "64da6207c46adbdb72a31aa0be819716f05d4b36828b58cbf7a04c41fd796094"
+    },
+    "word_count": 1851
+  },
+  "frontend/src/App.tsx": {
+    "size": 116792,
+    "mtime_ns": 1795993716306224443,
+    "indexed_at_ns": 1797160337932362000,
+    "hashes": {
+      "frontend/src/App.tsx": "91cedbcbcdbe2c95b7ac353e101c48ca9ceb9cc4610f8538de1d1b6a6a1e8124"
+    },
+    "word_count": 5537
+  },
+  "frontend/src/api.test.ts": {
+    "size": 5138,
+    "mtime_ns": 1795994229687000000,
+    "indexed_at_ns": 1797160337933159000,
+    "hashes": {
+      "frontend/src/api.test.ts": "57c7d85e6df78a50761c918ef455a01397665a9471ff0f78ee0df86667048fb5"
+    },
+    "word_count": 423
+  },
+  "frontend/src/api.ts": {
+    "size": 2923,
+    "mtime_ns": 1795983039761276135,
+    "indexed_at_ns": 1797160337933495000,
+    "hashes": {
+      "frontend/src/api.ts": "e25518b17e7ec83650da86abe0ddc34cb61ca9b3ea0d5e9c9a9b50ec819f99cf"
+    },
+    "word_count": 301
+  },
+  "frontend/src/assets/react.svg": {
+    "size": 4200,
+    "mtime_ns": 1773964388614091485,
+    "indexed_at_ns": 1797160337933857000,
+    "hashes": {
+      "frontend/src/assets/react.svg": "6dcce914274a92f6bfaeb818502b24791d3a272a70ca8c9c1d3ac0729829874e"
+    },
+    "word_count": 382
+  },
+  "frontend/src/assets/vite.svg": {
+    "size": 10779,
+    "mtime_ns": 1795977076097000000,
+    "indexed_at_ns": 1797160337934113000,
+    "hashes": {
+      "frontend/src/assets/vite.svg": "81e3091174be375f87db6303ae17b8ff1bd887cc15c86466be4b89fe0bd31d3e"
+    },
+    "word_count": 586
+  },
+  "frontend/src/components/AccountActivationScreen.tsx": {
+    "size": 3415,
+    "mtime_ns": 1795993721520688727,
+    "indexed_at_ns": 1797160337934445000,
+    "hashes": {
+      "frontend/src/components/AccountActivationScreen.tsx": "a3657fbf9cc63978b2b0f9e90562b6cd98d4bd5c462095327e2ae0285bcfddaf"
+    },
+    "word_count": 229
+  },
+  "frontend/src/components/ApprovalsPanel.tsx": {
+    "size": 11086,
+    "mtime_ns": 1795993730445841480,
+    "indexed_at_ns": 1797160337934738000,
+    "hashes": {
+      "frontend/src/components/ApprovalsPanel.tsx": "63685bb8e48d73e7e1a8b3621a5950acd38ead248dd86018640bbc49e4dcef65"
+    },
+    "word_count": 639
+  },
+  "frontend/src/components/ChangePasswordDialog.tsx": {
+    "size": 4354,
+    "mtime_ns": 1795993741545426687,
+    "indexed_at_ns": 1797160337935053000,
+    "hashes": {
+      "frontend/src/components/ChangePasswordDialog.tsx": "511d1543759466080ce87fdb27302d457d00ae57db883b511a8b2d9884d4ed38"
+    },
+    "word_count": 245
+  },
+  "frontend/src/components/EntryEditorDialog.tsx": {
+    "size": 8375,
+    "mtime_ns": 1795993741472595004,
+    "indexed_at_ns": 1797160337935340000,
+    "hashes": {
+      "frontend/src/components/EntryEditorDialog.tsx": "fc0368a5ddbe904667d20b591fa2eb64c1025f7d2251aafcdb8731d9e272c2c9"
+    },
+    "word_count": 483
+  },
+  "frontend/src/components/EntryStatusBadge.tsx": {
+    "size": 537,
+    "mtime_ns": 1795983080322785201,
+    "indexed_at_ns": 1797160337935629000,
+    "hashes": {
+      "frontend/src/components/EntryStatusBadge.tsx": "ac40ee0e4dc18a7d524926e305815627d4cfcdb8abcc1c3acd4a0f3806ac444d"
+    },
+    "word_count": 52
+  },
+  "frontend/src/components/PasswordRecoveryScreen.tsx": {
+    "size": 7080,
+    "mtime_ns": 1795993724491026508,
+    "indexed_at_ns": 1797160337935875000,
+    "hashes": {
+      "frontend/src/components/PasswordRecoveryScreen.tsx": "3ce8dea28e6aa9d648bd4816c229fd57e40fb9c0bb552b8cf932029ffff8e15c"
+    },
+    "word_count": 482
+  },
+  "frontend/src/components/ReasonDialog.tsx": {
+    "size": 2146,
+    "mtime_ns": 1795993735857164424,
+    "indexed_at_ns": 1797160337936182000,
+    "hashes": {
+      "frontend/src/components/ReasonDialog.tsx": "0c4775bfed8cfd65a2b669245683a415fdb9b0c8b5e95a452abed7ded4f1c08b"
+    },
+    "word_count": 118
+  },
+  "frontend/src/components/TeamPanel.tsx": {
+    "size": 8014,
+    "mtime_ns": 1795983131398000000,
+    "indexed_at_ns": 1797160337936602000,
+    "hashes": {
+      "frontend/src/components/TeamPanel.tsx": "fbc320063f251e2f726697fd8750fd45f5fe7f14f2c8d11d1c3e9e19964e74bd"
+    },
+    "word_count": 462
+  },
+  "frontend/src/config.ts": {
+    "size": 160,
+    "mtime_ns": 1795959057066523296,
+    "indexed_at_ns": 1797160337936987000,
+    "hashes": {
+      "frontend/src/config.ts": "0d7447b823abf3b6ae6fd90b411d95a967fc54a82e33dcef5e2b9a97e85c66dc"
+    },
+    "word_count": 22
+  },
+  "frontend/src/index.css": {
+    "size": 2353,
+    "mtime_ns": 1773964388528615281,
+    "indexed_at_ns": 1797160337937260000,
+    "hashes": {
+      "frontend/src/index.css": "abf41d6c69e51e423ea29259a83b2843b3dceeaaae93bda90507cce19ddcb35e"
+    },
+    "word_count": 257
+  },
+  "frontend/src/main.tsx": {
+    "size": 323,
+    "mtime_ns": 1773964388618541739,
+    "indexed_at_ns": 1797160337937552000,
+    "hashes": {
+      "frontend/src/main.tsx": "44b3a26c4d296af78e0f5394cd3489556be3a260861552979326f586f46a9bf9"
+    },
+    "word_count": 34
+  },
+  "frontend/src/types.ts": {
+    "size": 3497,
+    "mtime_ns": 1795982361324467683,
+    "indexed_at_ns": 1797160337937827000,
+    "hashes": {
+      "frontend/src/types.ts": "97318d401f4430385b5f43bf60e0e176def839f5ed69bceb52dda514b5de83b2"
+    },
+    "word_count": 379
+  },
+  "frontend/src/utils.test.ts": {
+    "size": 3263,
+    "mtime_ns": 1795993683322184072,
+    "indexed_at_ns": 1797160337938110000,
+    "hashes": {
+      "frontend/src/utils.test.ts": "15b8410c4c628e445724c14c7a546a983f25df8867f4575d2d39b5a58dea2002"
+    },
+    "word_count": 313
+  },
+  "frontend/src/utils.ts": {
+    "size": 1229,
+    "mtime_ns": 1795983080304199432,
+    "indexed_at_ns": 1797160337938390000,
+    "hashes": {
+      "frontend/src/utils.ts": "2fa42f299e16386ab1ade3ad6a0ff9cc6bd53ae57bab6a05b349d65c3e06714b"
+    },
+    "word_count": 141
+  },
+  "frontend/tsconfig.app.json": {
+    "size": 774,
+    "mtime_ns": 1773964388535910663,
+    "indexed_at_ns": 1797160337938623000,
+    "hashes": {
+      "frontend/tsconfig.app.json": "0cdac01ec17a92a198382f74018318a44dd22f6e98a17cd97cefe01231a2d914"
+    },
+    "word_count": 60
+  },
+  "frontend/tsconfig.json": {
+    "size": 139,
+    "mtime_ns": 1773964388557968642,
+    "indexed_at_ns": 1797160337938870000,
+    "hashes": {
+      "frontend/tsconfig.json": "afb9f654952652ca3c5885a83008f4978a6acf12b9d35ebc060442984004a41e"
+    },
+    "word_count": 15
+  },
+  "frontend/tsconfig.node.json": {
+    "size": 683,
+    "mtime_ns": 1773964388522015233,
+    "indexed_at_ns": 1797160337939142000,
+    "hashes": {
+      "frontend/tsconfig.node.json": "22d335d68dd0e995f8d579c2b81a75c2b55359f350d6c7e9015a8993fbe51457"
+    },
+    "word_count": 54
+  },
+  "frontend/vite.config.ts": {
+    "size": 394,
+    "mtime_ns": 1795959057129561661,
+    "indexed_at_ns": 1797160337939443000,
+    "hashes": {
+      "frontend/vite.config.ts": "9c6ff196cc140830319448f6fbfcd8e9ffaccffc532e8fa4650ca118ca6e3c87"
+    },
+    "word_count": 42
+  },
+  "frontend/vitest.config.ts": {
+    "size": 279,
+    "mtime_ns": 1795993683292791957,
+    "indexed_at_ns": 1797160337939665000,
+    "hashes": {
+      "frontend/vitest.config.ts": "83992cde26c1f4e39bcb88d93f6d4f4605dd9d3c4c8cf3d39a7c65323cad0595"
+    },
+    "word_count": 24
+  },
+  "gradlew": {
+    "size": 8656,
+    "mtime_ns": 1795955541735966825,
+    "indexed_at_ns": 1797160337940165000,
+    "hashes": {
+      "gradlew": "035ac13ff8e1f8478f80e797ef2b239bee4bc1723520dd113346fca22e89636e"
+    },
+    "word_count": 1250
+  },
+  "postman/Imputeitor.postman_collection.json": {
+    "size": 38985,
+    "mtime_ns": 1795977076016000000,
+    "indexed_at_ns": 1797160337940437000,
+    "hashes": {
+      "postman/Imputeitor.postman_collection.json": "74cbbebe76b54a1c3f0f6a99784c248eb78fa8eb40e4ea7b867e707235e6b100"
+    },
+    "word_count": 2504
+  },
+  "postman/Imputeitor.postman_environment.json": {
+    "size": 368,
+    "mtime_ns": 1795996884009315913,
+    "indexed_at_ns": 1797160337940919000,
+    "hashes": {
+      "postman/Imputeitor.postman_environment.json": "d69fa4926203cc589fda04ff6e85431d8ba562b5b030610174025a7426e158d1"
+    },
+    "word_count": 33
+  },
+  "scripts/backup.sh": {
+    "size": 770,
+    "mtime_ns": 1795996771069261462,
+    "indexed_at_ns": 1797160337941185000,
+    "hashes": {
+      "scripts/backup.sh": "539799032419f3bb4330e2fd1d8f66746878e40d5fd47989845466e34ba6f57e"
+    },
+    "word_count": 83
+  },
+  "scripts/e2e-stack.sh": {
+    "size": 2520,
+    "mtime_ns": 1795997313643772516,
+    "indexed_at_ns": 1797160337941436000,
+    "hashes": {
+      "scripts/e2e-stack.sh": "85f03a3680c8d471d8090a309ca9e7ee36060ebf8ea7854d3f4431b911bd6db5"
+    },
+    "word_count": 217
+  },
+  "scripts/restore.sh": {
+    "size": 1280,
+    "mtime_ns": 1795996770973802747,
+    "indexed_at_ns": 1797160337941681000,
+    "hashes": {
+      "scripts/restore.sh": "3c82b601eaf2415cbfc81acc894c5b1e9f1d9c599b5363eab90460a024a4ae7d"
+    },
+    "word_count": 156
+  },
+  "scripts/rollback.sh": {
+    "size": 487,
+    "mtime_ns": 1795996771169047022,
+    "indexed_at_ns": 1797160337941925000,
+    "hashes": {
+      "scripts/rollback.sh": "270fdae2f2de3359f4596a0871080a77d686a04ec0e89f649e358b8a00208d22"
+    },
+    "word_count": 53
+  },
+  "scripts/seed-data.sh": {
+    "size": 779,
+    "mtime_ns": 1795998163177052579,
+    "indexed_at_ns": 1797160337942157000,
+    "hashes": {
+      "scripts/seed-data.sh": "76d233c53a6c3a00df3f314b5d3108d2f0fc8ae9002843dc2b548b5979274ddc"
+    },
+    "word_count": 90
+  },
+  "scripts/smoke.mjs": {
+    "size": 5438,
+    "mtime_ns": 1795993885124688076,
+    "indexed_at_ns": 1797160337942376000,
+    "hashes": {
+      "scripts/smoke.mjs": "49ead1bae3cd8dd72a8560e39cd22363081f41f1973291c6031c8e733d902ede"
+    },
+    "word_count": 567
+  },
+  "settings.gradle": {
+    "size": 209,
+    "mtime_ns": 1791846497383019648,
+    "indexed_at_ns": 1797160337942619000,
+    "hashes": {
+      "settings.gradle": "f780227ab5b38a7a47a14f5ea55a77c32a8c207876e40331599f8c8f432f2e2f"
+    },
+    "word_count": 25
+  },
+  "frontend/src/assets/hero.png": {
+    "size": 44919,
+    "mtime_ns": 1773959015611986440,
+    "indexed_at_ns": 1797160344546473000,
+    "hashes": {
+      "frontend/src/assets/hero.png": "3cf31053fe7361331a33b96d299cb6ae471712651d6129e1896e75ce9d6a85ad"
+    }
+  }
+}

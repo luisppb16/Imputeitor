@@ -1,0 +1,155 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "label": "BulkApprovalRequest.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_bulkapprovalrequest",
+      "label": "BulkApprovalRequest",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L15",
+      "metadata": {
+        "type_path": "BulkApprovalRequest"
+      },
+      "_java_type": {
+        "path": "BulkApprovalRequest",
+        "package": "com.imputar.timetracking.application.dto",
+        "imports": [
+          "com.imputar.timetracking.domain.model.TimeEntryStatus",
+          "jakarta.validation.constraints.NotEmpty",
+          "jakarta.validation.constraints.NotNull",
+          "java.util.List",
+          "java.util.UUID",
+          "lombok.Data"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java"
+    },
+    {
+      "id": "timeentrystatus",
+      "label": "TimeEntryStatus",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "target": "timeentrystatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "target": "notempty",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "target": "notnull",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "target": "data",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_bulkapprovalrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_bulkapprovalrequest",
+      "target": "data",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_application_dto_bulkapprovalrequest_bulkapprovalrequest",
+      "target": "timeentrystatus",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "field"
+    }
+  ],
+  "raw_calls": [],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "BulkApprovalRequest",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/application/dto/BulkApprovalRequest.java",
+      "fields": {
+        "status": "TimeEntryStatus"
+      },
+      "type_path": "BulkApprovalRequest",
+      "namespace": ""
+    }
+  ]
+}

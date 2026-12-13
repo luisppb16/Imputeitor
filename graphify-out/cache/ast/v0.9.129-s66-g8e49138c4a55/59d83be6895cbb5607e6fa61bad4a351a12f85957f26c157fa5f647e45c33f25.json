@@ -1,0 +1,630 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_java",
+      "label": "ApiResponseTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest",
+      "label": "ApiResponseTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L13",
+      "metadata": {
+        "type_path": "ApiResponseTest"
+      },
+      "_java_type": {
+        "path": "ApiResponseTest",
+        "package": "com.imputar.shared.infrastructure.web",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok",
+      "label": "Ok",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L15",
+      "metadata": {
+        "type_path": "ApiResponseTest.Ok"
+      },
+      "_java_type": {
+        "path": "ApiResponseTest.Ok",
+        "package": "com.imputar.shared.infrastructure.web",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "nested",
+      "label": "Nested",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "label": ".shouldBuildSuccessfulResponseWithDataOnly()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L18",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "label": ".shouldBuildSuccessfulResponseWithMessageAndData()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L27",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error",
+      "label": "Error",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L37",
+      "metadata": {
+        "type_path": "ApiResponseTest.Error"
+      },
+      "_java_type": {
+        "path": "ApiResponseTest.Error",
+        "package": "com.imputar.shared.infrastructure.web",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "label": ".shouldBuildErrorResponse()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L40",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_java",
+      "target": "nested",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L20",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L22",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L22",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "isSuccess",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L22",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L23",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L23",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "getData",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L23",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "isNull",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L24",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L24",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithdataonly",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L24",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L29",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L31",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L31",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "isSuccess",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L31",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L32",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L32",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L32",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L33",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L33",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_ok_shouldbuildsuccessfulresponsewithmessageanddata",
+      "callee": "getData",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L33",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L42",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L44",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L44",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "isSuccess",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L44",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "getMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L45",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "isNull",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_web_apiresponsetest_apiresponsetest_error_shouldbuilderrorresponse",
+      "callee": "getData",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/web/ApiResponseTest.java",
+      "source_location": "L46",
+      "receiver": "response",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ApiResponse"
+    }
+  ]
+}

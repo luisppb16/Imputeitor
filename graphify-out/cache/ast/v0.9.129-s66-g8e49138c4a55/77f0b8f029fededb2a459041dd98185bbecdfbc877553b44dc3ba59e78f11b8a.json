@@ -1,0 +1,468 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "label": "UserPresenceServiceTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest",
+      "label": "UserPresenceServiceTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L22",
+      "metadata": {
+        "type_path": "UserPresenceServiceTest"
+      },
+      "_java_type": {
+        "path": "UserPresenceServiceTest",
+        "package": "com.imputar.identity.application",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.mockito.ArgumentMatchers.eq",
+          "org.mockito.Mockito.verify",
+          "com.imputar.identity.domain.repository.UserRepository",
+          "java.time.OffsetDateTime",
+          "java.util.UUID",
+          "org.junit.jupiter.api.Test",
+          "org.junit.jupiter.api.extension.ExtendWith",
+          "org.mockito.ArgumentCaptor",
+          "org.mockito.InjectMocks",
+          "org.mockito.Mock",
+          "org.mockito.junit.jupiter.MockitoExtension"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "extendwith",
+      "label": "ExtendWith",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java"
+    },
+    {
+      "id": "mockitoextension",
+      "label": "MockitoExtension",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java"
+    },
+    {
+      "id": "userrepository",
+      "label": "UserRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java"
+    },
+    {
+      "id": "userpresenceservice",
+      "label": "UserPresenceService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "label": ".shouldTouchUserPresenceWithOneMinuteWindow()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L29",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "eq",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "verify",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "userrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "extendwith",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "argumentcaptor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "injectmocks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "mock",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "mockitoextension",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest",
+      "target": "extendwith",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest",
+      "target": "mockitoextension",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest",
+      "target": "userrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest",
+      "target": "userpresenceservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "randomUUID",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L31",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "forClass",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L32",
+      "receiver": "ArgumentCaptor",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "forClass",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L33",
+      "receiver": "ArgumentCaptor",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "markSeen",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L35",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "service",
+      "receiver_type": "UserPresenceService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "touchLastSeenAt",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "eq",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "capture",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L37",
+      "receiver": "nowCaptor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "capture",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L37",
+      "receiver": "staleCaptor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L38",
+      "receiver": "staleCaptor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "minusSeconds",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "getValue",
+        [
+          "type",
+          "ArgumentCaptor"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_application_userpresenceservicetest_userpresenceservicetest_shouldtouchuserpresencewithoneminutewindow",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "source_location": "L38",
+      "receiver": "nowCaptor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "UserPresenceServiceTest",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/application/UserPresenceServiceTest.java",
+      "fields": {
+        "userRepository": "UserRepository",
+        "service": "UserPresenceService"
+      },
+      "type_path": "UserPresenceServiceTest",
+      "namespace": ""
+    }
+  ]
+}

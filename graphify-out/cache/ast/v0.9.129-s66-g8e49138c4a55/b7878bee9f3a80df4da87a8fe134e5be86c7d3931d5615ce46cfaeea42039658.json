@@ -1,0 +1,200 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_java",
+      "label": "PasswordResetTokenRepository.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository",
+      "label": "PasswordResetTokenRepository",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L14",
+      "metadata": {
+        "type_path": "PasswordResetTokenRepository"
+      },
+      "_java_type": {
+        "path": "PasswordResetTokenRepository",
+        "package": "com.imputar.identity.domain.repository",
+        "imports": [
+          "com.imputar.identity.domain.model.PasswordResetToken",
+          "java.util.Optional",
+          "java.util.UUID",
+          "org.springframework.data.jpa.repository.JpaRepository",
+          "org.springframework.stereotype.Repository"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "jparepository",
+      "label": "JpaRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "passwordresettoken",
+      "label": "PasswordResetToken",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java"
+    },
+    {
+      "id": "repository",
+      "label": "Repository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository_findbytokenandusedfalse",
+      "label": ".findByTokenAndUsedFalse()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L16",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository_deletebyuserid",
+      "label": ".deleteByUserId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L18",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_java",
+      "target": "passwordresettoken",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_java",
+      "target": "optional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_java",
+      "target": "jparepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_java",
+      "target": "repository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository",
+      "target": "jparepository",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository",
+      "target": "passwordresettoken",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository",
+      "target": "repository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository_findbytokenandusedfalse",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository_findbytokenandusedfalse",
+      "target": "passwordresettoken",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_repository_passwordresettokenrepository_passwordresettokenrepository_deletebyuserid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/repository/PasswordResetTokenRepository.java",
+      "source_location": "L18",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": []
+}

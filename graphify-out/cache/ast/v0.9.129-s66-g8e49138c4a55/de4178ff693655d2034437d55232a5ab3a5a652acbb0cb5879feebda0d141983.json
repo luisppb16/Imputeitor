@@ -1,0 +1,2713 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "label": "TimeEntryConcurrencyIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "label": "TimeEntryConcurrencyIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L42",
+      "metadata": {
+        "type_path": "TimeEntryConcurrencyIT"
+      },
+      "_java_type": {
+        "path": "TimeEntryConcurrencyIT",
+        "package": "com.imputar.timetracking.infrastructure.web",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.projects.domain.model.Project",
+          "com.imputar.projects.domain.model.WeeklyTargetConfig",
+          "com.imputar.projects.domain.repository.WeeklyTargetConfigRepository",
+          "com.imputar.shared.infrastructure.test.AbstractIntegrationTest",
+          "com.imputar.timetracking.application.dto.BulkApprovalRequest",
+          "com.imputar.timetracking.application.dto.EntryLine",
+          "com.imputar.timetracking.application.dto.SaveEntriesRequest",
+          "com.imputar.timetracking.domain.model.TimeEntry",
+          "com.imputar.timetracking.domain.model.TimeEntryStatus",
+          "java.math.BigDecimal",
+          "java.time.LocalDate",
+          "java.util.ArrayList",
+          "java.util.List",
+          "java.util.UUID",
+          "java.util.concurrent.Callable",
+          "java.util.concurrent.CountDownLatch",
+          "java.util.concurrent.ExecutorService",
+          "java.util.concurrent.Executors",
+          "java.util.concurrent.Future",
+          "java.util.concurrent.TimeUnit",
+          "org.junit.jupiter.api.AfterEach",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.beans.factory.annotation.Autowired",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.http.HttpHeaders",
+          "org.springframework.http.MediaType"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "weeklytargetconfigrepository",
+      "label": "WeeklyTargetConfigRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L60",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_teardown",
+      "label": ".tearDown()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L74",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "aftereach",
+      "label": "AfterEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "label": ".shouldPersistOnlyOneEntryWhenTwoIdenticalRequestsArriveTogether()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L80",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "label": ".shouldRejectTheSecondConcurrentEntryWhenTheDailyMaximumWouldBeExceeded()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L95",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "label": ".shouldAllowOnlyOneApprovalWhenTwoAdminsApproveTheSameEntry()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L116",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "label": ".runConcurrently()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L135",
+      "metadata": {
+        "arity": 1,
+        "signature": "List"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "label": ".postEntries()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L162",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "label": ".patchApproval()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L174",
+      "metadata": {
+        "arity": 2,
+        "signature": "String,String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "label": ".saveRequest()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L186",
+      "metadata": {
+        "arity": 3,
+        "signature": "UUID,LocalDate,String"
+      },
+      "_java_ret": "SaveEntriesRequest",
+      "_callable": true
+    },
+    {
+      "id": "saveentriesrequest",
+      "label": "SaveEntriesRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "label": ".approvalRequest()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L194",
+      "metadata": {
+        "arity": 1,
+        "signature": "UUID"
+      },
+      "_java_ret": "BulkApprovalRequest",
+      "_callable": true
+    },
+    {
+      "id": "bulkapprovalrequest",
+      "label": "BulkApprovalRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "label": ".entriesOfUser()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L201",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "timeentry",
+      "label": "TimeEntry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_deleteentriesofuser",
+      "label": ".deleteEntriesOfUser()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L207",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "label": ".configureWeeklyTarget()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L211",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "patch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "weeklytargetconfig",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "weeklytargetconfigrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "abstractintegrationtest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "bulkapprovalrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "entryline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "saveentriesrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "timeentry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "timeentrystatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "bigdecimal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "arraylist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "callable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "countdownlatch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "executorservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "executors",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "future",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "timeunit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "aftereach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "httpheaders",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "weeklytargetconfigrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L53",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L54",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L60",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_teardown",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_teardown",
+      "target": "aftereach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L74",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L80",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L95",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L95",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L116",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L116",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L135",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L162",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L174",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L186",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "target": "saveentriesrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L186",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L194",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "target": "bulkapprovalrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L194",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L201",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "target": "timeentry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L201",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_deleteentriesofuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L207",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L211",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_deleteentriesofuser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_teardown",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_deleteentriesofuser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L76",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_teardown",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L77",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L86",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L87",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L92",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L99",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L106",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L119",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L122",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L124",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_deleteentriesofuser",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L208",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L63",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L66",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L67",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "createProject",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_setup",
+      "callee": "createProject",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L69",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L82",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L83",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L83",
+      "receiver": "firstProject",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "firstProject",
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L87",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L89",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L89",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "count",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L89",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "filter",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L89",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L89",
+      "receiver": "statuses",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L90",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L90",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "count",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L90",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "filter",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L90",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L90",
+      "receiver": "statuses",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "hasSize",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldpersistonlyoneentrywhentwoidenticalrequestsarrivetogether",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L97",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L99",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L99",
+      "receiver": "firstProject",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "firstProject",
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L101",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L101",
+      "receiver": "secondProject",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "secondProject",
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L105",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "count",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "filter",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L109",
+      "receiver": "statuses",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "count",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "filter",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L110",
+      "receiver": "statuses",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "hasSize",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L112",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "isEqualByComparingTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "getHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getFirst",
+        [
+          "call",
+          "entriesOfUser",
+          null,
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldrejectthesecondconcurrententrywhenthedailymaximumwouldbeexceeded",
+      "callee": "getFirst",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "entriesOfUser",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "createTimeEntry",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L118",
+      "receiver": null,
+      "lang": "java",
+      "arity": 4
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L118",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L118",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L119",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L119",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "TimeEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L123",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L127",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L127",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "count",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L127",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "filter",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L127",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L127",
+      "receiver": "statuses",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "count",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "filter",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L128",
+      "receiver": "statuses",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findById",
+        [
+          "field_type",
+          "timeEntryRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "findById",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L130",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L130",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "TimeEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "getStatus",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L131",
+      "receiver": "approved",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "TimeEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "isNotNull",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L132",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L132",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_shouldallowonlyoneapprovalwhentwoadminsapprovethesameentry",
+      "callee": "getReviewedBy",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L132",
+      "receiver": "approved",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "TimeEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "newFixedThreadPool",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L136",
+      "receiver": "Executors",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "size",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L136",
+      "receiver": "actions",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "CountDownLatch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L137",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "size",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L137",
+      "receiver": "actions",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "CountDownLatch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "ArrayList",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L140",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L142",
+      "receiver": "futures",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "submit",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L143",
+      "receiver": "executor",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "countDown",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L144",
+      "receiver": "ready",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "await",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L145",
+      "receiver": "start",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "call",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L146",
+      "receiver": "action",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L149",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L149",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "await",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L149",
+      "receiver": "ready",
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "countDown",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L150",
+      "receiver": "start",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "ArrayList",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L152",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "add",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L154",
+      "receiver": "statuses",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "get",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L154",
+      "receiver": "future",
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_runconcurrently",
+      "callee": "shutdownNow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L158",
+      "receiver": "executor",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "getStatus",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getResponse",
+        [
+          "call",
+          "andReturn",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "getResponse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "andReturn",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "andReturn",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L163",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L165",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L165",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L165",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_postentries",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L165",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "getStatus",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getResponse",
+        [
+          "call",
+          "andReturn",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "getResponse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "andReturn",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "andReturn",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L175",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L175",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L177",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "patch",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L177",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "patch",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L177",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "patch",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_patchapproval",
+      "callee": "patch",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L177",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "callee": "EntryLine",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L187",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "callee": "setProjectId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L188",
+      "receiver": "line",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "EntryLine"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "callee": "setEntryDate",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L189",
+      "receiver": "line",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "EntryLine"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "callee": "setHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L190",
+      "receiver": "line",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "EntryLine"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L190",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "callee": "SaveEntriesRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L191",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_saverequest",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L191",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "callee": "BulkApprovalRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L195",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "callee": "setEntryIds",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L196",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "BulkApprovalRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L196",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_approvalrequest",
+      "callee": "setStatus",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L197",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "BulkApprovalRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "callee": "toList",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L202",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "filter",
+        [
+          "call",
+          "stream",
+          [
+            "call",
+            "findAll",
+            [
+              "field_type",
+              "timeEntryRepository"
+            ],
+            0
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "callee": "filter",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L202",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "stream",
+        [
+          "call",
+          "findAll",
+          [
+            "field_type",
+            "timeEntryRepository"
+          ],
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "callee": "stream",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L202",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findAll",
+        [
+          "field_type",
+          "timeEntryRepository"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "callee": "findAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L202",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "callee": "equals",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L203",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L203",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_entriesofuser",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L203",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "user",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_deleteentriesofuser",
+      "callee": "deleteAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L208",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "callee": "findTopByOrderByIdAsc",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L212",
+      "receiver": "weeklyTargetConfigRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "weeklyTargetConfigRepository",
+      "receiver_type": "WeeklyTargetConfigRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "callee": "setTargetHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L213",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "WeeklyTargetConfig"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L213",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "callee": "setDailyMaxHours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L214",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "WeeklyTargetConfig"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L214",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "callee": "setWarnOnExceed",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L215",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "WeeklyTargetConfig"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_timetracking_infrastructure_web_timeentryconcurrencyit_timeentryconcurrencyit_configureweeklytarget",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "source_location": "L216",
+      "receiver": "weeklyTargetConfigRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "weeklyTargetConfigRepository",
+      "receiver_type": "WeeklyTargetConfigRepository"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "TimeEntryConcurrencyIT",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/timetracking/infrastructure/web/TimeEntryConcurrencyIT.java",
+      "fields": {
+        "weeklyTargetConfigRepository": "WeeklyTargetConfigRepository",
+        "user": "User",
+        "firstProject": "Project",
+        "secondProject": "Project"
+      },
+      "type_path": "TimeEntryConcurrencyIT",
+      "namespace": ""
+    }
+  ]
+}

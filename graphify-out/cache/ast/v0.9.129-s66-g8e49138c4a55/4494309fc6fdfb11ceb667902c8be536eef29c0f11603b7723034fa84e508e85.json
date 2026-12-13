@@ -1,0 +1,579 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_java",
+      "label": "AppUserDetailsTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest",
+      "label": "AppUserDetailsTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L15",
+      "metadata": {
+        "type_path": "AppUserDetailsTest"
+      },
+      "_java_type": {
+        "path": "AppUserDetailsTest",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "java.util.List",
+          "java.util.UUID",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.security.core.authority.SimpleGrantedAuthority"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "label": ".shouldExposeUserDetailsContractData()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L17",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_java",
+      "target": "simplegrantedauthority",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "randomUUID",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L19",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "AppUserDetails",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L21",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "of",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L27",
+      "receiver": "List",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "SimpleGrantedAuthority",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L27",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L29",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L29",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L29",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L30",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L30",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "getUsername",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L30",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L31",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L31",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "getPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L31",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L32",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L32",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "getRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L32",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L33",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L33",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isFirstLogin",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L33",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "containsExactly",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L34",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "extracting",
+        [
+          "call",
+          "assertThat",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "extracting",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L34",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L34",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "getAuthorities",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L34",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "toString",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L34",
+      "receiver": "Object",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L35",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L35",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isAccountNonExpired",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L35",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L36",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isAccountNonLocked",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L36",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isCredentialsNonExpired",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L37",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L38",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_appuserdetailstest_appuserdetailstest_shouldexposeuserdetailscontractdata",
+      "callee": "isEnabled",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/AppUserDetailsTest.java",
+      "source_location": "L38",
+      "receiver": "details",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    }
+  ]
+}

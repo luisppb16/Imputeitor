@@ -1,0 +1,1715 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "label": "TimeTrackingController.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "label": "TimeTrackingController",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L39",
+      "metadata": {
+        "type_path": "TimeTrackingController"
+      },
+      "_java_type": {
+        "path": "TimeTrackingController",
+        "package": "com.imputar.timetracking.infrastructure.web",
+        "imports": [
+          "com.imputar.shared.infrastructure.security.AppUserDetails",
+          "com.imputar.shared.infrastructure.web.ApiResponse",
+          "com.imputar.timetracking.application.TimeTrackingApplicationService",
+          "com.imputar.timetracking.application.dto.ApprovalRequest",
+          "com.imputar.timetracking.application.dto.BulkApprovalRequest",
+          "com.imputar.timetracking.application.dto.SaveEntriesRequest",
+          "com.imputar.timetracking.application.dto.SaveEntriesResponse",
+          "com.imputar.timetracking.application.dto.TimeEntryDto",
+          "com.imputar.timetracking.application.dto.UpdateTimeEntryRequest",
+          "com.imputar.timetracking.domain.model.TimeEntryStatus",
+          "jakarta.servlet.http.HttpServletRequest",
+          "jakarta.validation.Valid",
+          "java.time.LocalDate",
+          "java.util.List",
+          "java.util.UUID",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.format.annotation.DateTimeFormat",
+          "org.springframework.http.ResponseEntity",
+          "org.springframework.security.access.prepost.PreAuthorize",
+          "org.springframework.security.core.annotation.AuthenticationPrincipal",
+          "org.springframework.web.bind.annotation.DeleteMapping",
+          "org.springframework.web.bind.annotation.GetMapping",
+          "org.springframework.web.bind.annotation.PatchMapping",
+          "org.springframework.web.bind.annotation.PathVariable",
+          "org.springframework.web.bind.annotation.PostMapping",
+          "org.springframework.web.bind.annotation.PutMapping",
+          "org.springframework.web.bind.annotation.RequestBody",
+          "org.springframework.web.bind.annotation.RequestMapping",
+          "org.springframework.web.bind.annotation.RequestParam",
+          "org.springframework.web.bind.annotation.RestController"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "restcontroller",
+      "label": "RestController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "requestmapping",
+      "label": "RequestMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "timetrackingapplicationservice",
+      "label": "TimeTrackingApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "label": ".getMyEntries()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L47",
+      "metadata": {
+        "arity": 3,
+        "signature": "AppUserDetails,LocalDate,LocalDate"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "appuserdetails",
+      "label": "AppUserDetails",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "responseentity",
+      "label": "ResponseEntity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "apiresponse",
+      "label": "ApiResponse",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "timeentrydto",
+      "label": "TimeEntryDto",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "getmapping",
+      "label": "GetMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "label": ".getTeamEntries()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "metadata": {
+        "arity": 5,
+        "signature": "List,UUID,TimeEntryStatus,LocalDate,LocalDate"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "timeentrystatus",
+      "label": "TimeEntryStatus",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "preauthorize",
+      "label": "PreAuthorize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "label": ".getAll()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L67",
+      "metadata": {
+        "arity": 2,
+        "signature": "LocalDate,LocalDate"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "label": ".save()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "metadata": {
+        "arity": 3,
+        "signature": "SaveEntriesRequest,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "saveentriesrequest",
+      "label": "SaveEntriesRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "httpservletrequest",
+      "label": "HttpServletRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "saveentriesresponse",
+      "label": "SaveEntriesResponse",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "postmapping",
+      "label": "PostMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "metadata": {
+        "arity": 4,
+        "signature": "UUID,UpdateTimeEntryRequest,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "updatetimeentryrequest",
+      "label": "UpdateTimeEntryRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "putmapping",
+      "label": "PutMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "label": ".approve()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "metadata": {
+        "arity": 4,
+        "signature": "UUID,ApprovalRequest,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "approvalrequest",
+      "label": "ApprovalRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "patchmapping",
+      "label": "PatchMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "label": ".approveBulk()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "metadata": {
+        "arity": 3,
+        "signature": "BulkApprovalRequest,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "bulkapprovalrequest",
+      "label": "BulkApprovalRequest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "label": ".delete()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L117",
+      "metadata": {
+        "arity": 4,
+        "signature": "UUID,String,AppUserDetails,HttpServletRequest"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "deletemapping",
+      "label": "DeleteMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "appuserdetails",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "apiresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "timetrackingapplicationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "approvalrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "bulkapprovalrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "saveentriesrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "saveentriesresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "timeentrydto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "updatetimeentryrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "timeentrystatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "httpservletrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "valid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "datetimeformat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "responseentity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "preauthorize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "authenticationprincipal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "deletemapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "getmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "patchmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "pathvariable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "postmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "putmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "requestbody",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "requestmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "requestparam",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "restcontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "restcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "requestmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "timetrackingapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "target": "timeentrydto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "target": "timeentrystatus",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "target": "timeentrydto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "target": "timeentrydto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "target": "saveentriesrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "target": "saveentriesresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "target": "postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "target": "updatetimeentryrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "target": "timeentrydto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "target": "putmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "approvalrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "timeentrydto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "patchmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "bulkapprovalrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "timeentrydto",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "patchmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L107",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L117",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "target": "appuserdetails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "target": "httpservletrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "target": "deletemapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L52",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L52",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "callee": "getMyEntries",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L52",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getmyentries",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L52",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L63",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L64",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getteamentries",
+      "callee": "getTeamEntries",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L64",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 5,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L72",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L72",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_getall",
+      "callee": "getAllEntries",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L72",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L80",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L81",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "callee": "saveEntries",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L81",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L81",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_save",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L81",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "callee": "equals",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L90",
+      "receiver": "ADMIN_ROLE",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "ADMIN_ROLE"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "callee": "getRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L90",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L91",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L92",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "callee": "updateEntry",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L93",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 5,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L93",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_update",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L93",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L103",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L104",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "callee": "approveEntry",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L104",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 4,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L104",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approve",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L104",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L113",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L114",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "callee": "approveEntries",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L114",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L114",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_approvebulk",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L114",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "callee": "equals",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L123",
+      "receiver": "ADMIN_ROLE",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "ADMIN_ROLE"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "callee": "getRole",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L123",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "callee": "deleteEntry",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L124",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 5,
+      "receiver_field": "service",
+      "receiver_type": "TimeTrackingApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L124",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AppUserDetails"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "callee": "getRemoteAddr",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L124",
+      "receiver": "http",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "HttpServletRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L125",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_timetracking_infrastructure_web_timetrackingcontroller_timetrackingcontroller_delete",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "source_location": "L125",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "TimeTrackingController",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/timetracking/infrastructure/web/TimeTrackingController.java",
+      "fields": {
+        "service": "TimeTrackingApplicationService"
+      },
+      "type_path": "TimeTrackingController",
+      "namespace": ""
+    }
+  ]
+}

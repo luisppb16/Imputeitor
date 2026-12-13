@@ -1,0 +1,2624 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "label": "HierarchyIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "label": "HierarchyIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L27",
+      "metadata": {
+        "type_path": "HierarchyIT"
+      },
+      "_java_type": {
+        "path": "HierarchyIT",
+        "package": "com.imputar.identity.infrastructure.web",
+        "imports": [
+          "org.hamcrest.Matchers.hasItem",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.status",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.identity.domain.repository.HierarchyLinkRepository",
+          "com.imputar.shared.infrastructure.test.AbstractIntegrationTest",
+          "org.junit.jupiter.api.AfterEach",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.beans.factory.annotation.Autowired",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.http.HttpHeaders",
+          "org.springframework.http.MediaType"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java"
+    },
+    {
+      "id": "hierarchylinkrepository",
+      "label": "HierarchyLinkRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L42",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_teardown",
+      "label": ".tearDown()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L54",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "aftereach",
+      "label": "AfterEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "label": ".shouldCreateListAndDeleteHierarchyLinks()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L59",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "label": ".shouldRejectSelfLinksAndDuplicates()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L90",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "label": ".shouldExposeSubordinatesAndHasSubordinates()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L116",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "label": ".shouldDenyHierarchyQueriesForOtherUsers()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L144",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_linkbody",
+      "label": ".linkBody()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L153",
+      "metadata": {
+        "arity": 2,
+        "signature": "java.util.UUID,java.util.UUID"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "hasitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "delete",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "get",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "jsonpath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "status",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "hierarchylinkrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "abstractintegrationtest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "aftereach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "httpheaders",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "hierarchylinkrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_teardown",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_teardown",
+      "target": "aftereach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L54",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L59",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L90",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L90",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L116",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L116",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L144",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L144",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_linkbody",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L153",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_linkbody",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_linkbody",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L97",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_linkbody",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L123",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "deleteAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L44",
+      "receiver": "hierarchyLinkRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "hierarchyLinkRepository",
+      "receiver_type": "HierarchyLinkRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "activateAdmin",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L49",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_setup",
+      "callee": "bearer",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_teardown",
+      "callee": "deleteAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L56",
+      "receiver": "hierarchyLinkRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "hierarchyLinkRepository",
+      "receiver_type": "HierarchyLinkRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "getContentAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getResponse",
+        [
+          "call",
+          "andReturn",
+          [
+            "call",
+            "andExpect",
+            [
+              "call",
+              "andExpect",
+              [
+                "call",
+                "perform",
+                [
+                  "field_type",
+                  "mockMvc"
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          0
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "getResponse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "andReturn",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "andExpect",
+            [
+              "call",
+              "perform",
+              [
+                "field_type",
+                "mockMvc"
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andReturn",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L62",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L62",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L64",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L67",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L67",
+      "receiver": "subordinate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "subordinate",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L68",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L69",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L69",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L69",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "superior"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L69",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "asString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "path",
+        [
+          "call",
+          "path",
+          [
+            "call",
+            "readTree",
+            [
+              "field_type",
+              "objectMapper"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "path",
+        [
+          "call",
+          "readTree",
+          [
+            "field_type",
+            "objectMapper"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "path",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "readTree",
+        [
+          "field_type",
+          "objectMapper"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "readTree",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L73",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L75",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L76",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L76",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L77",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "exists",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L80",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L80",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L82",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "delete",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "delete",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L82",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L83",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L83",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L84",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "doesNotExist",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldcreatelistanddeletehierarchylinks",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L87",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L92",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L97",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L97",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L98",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L100",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L100",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L102",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L102",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L102",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L102",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L105",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L105",
+      "receiver": "subordinate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "subordinate",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L106",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L106",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L107",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L107",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L109",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L112",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L112",
+      "receiver": "subordinate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "subordinate",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldrejectselflinksandduplicates",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L118",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L118",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "header",
+          [
+            "call",
+            "post",
+            null,
+            1
+          ],
+          2
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "header",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L120",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L123",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L123",
+      "receiver": "subordinate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "subordinate",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L124",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L124",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L126",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L126",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L126",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L129",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L129",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "hasItem",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "subordinate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L130",
+      "receiver": "subordinate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "subordinate",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L131",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L131",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L133",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L134",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L134",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L135",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L135",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L136",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L136",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L136",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L138",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L140",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L140",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L141",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L141",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L141",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getId",
+        [
+          "field_type",
+          "subordinate"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shouldexposesubordinatesandhassubordinates",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L141",
+      "receiver": "subordinate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "subordinate",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L146",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L146",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "callee": "header",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L148",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "get",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L148",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L148",
+      "receiver": "superior",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "superior",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "callee": "isForbidden",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L150",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_hierarchyit_hierarchyit_shoulddenyhierarchyqueriesforotherusers",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "source_location": "L150",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "HierarchyIT",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/HierarchyIT.java",
+      "fields": {
+        "hierarchyLinkRepository": "HierarchyLinkRepository",
+        "superior": "User",
+        "subordinate": "User",
+        "outsider": "User"
+      },
+      "type_path": "HierarchyIT",
+      "namespace": ""
+    }
+  ]
+}

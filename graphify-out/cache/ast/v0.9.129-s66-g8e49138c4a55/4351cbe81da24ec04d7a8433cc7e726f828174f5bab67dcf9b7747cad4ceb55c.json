@@ -1,0 +1,143 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_java",
+      "label": "ImputeitorApplication.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication",
+      "label": "ImputeitorApplication",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L12",
+      "metadata": {
+        "type_path": "ImputeitorApplication"
+      },
+      "_java_type": {
+        "path": "ImputeitorApplication",
+        "package": "com.imputar",
+        "imports": [
+          "org.springframework.boot.SpringApplication",
+          "org.springframework.boot.autoconfigure.SpringBootApplication",
+          "org.springframework.scheduling.annotation.EnableAsync"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "springbootapplication",
+      "label": "SpringBootApplication",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/ImputeitorApplication.java"
+    },
+    {
+      "id": "enableasync",
+      "label": "EnableAsync",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/ImputeitorApplication.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication_main",
+      "label": ".main()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L15",
+      "metadata": {
+        "arity": 1,
+        "signature": "String[]"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_java",
+      "target": "springapplication",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_java",
+      "target": "springbootapplication",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_java",
+      "target": "enableasync",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication",
+      "target": "springbootapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication",
+      "target": "enableasync",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication_main",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L15",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_imputeitorapplication_imputeitorapplication_main",
+      "callee": "run",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/ImputeitorApplication.java",
+      "source_location": "L16",
+      "receiver": "SpringApplication",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    }
+  ]
+}

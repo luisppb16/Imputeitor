@@ -1,0 +1,2444 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "label": "EmailApplicationServiceTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "label": "EmailApplicationServiceTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L25",
+      "metadata": {
+        "type_path": "EmailApplicationServiceTest"
+      },
+      "_java_type": {
+        "path": "EmailApplicationServiceTest",
+        "package": "com.imputar.notification.application",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.mockito.ArgumentMatchers.any",
+          "org.mockito.Mockito.doThrow",
+          "org.mockito.Mockito.never",
+          "org.mockito.Mockito.verify",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.junit.jupiter.api.extension.ExtendWith",
+          "org.mockito.ArgumentCaptor",
+          "org.mockito.InjectMocks",
+          "org.mockito.Mock",
+          "org.mockito.junit.jupiter.MockitoExtension",
+          "org.springframework.mail.SimpleMailMessage",
+          "org.springframework.mail.javamail.JavaMailSender",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "extendwith",
+      "label": "ExtendWith",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java"
+    },
+    {
+      "id": "mockitoextension",
+      "label": "MockitoExtension",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java"
+    },
+    {
+      "id": "javamailsender",
+      "label": "JavaMailSender",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java"
+    },
+    {
+      "id": "emailapplicationservice",
+      "label": "EmailApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "label": "SendPasswordResetEmail",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L32",
+      "metadata": {
+        "type_path": "EmailApplicationServiceTest.SendPasswordResetEmail"
+      },
+      "_java_type": {
+        "path": "EmailApplicationServiceTest.SendPasswordResetEmail",
+        "package": "com.imputar.notification.application",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.mockito.ArgumentMatchers.any",
+          "org.mockito.Mockito.doThrow",
+          "org.mockito.Mockito.never",
+          "org.mockito.Mockito.verify",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.junit.jupiter.api.extension.ExtendWith",
+          "org.mockito.ArgumentCaptor",
+          "org.mockito.InjectMocks",
+          "org.mockito.Mock",
+          "org.mockito.junit.jupiter.MockitoExtension",
+          "org.springframework.mail.SimpleMailMessage",
+          "org.springframework.mail.javamail.JavaMailSender",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "nested",
+      "label": "Nested",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "label": ".shouldSendResetEmailWhenAddressIsAllowed()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L35",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "label": ".shouldSkipSendingWhenCorporatePolicyRejectsAddress()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L51",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "label": ".shouldSendResetEmailWhenRestrictIsFalse()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L63",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "label": ".shouldSendResetEmailWhenCorporateDomainIsNull()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L75",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "label": ".shouldSendResetEmailWhenCorporateDomainIsBlank()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L87",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "label": ".shouldSwallowMailSenderErrors()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L99",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail",
+      "label": "SendActivationEmail",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L114",
+      "metadata": {
+        "type_path": "EmailApplicationServiceTest.SendActivationEmail"
+      },
+      "_java_type": {
+        "path": "EmailApplicationServiceTest.SendActivationEmail",
+        "package": "com.imputar.notification.application",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.mockito.ArgumentMatchers.any",
+          "org.mockito.Mockito.doThrow",
+          "org.mockito.Mockito.never",
+          "org.mockito.Mockito.verify",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.junit.jupiter.api.extension.ExtendWith",
+          "org.mockito.ArgumentCaptor",
+          "org.mockito.InjectMocks",
+          "org.mockito.Mock",
+          "org.mockito.junit.jupiter.MockitoExtension",
+          "org.springframework.mail.SimpleMailMessage",
+          "org.springframework.mail.javamail.JavaMailSender",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "label": ".shouldSendActivationEmailWithTheConfiguredExpiration()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L117",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "label": ".shouldSwallowMailSenderErrors()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L133",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "label": "SendWelcomeEmail",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L148",
+      "metadata": {
+        "type_path": "EmailApplicationServiceTest.SendWelcomeEmail"
+      },
+      "_java_type": {
+        "path": "EmailApplicationServiceTest.SendWelcomeEmail",
+        "package": "com.imputar.notification.application",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.mockito.ArgumentMatchers.any",
+          "org.mockito.Mockito.doThrow",
+          "org.mockito.Mockito.never",
+          "org.mockito.Mockito.verify",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.junit.jupiter.api.extension.ExtendWith",
+          "org.mockito.ArgumentCaptor",
+          "org.mockito.InjectMocks",
+          "org.mockito.Mock",
+          "org.mockito.junit.jupiter.MockitoExtension",
+          "org.springframework.mail.SimpleMailMessage",
+          "org.springframework.mail.javamail.JavaMailSender",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "label": ".shouldSwallowMailSenderErrors()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L151",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "label": ".shouldSkipSendingWhenCorporatePolicyRejectsAddress()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L166",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "label": ".shouldSendWelcomeEmailWhenRestrictIsFalse()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L176",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "label": ".shouldSendWelcomeEmailWhenCorporateDomainIsNull()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L188",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "label": ".shouldSendWelcomeEmailWhenCorporateDomainIsBlank()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L200",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "any",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "dothrow",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "never",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "verify",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "nested",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "extendwith",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "argumentcaptor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "injectmocks",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "mock",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "mockitoextension",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "simplemailmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "javamailsender",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "reflectiontestutils",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "target": "extendwith",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "target": "mockitoextension",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "target": "javamailsender",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "target": "emailapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L63",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L75",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L75",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L87",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L87",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L99",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L99",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L114",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L117",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L133",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L133",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L148",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L148",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L151",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L151",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L166",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L166",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L176",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L176",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L188",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L188",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L200",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L200",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L37",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L38",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L39",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L40",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "sendPasswordResetEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L42",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "forClass",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L44",
+      "receiver": "ArgumentCaptor",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "capture",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L45",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "containsExactly",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "getTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getValue",
+        [
+          "type",
+          "ArgumentCaptor"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L46",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "getSubject",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getValue",
+        [
+          "type",
+          "ArgumentCaptor"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L47",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "getText",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getValue",
+        [
+          "type",
+          "ArgumentCaptor"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenaddressisallowed",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L48",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L53",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L54",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L55",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L56",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "sendPasswordResetEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L58",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "never",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L65",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L66",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L67",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L68",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "callee": "sendPasswordResetEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L70",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L72",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhenrestrictisfalse",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L72",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L77",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L78",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L79",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L80",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "callee": "sendPasswordResetEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L82",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisnull",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L89",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L90",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L91",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L92",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "callee": "sendPasswordResetEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L94",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldsendresetemailwhencorporatedomainisblank",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L101",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L102",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L103",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "when",
+        [
+          "call",
+          "doThrow",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "when",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "doThrow",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "doThrow",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "RuntimeException",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L104",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "sendPasswordResetEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L108",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendpasswordresetemail_shouldswallowmailsendererrors",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L110",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L119",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L120",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L121",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L122",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "sendActivationEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L124",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "forClass",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L126",
+      "receiver": "ArgumentCaptor",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L127",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L127",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "capture",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L127",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "containsExactly",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "getTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L128",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getValue",
+        [
+          "type",
+          "ArgumentCaptor"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L128",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L129",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L129",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "getSubject",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L129",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getValue",
+        [
+          "type",
+          "ArgumentCaptor"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L129",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "getText",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L130",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "getValue",
+        [
+          "type",
+          "ArgumentCaptor"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldsendactivationemailwiththeconfiguredexpiration",
+      "callee": "getValue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L130",
+      "receiver": "captor",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "ArgumentCaptor"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L135",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L136",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L137",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "when",
+        [
+          "call",
+          "doThrow",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "when",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "doThrow",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "doThrow",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "RuntimeException",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L138",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "sendActivationEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L142",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L144",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendactivationemail_shouldswallowmailsendererrors",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L144",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L153",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L154",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L155",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L156",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L157",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "when",
+        [
+          "call",
+          "doThrow",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "when",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L157",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "doThrow",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "doThrow",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L157",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "RuntimeException",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L157",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "sendWelcomeEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L161",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldswallowmailsendererrors",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L163",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L168",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L169",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "sendWelcomeEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L171",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L173",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        2
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L173",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldskipsendingwhencorporatepolicyrejectsaddress",
+      "callee": "never",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L173",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L178",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L179",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L180",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L181",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "callee": "sendWelcomeEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L183",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L185",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhenrestrictisfalse",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L185",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L190",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L191",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L192",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L193",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "callee": "sendWelcomeEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L195",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L197",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisnull",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L197",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L202",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L203",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L204",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L205",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "callee": "sendWelcomeEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L207",
+      "receiver": "service",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "callee": "send",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L209",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "verify",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_notification_application_emailapplicationservicetest_emailapplicationservicetest_sendwelcomeemail_shouldsendwelcomeemailwhencorporatedomainisblank",
+      "callee": "verify",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "source_location": "L209",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "EmailApplicationServiceTest",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/notification/application/EmailApplicationServiceTest.java",
+      "fields": {
+        "mailSender": "JavaMailSender",
+        "service": "EmailApplicationService"
+      },
+      "type_path": "EmailApplicationServiceTest",
+      "namespace": ""
+    }
+  ]
+}

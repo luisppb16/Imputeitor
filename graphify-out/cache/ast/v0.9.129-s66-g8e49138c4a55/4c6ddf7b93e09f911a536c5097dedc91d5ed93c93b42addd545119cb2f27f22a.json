@@ -1,0 +1,1377 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "label": "JwtTokenProviderTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest",
+      "label": "JwtTokenProviderTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L18",
+      "metadata": {
+        "type_path": "JwtTokenProviderTest"
+      },
+      "_java_type": {
+        "path": "JwtTokenProviderTest",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.assertj.core.api.Assertions.assertThatCode",
+          "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "java.util.UUID",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "jwttokenprovider",
+      "label": "JwtTokenProvider",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L22",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret",
+      "label": "ValidateSecret",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L30",
+      "metadata": {
+        "type_path": "JwtTokenProviderTest.ValidateSecret"
+      },
+      "_java_type": {
+        "path": "JwtTokenProviderTest.ValidateSecret",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.assertj.core.api.Assertions.assertThatCode",
+          "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "java.util.UUID",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "nested",
+      "label": "Nested",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptaconfiguredsecret",
+      "label": ".shouldAcceptAConfiguredSecret()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L33",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "label": ".shouldRejectShortSecrets()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L38",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "label": ".shouldRejectNullSecrets()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L47",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptsecretswithexactly32bytes",
+      "label": ".shouldAcceptSecretsWithExactly32Bytes()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L56",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken",
+      "label": "GenerateAndParseToken",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L64",
+      "metadata": {
+        "type_path": "JwtTokenProviderTest.GenerateAndParseToken"
+      },
+      "_java_type": {
+        "path": "JwtTokenProviderTest.GenerateAndParseToken",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.assertj.core.api.Assertions.assertThatCode",
+          "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "java.util.UUID",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "label": ".shouldGenerateTokenAndExposeAllClaims()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L67",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken",
+      "label": "ValidateToken",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L80",
+      "metadata": {
+        "type_path": "JwtTokenProviderTest.ValidateToken"
+      },
+      "_java_type": {
+        "path": "JwtTokenProviderTest.ValidateToken",
+        "package": "com.imputar.shared.infrastructure.security",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.assertj.core.api.Assertions.assertThatCode",
+          "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "java.util.UUID",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Nested",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.test.util.ReflectionTestUtils"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "label": ".shouldReturnFalseForMalformedTokens()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L83",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "label": ".shouldReturnFalseForExpiredToken()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L89",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "label": ".shouldReturnFalseForBlankTokens()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L98",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "label": ".shouldReturnFalseForTokensSignedWithAnotherKey()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L104",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "assertthatcode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "assertthatthrownby",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "nested",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "reflectiontestutils",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest",
+      "target": "jwttokenprovider",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptaconfiguredsecret",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptaconfiguredsecret",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptsecretswithexactly32bytes",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptsecretswithexactly32bytes",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken",
+      "target": "nested",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L80",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L83",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L89",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L98",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L98",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L104",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_setup",
+      "callee": "JwtTokenProvider",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L24",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_setup",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L25",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_setup",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L27",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptaconfiguredsecret",
+      "callee": "doesNotThrowAnyException",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L35",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThatCode",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptaconfiguredsecret",
+      "callee": "assertThatCode",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L35",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptaconfiguredsecret",
+      "callee": "validateSecret",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L35",
+      "receiver": "provider",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L40",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "callee": "hasMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L42",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "isInstanceOf",
+        [
+          "call",
+          "assertThatThrownBy",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "callee": "isInstanceOf",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L42",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThatThrownBy",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "callee": "assertThatThrownBy",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L42",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectshortsecrets",
+      "callee": "validateSecret",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L42",
+      "receiver": "provider",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L49",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "callee": "hasMessage",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "isInstanceOf",
+        [
+          "call",
+          "assertThatThrownBy",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "callee": "isInstanceOf",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThatThrownBy",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "callee": "assertThatThrownBy",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L51",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldrejectnullsecrets",
+      "callee": "validateSecret",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L51",
+      "receiver": "provider",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptsecretswithexactly32bytes",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L58",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptsecretswithexactly32bytes",
+      "callee": "doesNotThrowAnyException",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThatCode",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptsecretswithexactly32bytes",
+      "callee": "assertThatCode",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L60",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatesecret_shouldacceptsecretswithexactly32bytes",
+      "callee": "validateSecret",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L60",
+      "receiver": "provider",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "randomUUID",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L69",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "generateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L71",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "isTrue",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L73",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "validateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L73",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L74",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L74",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "getEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L74",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L75",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "getUserId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L75",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "toString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L75",
+      "receiver": "userId",
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L76",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L76",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_generateandparsetoken_shouldgeneratetokenandexposeallclaims",
+      "callee": "getRole",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L76",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L85",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "callee": "validateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L85",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseformalformedtokens",
+      "callee": "validateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L86",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L91",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "callee": "generateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L93",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "callee": "randomUUID",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L93",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L95",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L95",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforexpiredtoken",
+      "callee": "validateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L95",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L100",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L100",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "callee": "validateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L100",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L101",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L101",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalseforblanktokens",
+      "callee": "validateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L101",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "JwtTokenProvider",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L106",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L107",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "setField",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L109",
+      "receiver": "ReflectionTestUtils",
+      "lang": "java",
+      "arity": 3,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "generateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L111",
+      "receiver": "otherProvider",
+      "lang": "java",
+      "arity": 3,
+      "receiver_type": "JwtTokenProvider"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "randomUUID",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L111",
+      "receiver": "UUID",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "isFalse",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_security_jwttokenprovidertest_jwttokenprovidertest_validatetoken_shouldreturnfalsefortokenssignedwithanotherkey",
+      "callee": "validateToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "source_location": "L113",
+      "receiver": "provider",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "JwtTokenProviderTest",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/security/JwtTokenProviderTest.java",
+      "fields": {
+        "provider": "JwtTokenProvider"
+      },
+      "type_path": "JwtTokenProviderTest",
+      "namespace": ""
+    }
+  ]
+}

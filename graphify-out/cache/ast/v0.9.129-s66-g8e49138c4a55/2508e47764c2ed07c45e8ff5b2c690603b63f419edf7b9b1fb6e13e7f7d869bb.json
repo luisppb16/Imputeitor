@@ -1,0 +1,92 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_java",
+      "label": "CreateProjectRequest.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_createprojectrequest",
+      "label": "CreateProjectRequest",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java",
+      "source_location": "L12",
+      "metadata": {
+        "type_path": "CreateProjectRequest"
+      },
+      "_java_type": {
+        "path": "CreateProjectRequest",
+        "package": "com.imputar.projects.application.dto",
+        "imports": [
+          "jakarta.validation.constraints.NotBlank",
+          "java.math.BigDecimal",
+          "lombok.Data"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_java",
+      "target": "notblank",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_java",
+      "target": "bigdecimal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_java",
+      "target": "data",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_createprojectrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_application_dto_createprojectrequest_createprojectrequest",
+      "target": "data",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/application/dto/CreateProjectRequest.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": []
+}

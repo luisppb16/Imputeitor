@@ -1,0 +1,659 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "label": "AuditController.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "label": "AuditController",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L22",
+      "metadata": {
+        "type_path": "AuditController"
+      },
+      "_java_type": {
+        "path": "AuditController",
+        "package": "com.imputar.reporting.infrastructure.web",
+        "imports": [
+          "com.imputar.reporting.application.AuditApplicationService",
+          "com.imputar.reporting.domain.model.AuditConfig",
+          "com.imputar.reporting.domain.model.AuditEvent",
+          "com.imputar.shared.infrastructure.web.ApiResponse",
+          "java.time.OffsetDateTime",
+          "java.util.*",
+          "lombok.RequiredArgsConstructor",
+          "org.springframework.data.domain.Page",
+          "org.springframework.data.domain.Pageable",
+          "org.springframework.format.annotation.DateTimeFormat",
+          "org.springframework.http.ResponseEntity",
+          "org.springframework.security.access.prepost.PreAuthorize",
+          "org.springframework.web.bind.annotation.*"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "restcontroller",
+      "label": "RestController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "requestmapping",
+      "label": "RequestMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "preauthorize",
+      "label": "PreAuthorize",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "auditapplicationservice",
+      "label": "AuditApplicationService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "label": ".getEvents()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "metadata": {
+        "arity": 3,
+        "signature": "OffsetDateTime,OffsetDateTime,Pageable"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "pageable",
+      "label": "Pageable",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "responseentity",
+      "label": "ResponseEntity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "apiresponse",
+      "label": "ApiResponse",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "page",
+      "label": "Page",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "auditevent",
+      "label": "AuditEvent",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "getmapping",
+      "label": "GetMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "label": ".getConfig()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L37",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "auditconfig",
+      "label": "AuditConfig",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "label": ".updateConfig()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L42",
+      "metadata": {
+        "arity": 1,
+        "signature": "Map"
+      },
+      "_java_ret": "ResponseEntity",
+      "_callable": true
+    },
+    {
+      "id": "putmapping",
+      "label": "PutMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "auditapplicationservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "auditconfig",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "auditevent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "apiresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "util",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "pageable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "datetimeformat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "responseentity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "preauthorize",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "annotation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "restcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "requestmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "preauthorize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "auditapplicationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "target": "pageable",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "target": "page",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "target": "auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "target": "auditconfig",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "target": "getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "target": "responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "target": "apiresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "target": "auditconfig",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "target": "putmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L34",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L34",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getevents",
+      "callee": "getEvents",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L34",
+      "receiver": "auditService",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "auditService",
+      "receiver_type": "AuditApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L39",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L39",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_getconfig",
+      "callee": "getAllConfigs",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L39",
+      "receiver": "auditService",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "auditService",
+      "receiver_type": "AuditApplicationService"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L45",
+      "receiver": "ResponseEntity",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "callee": "ok",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L45",
+      "receiver": "ApiResponse",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_infrastructure_web_auditcontroller_auditcontroller_updateconfig",
+      "callee": "updateConfigs",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "source_location": "L45",
+      "receiver": "auditService",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditService",
+      "receiver_type": "AuditApplicationService"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "AuditController",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/infrastructure/web/AuditController.java",
+      "fields": {
+        "auditService": "AuditApplicationService"
+      },
+      "type_path": "AuditController",
+      "namespace": ""
+    }
+  ]
+}

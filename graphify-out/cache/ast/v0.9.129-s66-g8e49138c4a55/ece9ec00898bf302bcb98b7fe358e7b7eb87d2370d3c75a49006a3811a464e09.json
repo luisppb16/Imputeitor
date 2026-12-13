@@ -1,0 +1,893 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "label": "AuditApplicationService.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "label": "AuditApplicationService",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L24",
+      "metadata": {
+        "type_path": "AuditApplicationService"
+      },
+      "_java_type": {
+        "path": "AuditApplicationService",
+        "package": "com.imputar.reporting.application",
+        "imports": [
+          "com.imputar.reporting.domain.model.AuditConfig",
+          "com.imputar.reporting.domain.model.AuditEvent",
+          "com.imputar.reporting.domain.repository.AuditConfigRepository",
+          "com.imputar.reporting.domain.repository.AuditEventRepository",
+          "java.time.OffsetDateTime",
+          "java.util.List",
+          "java.util.Map",
+          "lombok.RequiredArgsConstructor",
+          "lombok.extern.slf4j.Slf4j",
+          "org.springframework.data.domain.Page",
+          "org.springframework.data.domain.Pageable",
+          "org.springframework.scheduling.annotation.Async",
+          "org.springframework.stereotype.Service",
+          "org.springframework.transaction.annotation.Propagation",
+          "org.springframework.transaction.annotation.Transactional"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "requiredargsconstructor",
+      "label": "RequiredArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "slf4j",
+      "label": "Slf4j",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "auditeventrepository",
+      "label": "AuditEventRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "auditconfigrepository",
+      "label": "AuditConfigRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "label": ".log()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L32",
+      "metadata": {
+        "arity": 1,
+        "signature": "AuditLogEntry"
+      },
+      "_callable": true
+    },
+    {
+      "id": "auditlogentry",
+      "label": "AuditLogEntry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "async",
+      "label": "Async",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "transactional",
+      "label": "Transactional",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getevents",
+      "label": ".getEvents()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L60",
+      "metadata": {
+        "arity": 3,
+        "signature": "OffsetDateTime,OffsetDateTime,Pageable"
+      },
+      "_java_ret": "Page",
+      "_callable": true
+    },
+    {
+      "id": "pageable",
+      "label": "Pageable",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "page",
+      "label": "Page",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "auditevent",
+      "label": "AuditEvent",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_geteventsforexport",
+      "label": ".getEventsForExport()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L64",
+      "metadata": {
+        "arity": 2,
+        "signature": "OffsetDateTime,OffsetDateTime"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getallconfigs",
+      "label": ".getAllConfigs()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L68",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "auditconfig",
+      "label": "AuditConfig",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "label": ".updateConfigs()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L72",
+      "metadata": {
+        "arity": 1,
+        "signature": "Map"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "auditconfig",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "auditevent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "auditconfigrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "auditeventrepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "map",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "requiredargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "slf4j",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "pageable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "async",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "propagation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "transactional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "requiredargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "slf4j",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "auditeventrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "auditconfigrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "target": "auditlogentry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "target": "async",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "target": "transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getevents",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getevents",
+      "target": "pageable",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L60",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getevents",
+      "target": "page",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L60",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getevents",
+      "target": "auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L60",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_geteventsforexport",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_geteventsforexport",
+      "target": "auditevent",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getallconfigs",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getallconfigs",
+      "target": "auditconfig",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L68",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "target": "auditconfig",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "target": "transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "orElse",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "map",
+        [
+          "call",
+          "findByEventType",
+          [
+            "field_type",
+            "auditConfigRepository"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "map",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L37",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findByEventType",
+        [
+          "field_type",
+          "auditConfigRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "findByEventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L37",
+      "receiver": "auditConfigRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditConfigRepository",
+      "receiver_type": "AuditConfigRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "eventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L38",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "isEnabled",
+      "is_member_call": true,
+      "indirect": true,
+      "context": "method_reference",
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L39",
+      "receiver": "AuditConfig",
+      "lang": "java",
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L43",
+      "receiver": "auditEventRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditEventRepository",
+      "receiver_type": "AuditEventRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "AuditEvent",
+      "is_member_call": false,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L44",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "eventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L45",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "userId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L46",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "employeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L47",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "targetId",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L48",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "targetType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L49",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "oldValue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L50",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "newValue",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L51",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "ipAddress",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L52",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "description",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L53",
+      "receiver": "entry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "AuditLogEntry"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_log",
+      "callee": "error",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L56",
+      "receiver": "log",
+      "lang": "java",
+      "arity": 2,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getevents",
+      "callee": "findByCreatedAtBetweenOrderByCreatedAtDesc",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L61",
+      "receiver": "auditEventRepository",
+      "lang": "java",
+      "arity": 3,
+      "receiver_field": "auditEventRepository",
+      "receiver_type": "AuditEventRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_geteventsforexport",
+      "callee": "findByCreatedAtBetweenOrderByCreatedAtDesc",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L65",
+      "receiver": "auditEventRepository",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "auditEventRepository",
+      "receiver_type": "AuditEventRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_getallconfigs",
+      "callee": "findAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L69",
+      "receiver": "auditConfigRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "auditConfigRepository",
+      "receiver_type": "AuditConfigRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "callee": "forEach",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L74",
+      "receiver": "updates",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "callee": "ifPresent",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "findByEventType",
+        [
+          "field_type",
+          "auditConfigRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "callee": "findByEventType",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L78",
+      "receiver": "auditConfigRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditConfigRepository",
+      "receiver_type": "AuditConfigRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "callee": "setEnabled",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L81",
+      "receiver": "config",
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "callee": "save",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L82",
+      "receiver": "auditConfigRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_field": "auditConfigRepository",
+      "receiver_type": "AuditConfigRepository"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_reporting_application_auditapplicationservice_auditapplicationservice_updateconfigs",
+      "callee": "findAll",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "source_location": "L85",
+      "receiver": "auditConfigRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "auditConfigRepository",
+      "receiver_type": "AuditConfigRepository"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "AuditApplicationService",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/reporting/application/AuditApplicationService.java",
+      "fields": {
+        "auditEventRepository": "AuditEventRepository",
+        "auditConfigRepository": "AuditConfigRepository"
+      },
+      "type_path": "AuditApplicationService",
+      "namespace": ""
+    }
+  ]
+}

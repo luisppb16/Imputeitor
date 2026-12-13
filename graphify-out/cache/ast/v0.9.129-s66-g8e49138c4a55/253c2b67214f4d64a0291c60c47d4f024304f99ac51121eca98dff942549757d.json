@@ -1,0 +1,242 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "label": "ProjectRepository.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "label": "ProjectRepository",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L15",
+      "metadata": {
+        "type_path": "ProjectRepository"
+      },
+      "_java_type": {
+        "path": "ProjectRepository",
+        "package": "com.imputar.projects.domain.repository",
+        "imports": [
+          "com.imputar.projects.domain.model.Project",
+          "java.util.List",
+          "java.util.Optional",
+          "java.util.UUID",
+          "org.springframework.data.jpa.repository.JpaRepository",
+          "org.springframework.stereotype.Repository"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "jparepository",
+      "label": "JpaRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java"
+    },
+    {
+      "id": "repository",
+      "label": "Repository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_findbyactivetrueorderbynameasc",
+      "label": ".findByActiveTrueOrderByNameAsc()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L17",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_findbycode",
+      "label": ".findByCode()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L19",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_existsbycode",
+      "label": ".existsByCode()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L21",
+      "metadata": {
+        "arity": 1,
+        "signature": "String"
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "target": "project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "target": "optional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "target": "jparepository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "target": "repository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "target": "jparepository",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "target": "repository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_findbyactivetrueorderbynameasc",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_findbyactivetrueorderbynameasc",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_findbycode",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_findbycode",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "generic_arg"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_repository_projectrepository_projectrepository_existsbycode",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/repository/ProjectRepository.java",
+      "source_location": "L21",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": []
+}

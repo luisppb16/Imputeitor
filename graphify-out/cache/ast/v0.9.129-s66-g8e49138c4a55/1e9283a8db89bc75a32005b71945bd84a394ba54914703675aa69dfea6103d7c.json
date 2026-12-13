@@ -1,0 +1,1312 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "label": "SchemaSeedAndHealthIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "label": "SchemaSeedAndHealthIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L28",
+      "metadata": {
+        "type_path": "SchemaSeedAndHealthIT"
+      },
+      "_java_type": {
+        "path": "SchemaSeedAndHealthIT",
+        "package": "com.imputar.shared.infrastructure.test",
+        "imports": [
+          "org.assertj.core.api.Assertions.assertThat",
+          "org.assertj.core.api.Assertions.assertThatThrownBy",
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.status",
+          "com.imputar.identity.domain.model.SystemRole",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.projects.domain.model.Project",
+          "com.imputar.timetracking.domain.model.TimeEntry",
+          "com.imputar.timetracking.domain.model.TimeEntryStatus",
+          "java.math.BigDecimal",
+          "java.time.LocalDate",
+          "java.util.List",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.beans.factory.annotation.Autowired",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.dao.DataIntegrityViolationException",
+          "org.springframework.jdbc.core.JdbcTemplate"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java"
+    },
+    {
+      "id": "jdbctemplate",
+      "label": "JdbcTemplate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java"
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L36",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "label": ".shouldExposeHealthAndTheExpectedSeed()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L43",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceemployeenumberformat",
+      "label": ".shouldEnforceEmployeeNumberFormat()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L65",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "label": ".shouldEnforceUniqueTimeEntryPerUserProjectAndDate()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L73",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "label": ".shouldEnforceValidTimeEntryStatus()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L82",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "label": ".entry()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L95",
+      "metadata": {
+        "arity": 1,
+        "signature": "LocalDate"
+      },
+      "_java_ret": "TimeEntry",
+      "_callable": true
+    },
+    {
+      "id": "timeentry",
+      "label": "TimeEntry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "assertthat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "assertthatthrownby",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "get",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "status",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "systemrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "timeentry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "timeentrystatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "bigdecimal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "localdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "list",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "dataintegrityviolationexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "jdbctemplate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "jdbctemplate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceemployeenumberformat",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceemployeenumberformat",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L65",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L73",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L82",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L95",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "target": "timeentry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L95",
+      "weight": 1.0,
+      "context": "return_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L76",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_setup",
+      "callee": "deleteAll",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L38",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_setup",
+      "callee": "createActiveUser",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L39",
+      "receiver": null,
+      "lang": "java",
+      "arity": 3
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_setup",
+      "callee": "createProject",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L40",
+      "receiver": null,
+      "lang": "java",
+      "arity": 2
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L45",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "get",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "queryForList",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L48",
+      "receiver": "jdbcTemplate",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "jdbcTemplate",
+      "receiver_type": "JdbcTemplate"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "contains",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 7,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L50",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "isPresent",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L52",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L52",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L52",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L53",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L53",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "getEmail",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L53",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "orElseThrow",
+        [
+          "call",
+          "findByEmployeeNumber",
+          [
+            "field_type",
+            "userRepository"
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L53",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L53",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "isEqualByComparingTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L55",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "queryForObject",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L56",
+      "receiver": "jdbcTemplate",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "jdbcTemplate",
+      "receiver_type": "JdbcTemplate"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "isEqualTo",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThat",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "assertThat",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldexposehealthandtheexpectedseed",
+      "callee": "queryForObject",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L60",
+      "receiver": "jdbcTemplate",
+      "lang": "java",
+      "arity": 2,
+      "receiver_field": "jdbcTemplate",
+      "receiver_type": "JdbcTemplate"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceemployeenumberformat",
+      "callee": "User",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L67",
+      "receiver": null,
+      "via_stub": true,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceemployeenumberformat",
+      "callee": "isInstanceOf",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L69",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThatThrownBy",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceemployeenumberformat",
+      "callee": "assertThatThrownBy",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L69",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceemployeenumberformat",
+      "callee": "saveAndFlush",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L69",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L75",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "callee": "saveAndFlush",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L76",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "callee": "isInstanceOf",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThatThrownBy",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "callee": "assertThatThrownBy",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L78",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforceuniquetimeentryperuserprojectanddate",
+      "callee": "saveAndFlush",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L78",
+      "receiver": "timeEntryRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "callee": "isInstanceOf",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "assertThatThrownBy",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "callee": "assertThatThrownBy",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L84",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "callee": "update",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L85",
+      "receiver": "jdbcTemplate",
+      "lang": "java",
+      "arity": 6,
+      "receiver_field": "jdbcTemplate",
+      "receiver_type": "JdbcTemplate"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L87",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "user",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L88",
+      "receiver": "project",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "project",
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L89",
+      "receiver": "LocalDate",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_shouldenforcevalidtimeentrystatus",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L90",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "build",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        [
+          "call",
+          "hours",
+          [
+            "call",
+            "entryDate",
+            [
+              "call",
+              "projectId",
+              [
+                "call",
+                "userId",
+                [
+                  "call",
+                  "builder",
+                  [
+                    "type",
+                    "TimeEntry"
+                  ],
+                  0
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "status",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "hours",
+        [
+          "call",
+          "entryDate",
+          [
+            "call",
+            "projectId",
+            [
+              "call",
+              "userId",
+              [
+                "call",
+                "builder",
+                [
+                  "type",
+                  "TimeEntry"
+                ],
+                0
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "hours",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "entryDate",
+        [
+          "call",
+          "projectId",
+          [
+            "call",
+            "userId",
+            [
+              "call",
+              "builder",
+              [
+                "type",
+                "TimeEntry"
+              ],
+              0
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "entryDate",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "projectId",
+        [
+          "call",
+          "userId",
+          [
+            "call",
+            "builder",
+            [
+              "type",
+              "TimeEntry"
+            ],
+            0
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "projectId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "userId",
+        [
+          "call",
+          "builder",
+          [
+            "type",
+            "TimeEntry"
+          ],
+          0
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "userId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L96",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "builder",
+        [
+          "type",
+          "TimeEntry"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "builder",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L96",
+      "receiver": "TimeEntry",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L97",
+      "receiver": "user",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "user",
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L98",
+      "receiver": "project",
+      "lang": "java",
+      "arity": 0,
+      "receiver_field": "project",
+      "receiver_type": "Project"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_shared_infrastructure_test_schemaseedandhealthit_schemaseedandhealthit_entry",
+      "callee": "BigDecimal",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "source_location": "L100",
+      "receiver": null,
+      "lang": "java"
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "SchemaSeedAndHealthIT",
+      "source_file": "$graphify-root$/backend/src/test/java/com/imputar/shared/infrastructure/test/SchemaSeedAndHealthIT.java",
+      "fields": {
+        "jdbcTemplate": "JdbcTemplate",
+        "user": "User",
+        "project": "Project"
+      },
+      "type_path": "SchemaSeedAndHealthIT",
+      "namespace": ""
+    }
+  ]
+}

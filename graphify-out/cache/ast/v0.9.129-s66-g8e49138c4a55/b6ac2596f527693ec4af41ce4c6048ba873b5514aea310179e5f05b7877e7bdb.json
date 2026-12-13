@@ -1,0 +1,538 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "label": "AccountActivationToken.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "label": "AccountActivationToken",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L24",
+      "metadata": {
+        "type_path": "AccountActivationToken"
+      },
+      "_java_type": {
+        "path": "AccountActivationToken",
+        "package": "com.imputar.identity.domain.model",
+        "imports": [
+          "jakarta.persistence.Column",
+          "jakarta.persistence.Entity",
+          "jakarta.persistence.FetchType",
+          "jakarta.persistence.GeneratedValue",
+          "jakarta.persistence.GenerationType",
+          "jakarta.persistence.Id",
+          "jakarta.persistence.JoinColumn",
+          "jakarta.persistence.ManyToOne",
+          "jakarta.persistence.Table",
+          "java.io.Serializable",
+          "java.time.OffsetDateTime",
+          "java.util.UUID",
+          "lombok.Getter",
+          "lombok.NoArgsConstructor",
+          "org.hibernate.annotations.CreationTimestamp"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "entity",
+      "label": "Entity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java"
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java"
+    },
+    {
+      "id": "getter",
+      "label": "Getter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java"
+    },
+    {
+      "id": "noargsconstructor",
+      "label": "NoArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getid",
+      "label": ".getId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L32",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getuser",
+      "label": ".getUser()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L36",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      },
+      "_java_ret": "User"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_gettoken",
+      "label": ".getToken()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L40",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getexpiresat",
+      "label": ".getExpiresAt()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L43",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_isused",
+      "label": ".isUsed()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L46",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getcreatedat",
+      "label": ".getCreatedAt()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L49",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_accountactivationtoken",
+      "label": ".AccountActivationToken()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L53",
+      "metadata": {
+        "kind": "constructor"
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_isexpired",
+      "label": ".isExpired()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L60",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_markused",
+      "label": ".markUsed()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L64",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "column",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "entity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "fetchtype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "generatedvalue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "generationtype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "id",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "joincolumn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "manytoone",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "table",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "serializable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "getter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "noargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "creationtimestamp",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "entity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "getter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "noargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getuser",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_gettoken",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getexpiresat",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_isused",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_getcreatedat",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_accountactivationtoken",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L53",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_accountactivationtoken",
+      "target": "user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L53",
+      "weight": 1.0,
+      "context": "parameter_type"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_isexpired",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_markused",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L64",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_isexpired",
+      "callee": "isAfter",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L61",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "now",
+        [
+          "type",
+          "OffsetDateTime"
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_main_java_com_imputar_identity_domain_model_accountactivationtoken_accountactivationtoken_isexpired",
+      "callee": "now",
+      "is_member_call": true,
+      "source_file": "backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "source_location": "L61",
+      "receiver": "OffsetDateTime",
+      "lang": "java",
+      "arity": 0,
+      "receiver_unbound": true
+    }
+  ],
+  "member_field_tables": [
+    {
+      "lang": "java",
+      "class_label": "AccountActivationToken",
+      "source_file": "$graphify-root$/backend/src/main/java/com/imputar/identity/domain/model/AccountActivationToken.java",
+      "fields": {
+        "user": "User"
+      },
+      "type_path": "AccountActivationToken",
+      "namespace": ""
+    }
+  ]
+}

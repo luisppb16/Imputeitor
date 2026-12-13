@@ -1,0 +1,356 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "label": "WeeklyTargetConfig.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "label": "WeeklyTargetConfig",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L18",
+      "metadata": {
+        "type_path": "WeeklyTargetConfig"
+      },
+      "_java_type": {
+        "path": "WeeklyTargetConfig",
+        "package": "com.imputar.projects.domain.model",
+        "imports": [
+          "jakarta.persistence.*",
+          "java.io.Serializable",
+          "java.math.BigDecimal",
+          "java.time.OffsetDateTime",
+          "java.util.UUID",
+          "lombok.Getter",
+          "lombok.NoArgsConstructor",
+          "lombok.Setter",
+          "org.hibernate.annotations.UpdateTimestamp"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "entity",
+      "label": "Entity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java"
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java"
+    },
+    {
+      "id": "getter",
+      "label": "Getter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java"
+    },
+    {
+      "id": "setter",
+      "label": "Setter",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java"
+    },
+    {
+      "id": "noargsconstructor",
+      "label": "NoArgsConstructor",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getid",
+      "label": ".getId()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L27",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_gettargethours",
+      "label": ".getTargetHours()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L31",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getdailymaxhours",
+      "label": ".getDailyMaxHours()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L34",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_iswarnonexceed",
+      "label": ".isWarnOnExceed()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L37",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getupdatedat",
+      "label": ".getUpdatedAt()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L40",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    },
+    {
+      "id": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getupdatedby",
+      "label": ".getUpdatedBy()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L44",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "lombok": "Getter"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "persistence",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "serializable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "bigdecimal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "offsetdatetime",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "getter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "noargsconstructor",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "setter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "updatetimestamp",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_java",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "entity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "getter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "setter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "noargsconstructor",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getid",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_gettargethours",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getdailymaxhours",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_iswarnonexceed",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getupdatedat",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig",
+      "target": "$graphify-root$_backend_src_main_java_com_imputar_projects_domain_model_weeklytargetconfig_weeklytargetconfig_getupdatedby",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/imputar/projects/domain/model/WeeklyTargetConfig.java",
+      "source_location": "L44",
+      "weight": 1.0
+    }
+  ],
+  "raw_calls": []
+}

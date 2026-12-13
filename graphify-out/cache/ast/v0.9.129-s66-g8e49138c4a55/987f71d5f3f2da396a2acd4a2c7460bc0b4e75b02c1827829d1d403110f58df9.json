@@ -1,0 +1,1813 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "label": "AuthIT.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "label": "AuthIT",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L21",
+      "metadata": {
+        "type_path": "AuthIT"
+      },
+      "_java_type": {
+        "path": "AuthIT",
+        "package": "com.imputar.identity.infrastructure.web",
+        "imports": [
+          "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath",
+          "org.springframework.test.web.servlet.result.MockMvcResultMatchers.status",
+          "com.imputar.identity.application.dto.ActivateAccountRequest",
+          "com.imputar.identity.application.dto.LoginRequest",
+          "com.imputar.identity.domain.model.User",
+          "com.imputar.shared.infrastructure.test.AbstractIntegrationTest",
+          "org.junit.jupiter.api.BeforeEach",
+          "org.junit.jupiter.api.Test",
+          "org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc",
+          "org.springframework.http.MediaType"
+        ]
+      },
+      "_callable": true,
+      "_callable_class": true
+    },
+    {
+      "id": "abstractintegrationtest",
+      "label": "AbstractIntegrationTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "autoconfiguremockmvc",
+      "label": "AutoConfigureMockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_setup",
+      "label": ".setUp()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L28",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "beforeeach",
+      "label": "BeforeEach",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "label": ".shouldRequireActivationInsteadOfReturningJwtOnFirstLogin()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L33",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "origin_file": "$graphify-root$/backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java"
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "label": ".shouldActivateAccountAndLoginWithNewPassword()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L52",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "label": ".shouldFailLoginWithBadCredentials()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L97",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    },
+    {
+      "id": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "label": ".shouldRejectLoginWithNonSixDigitEmployeeNumber()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L111",
+      "metadata": {
+        "arity": 0,
+        "signature": ""
+      },
+      "_callable": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "post",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "jsonpath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "status",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "activateaccountrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "loginrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "abstractintegrationtest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "beforeeach",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "mediatype",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_java",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "target": "abstractintegrationtest",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "target": "autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_setup",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_setup",
+      "target": "beforeeach",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L52",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L97",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L97",
+      "weight": 1.0,
+      "context": "attribute"
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit",
+      "target": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L111",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "target": "test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L111",
+      "weight": 1.0,
+      "context": "attribute"
+    }
+  ],
+  "raw_calls": [
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_setup",
+      "callee": "resetAdminToFirstLogin",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L30",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "LoginRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L35",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "setEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L36",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "setPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L37",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L39",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "andExpect",
+            [
+              "call",
+              "andExpect",
+              [
+                "call",
+                "andExpect",
+                [
+                  "call",
+                  "perform",
+                  [
+                    "field_type",
+                    "mockMvc"
+                  ],
+                  1
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L39",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "andExpect",
+            [
+              "call",
+              "andExpect",
+              [
+                "call",
+                "perform",
+                [
+                  "field_type",
+                  "mockMvc"
+                ],
+                1
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L39",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "andExpect",
+            [
+              "call",
+              "perform",
+              [
+                "field_type",
+                "mockMvc"
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L39",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L39",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L39",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L39",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L41",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L43",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L44",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L44",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L45",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L46",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "doesNotExist",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L47",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L48",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L49",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrequireactivationinsteadofreturningjwtonfirstlogin",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L49",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "LoginRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L54",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "setEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L55",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "setPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L56",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L58",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L59",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L61",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L63",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findByEmployeeNumber",
+        [
+          "field_type",
+          "userRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "findByEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L63",
+      "receiver": "userRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "getToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "orElseThrow",
+        [
+          "call",
+          "findTopByUserIdAndUsedFalseOrderByCreatedAtDesc",
+          [
+            "field_type",
+            "accountActivationTokenRepository"
+          ],
+          1
+        ],
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "orElseThrow",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L65",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "findTopByUserIdAndUsedFalseOrderByCreatedAtDesc",
+        [
+          "field_type",
+          "accountActivationTokenRepository"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "findTopByUserIdAndUsedFalseOrderByCreatedAtDesc",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L65",
+      "receiver": "accountActivationTokenRepository",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "getId",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L66",
+      "receiver": "admin",
+      "lang": "java",
+      "arity": 0,
+      "receiver_type": "User"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "ActivateAccountRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L70",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "setToken",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L71",
+      "receiver": "activateRequest",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "ActivateAccountRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "setNewPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L72",
+      "receiver": "activateRequest",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "ActivateAccountRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L74",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L74",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L74",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L76",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L76",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L76",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L78",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L79",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L79",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L80",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L80",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "LoginRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L82",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "setEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L83",
+      "receiver": "activatedLogin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "setPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L84",
+      "receiver": "activatedLogin",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "andExpect",
+            [
+              "call",
+              "perform",
+              [
+                "field_type",
+                "mockMvc"
+              ],
+              1
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "andExpect",
+          [
+            "call",
+            "perform",
+            [
+              "field_type",
+              "mockMvc"
+            ],
+            1
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "andExpect",
+        [
+          "call",
+          "perform",
+          [
+            "field_type",
+            "mockMvc"
+          ],
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L86",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L86",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L88",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L88",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L88",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L90",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "isOk",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L91",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L91",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "exists",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L92",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L93",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L93",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "value",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "jsonPath",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldactivateaccountandloginwithnewpassword",
+      "callee": "jsonPath",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L94",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "LoginRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L99",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "setEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L100",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "setPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L101",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L103",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L103",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L105",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L107",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "isUnauthorized",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L108",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldfailloginwithbadcredentials",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L108",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "LoginRequest",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L113",
+      "receiver": null,
+      "lang": "java"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "setEmployeeNumber",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L114",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "setPassword",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L115",
+      "receiver": "request",
+      "lang": "java",
+      "arity": 1,
+      "receiver_type": "LoginRequest"
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "andExpect",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L117",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "perform",
+        [
+          "field_type",
+          "mockMvc"
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "perform",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L117",
+      "receiver": "mockMvc",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "content",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L119",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "contentType",
+        [
+          "call",
+          "post",
+          null,
+          1
+        ],
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "contentType",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L119",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1,
+      "java_receiver_chain": [
+        "call",
+        "post",
+        null,
+        1
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "post",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L119",
+      "receiver": null,
+      "lang": "java",
+      "arity": 1
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "writeValueAsString",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L121",
+      "receiver": "objectMapper",
+      "lang": "java",
+      "arity": 1,
+      "receiver_unbound": true
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "isBadRequest",
+      "is_member_call": true,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L122",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0,
+      "java_receiver_chain": [
+        "call",
+        "status",
+        null,
+        0
+      ]
+    },
+    {
+      "caller_nid": "$graphify-root$_backend_src_test_java_com_imputar_identity_infrastructure_web_authit_authit_shouldrejectloginwithnonsixdigitemployeenumber",
+      "callee": "status",
+      "is_member_call": false,
+      "source_file": "backend/src/test/java/com/imputar/identity/infrastructure/web/AuthIT.java",
+      "source_location": "L122",
+      "receiver": null,
+      "lang": "java",
+      "arity": 0
+    }
+  ]
+}
