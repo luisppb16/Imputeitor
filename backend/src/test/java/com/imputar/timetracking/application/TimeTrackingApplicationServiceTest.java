@@ -19,6 +19,7 @@ import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
 import com.imputar.reporting.application.AuditLogEntry;
+import com.imputar.timetracking.application.dto.ApprovalRequest;
 import com.imputar.timetracking.application.dto.BulkApprovalRequest;
 import com.imputar.timetracking.application.dto.EntryLine;
 import com.imputar.timetracking.application.dto.SaveEntriesRequest;
@@ -369,6 +370,55 @@ class TimeTrackingApplicationServiceTest {
 
       assertThat(result.getWarnings()).isEmpty();
     }
+
+    @Test
+    void shouldRejectLineExceedingDailyMaximum() {
+      UUID userId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config(false));
+
+      assertThatThrownBy(() ->
+              service.saveEntries(
+                  userId, saveEntriesRequest(entry(projectId, LocalDate.now(), "9.0", null)), IP))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("Las horas no pueden superar el maximo diario de 8.0h");
+    }
+
+    @Test
+    void shouldThrowWhenWeeklyTargetConfigIsMissing() {
+      UUID userId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(null);
+
+      assertThatThrownBy(() ->
+              service.saveEntries(
+                  userId,
+                  saveEntriesRequest(entry(projectId, LocalDate.now(), "1.0", null)),
+                  IP))
+          .isInstanceOf(IllegalStateException.class)
+          .hasMessage(
+              "No se encontró configuración de horas semanales. Contacte al administrador.");
+    }
+
+    @Test
+    void shouldNotWarnWhenWeeklyTotalReachesTarget() {
+      UUID userId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      LocalDate date = LocalDate.of(2026, 3, 16);
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config(true));
+      when(projectRepository.findById(projectId)).thenReturn(Optional.of(activeProject()));
+      when(timeEntryRepository.sumHoursByUserAndDate(userId, date)).thenReturn(BigDecimal.ZERO);
+      when(timeEntryRepository.sumHoursByUserAndProjectAndWeek(
+              userId, projectId, date, LocalDate.of(2026, 3, 22)))
+          .thenReturn(new BigDecimal("40.0"));
+      when(timeEntryRepository.save(any(TimeEntry.class)))
+          .thenAnswer(invocation -> invocation.getArgument(0));
+
+      SaveEntriesResponse result =
+          service.saveEntries(userId, saveEntriesRequest(entry(projectId, date, "4.0", null)), IP);
+
+      assertThat(result.getWarnings()).isEmpty();
+    }
   }
 
   @Nested
@@ -425,6 +475,35 @@ class TimeTrackingApplicationServiceTest {
               null, null, null, LocalDate.of(2026, 3, 1), LocalDate.of(2026, 3, 31));
 
       assertThat(result).hasSize(1);
+    }
+
+    @Test
+    void shouldReturnAllEntries() {
+      TimeEntry entry =
+          timeEntry(UUID.randomUUID(), UUID.randomUUID(), LocalDate.of(2026, 3, 15), "3.5", "note");
+      when(timeEntryRepository.findByEntryDateBetweenOrderByEntryDateDesc(
+              LocalDate.of(2026, 3, 1), LocalDate.of(2026, 3, 31)))
+          .thenReturn(List.of(entry));
+
+      List<TimeEntryDto> result =
+          service.getAllEntries(LocalDate.of(2026, 3, 1), LocalDate.of(2026, 3, 31));
+
+      assertThat(result)
+          .singleElement()
+          .satisfies(dto -> assertThat(dto.getHours()).isEqualByComparingTo("3.5"));
+    }
+
+    @Test
+    void shouldIgnoreEmptyUserFilterList() {
+      when(timeEntryRepository.findAll(
+              ArgumentMatchers.<Specification<TimeEntry>>any(), any(Sort.class)))
+          .thenReturn(List.of());
+
+      List<TimeEntryDto> result =
+          service.getTeamEntries(
+              List.of(), null, null, LocalDate.of(2026, 3, 1), LocalDate.of(2026, 3, 31));
+
+      assertThat(result).isEmpty();
     }
   }
 
@@ -546,6 +625,68 @@ class TimeTrackingApplicationServiceTest {
       assertThatThrownBy(() -> service.approveEntries(request, UUID.randomUUID(), IP))
           .isInstanceOf(EntityNotFoundException.class)
           .hasMessage("Alguna de las imputaciones no existe");
+    }
+
+    @Test
+    void shouldApproveSingleEntryThroughWrapper() {
+      UUID reviewerId = UUID.randomUUID();
+      TimeEntry entry =
+          timeEntry(UUID.randomUUID(), UUID.randomUUID(), LocalDate.of(2026, 3, 10), "2.0", null);
+      UUID entryId = entry.getId();
+      ApprovalRequest request = new ApprovalRequest();
+      request.setStatus(TimeEntryStatus.APPROVED);
+      when(timeEntryRepository.findAllByIdForUpdate(List.of(entryId))).thenReturn(List.of(entry));
+      when(timeEntryRepository.saveAll(List.of(entry))).thenReturn(List.of(entry));
+
+      TimeEntryDto result = service.approveEntry(entryId, request, reviewerId, IP);
+
+      assertThat(result.getStatus()).isEqualTo(TimeEntryStatus.APPROVED);
+      assertThat(entry.getReviewedBy()).isEqualTo(reviewerId);
+    }
+
+    @Test
+    void shouldRejectApprovingNonPendingEntry() {
+      TimeEntry entry =
+          timeEntry(UUID.randomUUID(), UUID.randomUUID(), LocalDate.of(2026, 3, 10), "2.0", null);
+      entry.approve(UUID.randomUUID());
+      BulkApprovalRequest request = new BulkApprovalRequest();
+      request.setEntryIds(List.of(entry.getId()));
+      request.setStatus(TimeEntryStatus.APPROVED);
+      when(timeEntryRepository.findAllByIdForUpdate(List.of(entry.getId())))
+          .thenReturn(List.of(entry));
+
+      assertThatThrownBy(() -> service.approveEntries(request, UUID.randomUUID(), IP))
+          .isInstanceOf(IllegalStateException.class)
+          .hasMessage("Solo se pueden aprobar imputaciones pendientes");
+    }
+
+    @Test
+    void shouldRejectRejectingNonPendingEntry() {
+      TimeEntry entry =
+          timeEntry(UUID.randomUUID(), UUID.randomUUID(), LocalDate.of(2026, 3, 10), "2.0", null);
+      entry.approve(UUID.randomUUID());
+      BulkApprovalRequest request = new BulkApprovalRequest();
+      request.setEntryIds(List.of(entry.getId()));
+      request.setStatus(TimeEntryStatus.REJECTED);
+      request.setReason("Motivo");
+      when(timeEntryRepository.findAllByIdForUpdate(List.of(entry.getId())))
+          .thenReturn(List.of(entry));
+
+      assertThatThrownBy(() -> service.approveEntries(request, UUID.randomUUID(), IP))
+          .isInstanceOf(IllegalStateException.class)
+          .hasMessage("Solo se pueden rechazar imputaciones pendientes");
+    }
+
+    @Test
+    void shouldRejectBlankReasonForRejectedStatus() {
+      BulkApprovalRequest request = new BulkApprovalRequest();
+      request.setEntryIds(List.of(UUID.randomUUID()));
+      request.setStatus(TimeEntryStatus.REJECTED);
+      request.setReason("   ");
+
+      assertThatThrownBy(() -> service.approveEntries(request, UUID.randomUUID(), IP))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("El motivo es obligatorio para rechazar una imputacion");
     }
   }
 
@@ -744,6 +885,64 @@ class TimeTrackingApplicationServiceTest {
       assertThatThrownBy(() -> service.updateEntry(entry.getId(), request, ownerId, false, IP))
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("Ya existe una imputación");
+    }
+
+    @Test
+    void shouldRejectMovingEntryToInactiveProject() {
+      UUID ownerId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      UUID newProjectId = UUID.randomUUID();
+      LocalDate date = LocalDate.of(2026, 3, 10);
+      TimeEntry entry = timeEntry(ownerId, projectId, date, "2.0", "old");
+      Project inactiveProject = activeProject();
+      inactiveProject.setActive(false);
+      UpdateTimeEntryRequest request = new UpdateTimeEntryRequest();
+      request.setProjectId(newProjectId);
+      when(timeEntryRepository.findByIdForUpdate(entry.getId())).thenReturn(Optional.of(entry));
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config(false));
+      when(projectRepository.findById(newProjectId)).thenReturn(Optional.of(inactiveProject));
+
+      assertThatThrownBy(() -> service.updateEntry(entry.getId(), request, ownerId, false, IP))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("El proyecto no esta activo");
+    }
+
+    @Test
+    void shouldLockBothDaysWhenMovingEntryToEarlierDate() {
+      UUID ownerId = UUID.randomUUID();
+      UUID projectId = UUID.randomUUID();
+      LocalDate date = LocalDate.of(2026, 3, 11);
+      LocalDate newDate = LocalDate.of(2026, 3, 10);
+      TimeEntry entry = timeEntry(ownerId, projectId, date, "2.0", "old");
+      UpdateTimeEntryRequest request = new UpdateTimeEntryRequest();
+      request.setEntryDate(newDate);
+      when(timeEntryRepository.findByIdForUpdate(entry.getId())).thenReturn(Optional.of(entry));
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config(false));
+      when(projectRepository.findById(projectId)).thenReturn(Optional.of(activeProject()));
+      when(timeEntryRepository.existsByUserIdAndProjectIdAndEntryDateAndIdNot(
+              ownerId, projectId, newDate, entry.getId()))
+          .thenReturn(false);
+      when(timeEntryRepository.save(entry)).thenReturn(entry);
+
+      service.updateEntry(entry.getId(), request, ownerId, false, IP);
+
+      verify(timeEntryRepository).lockDailyTotal(ownerId + ":" + newDate);
+      verify(timeEntryRepository).lockDailyTotal(ownerId + ":" + date);
+      assertThat(entry.getEntryDate()).isEqualTo(newDate);
+    }
+
+    @Test
+    void shouldRequireNonBlankReasonForAdminUpdates() {
+      TimeEntry entry =
+          timeEntry(UUID.randomUUID(), UUID.randomUUID(), LocalDate.of(2026, 3, 10), "2.0", "old");
+      UpdateTimeEntryRequest request = new UpdateTimeEntryRequest();
+      request.setReason("   ");
+      when(timeEntryRepository.findByIdForUpdate(entry.getId())).thenReturn(Optional.of(entry));
+
+      assertThatThrownBy(() ->
+              service.updateEntry(entry.getId(), request, UUID.randomUUID(), true, IP))
+          .isInstanceOf(IllegalArgumentException.class)
+          .hasMessage("El motivo es obligatorio para modificar imputaciones");
     }
   }
 

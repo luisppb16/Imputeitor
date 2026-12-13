@@ -12,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.imputar.projects.application.dto.CreateProjectRequest;
+import com.imputar.projects.application.dto.ProjectDto;
 import com.imputar.projects.application.dto.UpdateProjectRequest;
 import com.imputar.projects.application.dto.WeeklyTargetConfigDto;
 import com.imputar.projects.domain.model.Project;
@@ -20,6 +21,7 @@ import com.imputar.projects.domain.repository.ProjectRepository;
 import com.imputar.projects.domain.repository.WeeklyTargetConfigRepository;
 import com.imputar.reporting.application.AuditApplicationService;
 import com.imputar.reporting.application.AuditLogEntry;
+import com.imputar.shared.infrastructure.web.ApiResponse;
 import jakarta.persistence.EntityNotFoundException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -81,6 +83,17 @@ class ProjectApplicationServiceTest {
             assertThat(dto.getName()).isEqualTo("Project One");
           });
     }
+
+    @Test
+    void shouldMapAllProjectsToDtos() {
+      when(projectRepository.findAll())
+          .thenReturn(List.of(project("PR-1", "One"), project("PR-2", "Two")));
+
+      List<ProjectDto> result = service.listAllProjects();
+
+      assertThat(result).hasSize(2);
+      assertThat(result).extracting(ProjectDto::getCode).containsExactly("PR-1", "PR-2");
+    }
   }
 
   @Nested
@@ -121,6 +134,23 @@ class ProjectApplicationServiceTest {
       assertThat(entry.newValue()).isEqualTo("PR-1");
       assertThat(entry.ipAddress()).isEqualTo("127.0.0.1");
       assertThat(entry.description()).isEqualTo("Proyecto creado");
+    }
+
+    @Test
+    void shouldCreateProjectWithoutWeeklyTargetOverride() {
+      CreateProjectRequest request = createProjectRequest();
+      request.setWeeklyTargetHoursOverride(null);
+      when(projectRepository.existsByCode("PR-1")).thenReturn(false);
+      when(projectRepository.save(any(Project.class)))
+          .thenAnswer(invocation -> {
+            Project project = invocation.getArgument(0);
+            ReflectionTestUtils.setField(project, "id", UUID.randomUUID());
+            return project;
+          });
+
+      ProjectDto result = service.createProject(request, UUID.randomUUID(), "127.0.0.1");
+
+      assertThat(result.getWeeklyTargetHoursOverride()).isNull();
     }
   }
 
@@ -282,6 +312,31 @@ class ProjectApplicationServiceTest {
           .isInstanceOf(IllegalArgumentException.class)
           .hasMessageContaining("Error al leer el CSV");
     }
+
+    @Test
+    void shouldCountFailuresAndHandleOverrideBranches() {
+      UUID importedBy = UUID.randomUUID();
+      when(projectRepository.findByCode("PR-3")).thenReturn(Optional.empty());
+      when(projectRepository.findByCode("PR-4")).thenReturn(Optional.empty());
+      when(projectRepository.findByCode("PR-5")).thenReturn(Optional.empty());
+      when(projectRepository.save(any(Project.class)))
+          .thenAnswer(invocation -> invocation.getArgument(0));
+
+      String csv =
+          String.join(
+              "\n",
+              "code,name,description,override",
+              "PR-3,Invalid,Description,not-a-number",
+              "PR-4,Blank,Description,",
+              "PR-5,NoOverride,Description");
+
+      ApiResponse<Integer> response =
+          service.bulkImportProjects(inputStream(csv), importedBy, "127.0.0.1");
+
+      assertThat(response.isSuccess()).isTrue();
+      assertThat(response.getData()).isEqualTo(2);
+      assertThat(response.getMessage()).contains("2 creados, 0 actualizados, 1 fallidos");
+    }
   }
 
   @Nested
@@ -292,6 +347,32 @@ class ProjectApplicationServiceTest {
       when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(null);
 
       assertThatThrownBy(() -> service.getWeeklyTargetConfig())
+          .isInstanceOf(EntityNotFoundException.class)
+          .hasMessage("Configuración no encontrada");
+    }
+
+    @Test
+    void shouldReturnWeeklyTargetConfig() {
+      WeeklyTargetConfig config = new WeeklyTargetConfig();
+      config.setTargetHours(new BigDecimal("40.0"));
+      config.setDailyMaxHours(new BigDecimal("8.0"));
+      config.setWarnOnExceed(true);
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(config);
+
+      WeeklyTargetConfigDto result = service.getWeeklyTargetConfig();
+
+      assertThat(result.getTargetHours()).isEqualByComparingTo("40.0");
+      assertThat(result.getDailyMaxHours()).isEqualByComparingTo("8.0");
+      assertThat(result.getWarnOnExceed()).isTrue();
+    }
+
+    @Test
+    void shouldThrowWhenUpdatingMissingWeeklyTargetConfig() {
+      WeeklyTargetConfigDto request = WeeklyTargetConfigDto.builder().build();
+      when(weeklyTargetConfigRepository.findTopByOrderByIdAsc()).thenReturn(null);
+
+      assertThatThrownBy(
+              () -> service.updateWeeklyTargetConfig(request, UUID.randomUUID(), "127.0.0.1"))
           .isInstanceOf(EntityNotFoundException.class)
           .hasMessage("Configuración no encontrada");
     }

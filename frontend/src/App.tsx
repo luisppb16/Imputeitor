@@ -106,6 +106,8 @@ type StatCardProps = Readonly<{
     value: number | string;
     label: string;
     hint?: string;
+    onSelect: () => void;
+    testId: string;
 }>;
 
 const emptyNewUser: NewUserForm = {
@@ -260,35 +262,16 @@ const getSessionScopeDescription = (isAdmin: boolean) => {
     return 'Espacio personal para imputar y consultar tus horas.';
 };
 
-const getRelationshipSummary = (isAdmin: boolean, hierarchyLinksCount: number) => {
-    if (isAdmin) {
-        return {
-            value: hierarchyLinksCount,
-            label: 'Relaciones jerárquicas',
-            hint: 'Enlaces activos entre superiores y subordinados',
-        };
-    }
+const getRelationshipSummary = (hierarchyLinksCount: number) => ({
+    value: hierarchyLinksCount,
+    label: 'Relaciones jerárquicas',
+    hint: 'Enlaces activos entre superiores y subordinados',
+});
 
-    return {
-        value: '—',
-        label: 'Relaciones jerárquicas',
-        hint: 'Gestionadas por administración',
-    };
-};
-
-const getSupervisionSummary = (isAdmin: boolean, enabledAuditRules: number) => {
-    if (isAdmin) {
-        return {
-            title: enabledAuditRules,
-            description: `${enabledAuditRules} reglas de auditoría activas ahora mismo.`,
-        };
-    }
-
-    return {
-        title: 'Acceso personal',
-        description: 'Tu espacio está optimizado para registrar y revisar tus horas.',
-    };
-};
+const getSupervisionSummary = (enabledAuditRules: number) => ({
+    title: enabledAuditRules,
+    description: `${enabledAuditRules} reglas de auditoría activas ahora mismo.`,
+});
 
 const getInitialTheme = (): ThemeMode => {
     if (globalThis.window === undefined) return 'dark';
@@ -324,16 +307,22 @@ function Panel({eyebrow, title, description, actions, className, children}: Pane
     );
 }
 
-function StatCard({icon, value, label, hint}: StatCardProps) {
+function StatCard({icon, value, label, hint, onSelect, testId}: StatCardProps) {
     return (
-        <article className="stat-card">
+        <button
+            type="button"
+            className="stat-card stat-card-link"
+            data-testid={testId}
+            onClick={onSelect}
+        >
             <span className="stat-icon">{icon}</span>
             <div className="stat-content">
                 <strong>{value}</strong>
                 <span>{label}</span>
                 {hint ? <small>{hint}</small> : null}
             </div>
-        </article>
+            <span className="stat-arrow" aria-hidden="true">→</span>
+        </button>
     );
 }
 
@@ -477,14 +466,18 @@ function App() {
                     'GET',
                     currentToken,
                 ),
-                apiRequest<UserStatsDto>('/api/users/stats?windowMinutes=5', 'GET', currentToken),
+                isAdminUser
+                    ? apiRequest<UserStatsDto>('/api/users/stats?windowMinutes=5', 'GET', currentToken)
+                    : Promise.resolve<UserStatsDto | null>(null),
             ]);
 
             if (!isAdminUser) {
                 setProjects(projectData);
             }
             setMyEntries(entriesData);
-            setUserStats(statsData);
+            if (statsData) {
+                setUserStats(statsData);
+            }
 
             if (isAdminUser) {
                 await loadAdminData(currentToken);
@@ -931,8 +924,8 @@ function App() {
     const auditDateRangeLabel = `${auditFromDate} → ${auditToDate}`;
     const projectById = useMemo(() => buildProjectLabels(projects), [projects]);
     const sessionScopeDescription = getSessionScopeDescription(isAdmin);
-    const relationshipSummary = getRelationshipSummary(isAdmin, hierarchyLinks.length);
-    const supervisionSummary = getSupervisionSummary(isAdmin, enabledAuditRules);
+    const relationshipSummary = getRelationshipSummary(hierarchyLinks.length);
+    const supervisionSummary = getSupervisionSummary(enabledAuditRules);
 
     const toggleTheme = () => {
         setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
@@ -1198,15 +1191,19 @@ function App() {
                     </p>
 
                     <div className="chip-row">
-            <span className="chip">
-              <strong>{userStats.activeNow}</strong> activos ahora
-            </span>
+                        {isAdmin ? (
+                            <>
+                                <span className="chip">
+                                    <strong>{userStats.activeNow}</strong> activos ahora
+                                </span>
+                                <span className="chip">
+                                    <strong>{userStats.totalRegistered}</strong> registrados
+                                </span>
+                            </>
+                        ) : null}
                         <span className="chip">
-              <strong>{userStats.totalRegistered}</strong> registrados
-            </span>
-                        <span className="chip">
-              <strong>{theme === 'dark' ? 'Dark' : 'Light'}</strong> mode
-            </span>
+                            <strong>{theme === 'dark' ? 'Dark' : 'Light'}</strong> mode
+                        </span>
                     </div>
                 </div>
 
@@ -1283,14 +1280,16 @@ function App() {
                         ))}
                     </nav>
 
-                    <div className="nav-footer">
-                        <span className="tiny-label">Pulso de la plataforma</span>
-                        <strong>{userStats.activeNow} usuarios activos</strong>
-                        <p>
-                            Ventana de {userStats.windowMinutes} minutos · {userStats.totalRegistered} usuarios
-                            registrados.
-                        </p>
-                    </div>
+                    {isAdmin ? (
+                        <div className="nav-footer">
+                            <span className="tiny-label">Pulso de la plataforma</span>
+                            <strong>{userStats.activeNow} usuarios activos</strong>
+                            <p>
+                                Ventana de {userStats.windowMinutes} minutos · {userStats.totalRegistered} usuarios
+                                registrados.
+                            </p>
+                        </div>
+                    ) : null}
                 </aside>
 
                 <div className="workspace-main">
@@ -1308,14 +1307,18 @@ function App() {
                                 <span>Rango activo</span>
                                 <strong>{dateRangeLabel}</strong>
                             </div>
-                            <div className="metric-pill">
-                                <span>Usuarios activos</span>
-                                <strong>{userStats.activeNow}</strong>
-                            </div>
-                            <div className="metric-pill">
-                                <span>Secciones reporte</span>
-                                <strong>{selectedSectionsCount}</strong>
-                            </div>
+                            {isAdmin ? (
+                                <div className="metric-pill">
+                                    <span>Usuarios activos</span>
+                                    <strong>{userStats.activeNow}</strong>
+                                </div>
+                            ) : null}
+                            {isAdmin ? (
+                                <div className="metric-pill">
+                                    <span>Secciones reporte</span>
+                                    <strong>{selectedSectionsCount}</strong>
+                                </div>
+                            ) : null}
                         </div>
                     </section>
 
@@ -1341,42 +1344,60 @@ function App() {
                                 }
                             >
                                 <div className="stats-grid">
-                                    <StatCard
-                                        icon="📁"
-                                        value={activeProjectsCount}
-                                        label="Proyectos activos"
-                                        hint="Disponibles para imputar en este momento"
-                                    />
+                                    {isAdmin ? (
+                                        <StatCard
+                                            icon="📁"
+                                            value={activeProjectsCount}
+                                            label="Proyectos activos"
+                                            hint="Disponibles para imputar en este momento"
+                                            onSelect={() => setActiveTab('projects')}
+                                            testId="stat-projects"
+                                        />
+                                    ) : null}
                                     <StatCard
                                         icon="🧾"
                                         value={myEntries.length}
                                         label="Imputaciones en rango"
                                         hint={dateRangeLabel}
+                                        onSelect={() => setActiveTab('time')}
+                                        testId="stat-entries"
                                     />
                                     <StatCard
                                         icon="⏳"
                                         value={`${totalTrackedHours.toFixed(1)} h`}
                                         label="Horas registradas"
                                         hint="Suma total del periodo seleccionado"
+                                        onSelect={() => setActiveTab('time')}
+                                        testId="stat-hours"
                                     />
-                                    <StatCard
-                                        icon="🟢"
-                                        value={userStats.activeNow}
-                                        label="Usuarios activos"
-                                        hint={`Actividad detectada en ${userStats.windowMinutes} min`}
-                                    />
-                                    <StatCard
-                                        icon="👤"
-                                        value={userStats.totalRegistered}
-                                        label="Usuarios registrados"
-                                        hint="Base total de la plataforma"
-                                    />
-                                    <StatCard
-                                        icon={isAdmin ? '🧩' : '🛡'}
-                                        value={relationshipSummary.value}
-                                        label={relationshipSummary.label}
-                                        hint={relationshipSummary.hint}
-                                    />
+                                    {isAdmin ? (
+                                        <>
+                                            <StatCard
+                                                icon="🟢"
+                                                value={userStats.activeNow}
+                                                label="Usuarios activos"
+                                                hint={`Actividad detectada en ${userStats.windowMinutes} min`}
+                                                onSelect={() => setActiveTab('users')}
+                                                testId="stat-users-active"
+                                            />
+                                            <StatCard
+                                                icon="👤"
+                                                value={userStats.totalRegistered}
+                                                label="Usuarios registrados"
+                                                hint="Base total de la plataforma"
+                                                onSelect={() => setActiveTab('users')}
+                                                testId="stat-users-total"
+                                            />
+                                            <StatCard
+                                                icon="🧩"
+                                                value={relationshipSummary.value}
+                                                label={relationshipSummary.label}
+                                                hint={relationshipSummary.hint}
+                                                onSelect={() => setActiveTab('hierarchy')}
+                                                testId="stat-hierarchy"
+                                            />
+                                        </>
+                                    ) : null}
                                 </div>
                             </Panel>
 
@@ -1387,25 +1408,44 @@ function App() {
                                     description="Indicadores rápidos para saber cómo está respirando la plataforma."
                                 >
                                     <div className="insight-list">
-                                        <article className="insight-card">
-                                            <span className="tiny-label">Actividad actual</span>
-                                            <strong>{userStats.activeNow} personas activas</strong>
-                                            <p>
-                                                Se consideran activas si han tenido presencia en los
-                                                últimos {userStats.windowMinutes}{' '}
-                                                minutos.
-                                            </p>
-                                        </article>
-                                        <article className="insight-card">
+                                        {isAdmin ? (
+                                            <button
+                                                type="button"
+                                                className="insight-card insight-card-link"
+                                                data-testid="insight-activity"
+                                                onClick={() => setActiveTab('users')}
+                                            >
+                                                <span className="tiny-label">Actividad actual</span>
+                                                <strong>{userStats.activeNow} personas activas</strong>
+                                                <p>
+                                                    Se consideran activas si han tenido presencia en los
+                                                    últimos {userStats.windowMinutes}{' '}
+                                                    minutos.
+                                                </p>
+                                            </button>
+                                        ) : null}
+                                        <button
+                                            type="button"
+                                            className="insight-card insight-card-link"
+                                            data-testid="insight-range"
+                                            onClick={() => setActiveTab('time')}
+                                        >
                                             <span className="tiny-label">Tu rango</span>
                                             <strong>{myEntries.length} registros visibles</strong>
                                             <p>Filtro de fechas actual: {dateRangeLabel}.</p>
-                                        </article>
-                                        <article className="insight-card">
-                                            <span className="tiny-label">Supervisión</span>
-                                            <strong>{supervisionSummary.title}</strong>
-                                            <p>{supervisionSummary.description}</p>
-                                        </article>
+                                        </button>
+                                        {isAdmin ? (
+                                            <button
+                                                type="button"
+                                                className="insight-card insight-card-link"
+                                                data-testid="insight-supervision"
+                                                onClick={() => setActiveTab('audit')}
+                                            >
+                                                <span className="tiny-label">Supervisión</span>
+                                                <strong>{supervisionSummary.title}</strong>
+                                                <p>{supervisionSummary.description}</p>
+                                            </button>
+                                        ) : null}
                                     </div>
                                 </Panel>
 

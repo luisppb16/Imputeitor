@@ -149,5 +149,15 @@ class AuditApplicationServiceTest {
       assertThat(result).isEmpty();
       verify(auditConfigRepository, never()).findByEventType("LOGIN");
     }
+
+    @Test
+    void shouldReturnAllConfigs() {
+      AuditConfig config = new AuditConfig();
+      when(auditConfigRepository.findAll()).thenReturn(List.of(config));
+
+      List<AuditConfig> result = service.getAllConfigs();
+
+      assertThat(result).containsExactly(config);
+    }
   }
 }

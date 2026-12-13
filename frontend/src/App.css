@@ -448,6 +448,39 @@
     color: var(--text-soft);
 }
 
+button.stat-card-link,
+button.insight-card-link {
+    width: 100%;
+    text-align: left;
+    color: var(--text);
+    font-weight: 400;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+button.stat-card-link:hover:not(:disabled),
+button.insight-card-link:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--surface-elevated);
+}
+
+.stat-card-link .stat-arrow {
+    margin-left: auto;
+    align-self: center;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+button.stat-card-link:focus-visible,
+button.insight-card-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+button.insight-card-link {
+    display: block;
+}
+
 .spotlight-grid {
     grid-template-columns: 1.05fr 0.95fr;
 }

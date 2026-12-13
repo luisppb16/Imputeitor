@@ -108,4 +108,32 @@ test.describe.serial('flujos críticos', () => {
         })
         expect(response.status()).toBe(403)
     })
+
+    test('navega desde el resumen ejecutivo y oculta datos de administración', async ({page}) => {
+        await login(page, fixtures.admin.employeeNumber, fixtures.admin.password)
+
+        await page.getByTestId('stat-hours').click()
+        await expect(page.getByTestId('entry-project-0')).toBeVisible()
+
+        await page.getByTestId('nav-overview').click()
+        await page.getByTestId('stat-projects').click()
+        await expect(page.getByTestId('nav-projects')).toHaveClass(/active/)
+
+        await page.getByTestId('nav-overview').click()
+        await page.getByTestId('insight-supervision').click()
+        await expect(page.getByTestId('nav-audit')).toHaveClass(/active/)
+
+        await page.getByTestId('logout').click()
+        await login(page, fixtures.employee.employeeNumber, fixtures.employee.password)
+
+        await expect(page.getByTestId('stat-projects')).toHaveCount(0)
+        await expect(page.getByTestId('stat-users-active')).toHaveCount(0)
+        await expect(page.getByTestId('stat-users-total')).toHaveCount(0)
+        await expect(page.getByTestId('stat-hierarchy')).toHaveCount(0)
+        await expect(page.getByTestId('insight-activity')).toHaveCount(0)
+        await expect(page.getByTestId('insight-supervision')).toHaveCount(0)
+
+        await page.getByTestId('stat-hours').click()
+        await expect(page.getByTestId('entry-project-0')).toBeVisible()
+    })
 })

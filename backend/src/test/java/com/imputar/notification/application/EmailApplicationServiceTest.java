@@ -143,6 +143,18 @@ class EmailApplicationServiceTest {
 
       verify(mailSender).send(any(SimpleMailMessage.class));
     }
+
+    @Test
+    void shouldSkipActivationEmailWhenCorporatePolicyRejectsAddress() {
+      ReflectionTestUtils.setField(service, "fromEmail", "noreply@example.com");
+      ReflectionTestUtils.setField(service, "frontendUrl", "https://frontend.example.com");
+      ReflectionTestUtils.setField(service, "restrictToCorporateDomain", true);
+      ReflectionTestUtils.setField(service, "corporateDomain", "example.com");
+
+      service.sendActivationEmail("user@external.com", "Ana", "token-123");
+
+      verify(mailSender, never()).send(any(SimpleMailMessage.class));
+    }
   }
 
   @Nested

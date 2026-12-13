@@ -12,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.imputar.identity.application.dto.CreateHierarchyLinkRequest;
+import com.imputar.identity.application.dto.HierarchyLinkDto;
 import com.imputar.identity.domain.model.HierarchyLink;
 import com.imputar.identity.domain.model.SystemRole;
 import com.imputar.identity.domain.model.User;
@@ -91,6 +92,34 @@ class HierarchyApplicationServiceTest {
             assertThat(dto.getSuperiorId()).isEqualTo(superiorId);
             assertThat(dto.getSubordinateId()).isEqualTo(subordinateId);
           });
+    }
+
+    @Test
+    void shouldMapSubordinatesToDtos() {
+      UUID superiorId = UUID.randomUUID();
+      UUID subordinateId = UUID.randomUUID();
+      when(hierarchyLinkRepository.findSubordinatesOf(superiorId))
+          .thenReturn(List.of(link(superiorId, subordinateId)));
+
+      List<HierarchyLinkDto> result = service.getSubordinatesOf(superiorId);
+
+      assertThat(result)
+          .singleElement()
+          .satisfies(dto -> assertThat(dto.getSubordinateId()).isEqualTo(subordinateId));
+    }
+
+    @Test
+    void shouldMapSuperiorsToDtos() {
+      UUID superiorId = UUID.randomUUID();
+      UUID subordinateId = UUID.randomUUID();
+      when(hierarchyLinkRepository.findSuperiorsOf(subordinateId))
+          .thenReturn(List.of(link(superiorId, subordinateId)));
+
+      List<HierarchyLinkDto> result = service.getSuperiorsOf(subordinateId);
+
+      assertThat(result)
+          .singleElement()
+          .satisfies(dto -> assertThat(dto.getSuperiorId()).isEqualTo(superiorId));
     }
   }
 

@@ -250,4 +250,17 @@ class AccountActivationServiceTest {
       verifyNoInteractions(emailApplicationService, auditApplicationService);
     }
   }
+
+  @Nested
+  class DiscardTokens {
+
+    @Test
+    void shouldDeleteTokensByUserId() {
+      UUID userId = UUID.randomUUID();
+
+      service.discardTokens(userId);
+
+      verify(accountActivationTokenRepository).deleteByUserId(userId);
+    }
+  }
 }
